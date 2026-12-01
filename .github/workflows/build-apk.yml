@@ -21,11 +21,6 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
-
       - name: Create Android WebView Wrapper Project
         run: |
           mkdir -p android-app/app/src/main/java/com/aurelia/manga
@@ -211,6 +206,11 @@ jobs:
       - name: Build Debug APK
         working-directory: android-app
         run: |
+          if ! command -v gradle >/dev/null 2>&1; then
+            wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip -O /tmp/gradle.zip
+            unzip -q /tmp/gradle.zip -d /opt/gradle
+            export PATH="/opt/gradle/gradle-8.7/bin:$PATH"
+          fi
           gradle assembleDebug --no-daemon
 
       - name: Upload APK Artifact
