@@ -34,6 +34,10 @@ jobs:
           mkdir -p android-app/app/src/main/res/layout
           mkdir -p android-app/app/src/main/res/values
 
+          cat << 'EOF' > android-app/gradle.properties
+          android.useAndroidX=true
+          EOF
+
           cat << 'EOF' > android-app/local.properties
           sdk.dir=/opt/android-sdk
           EOF
