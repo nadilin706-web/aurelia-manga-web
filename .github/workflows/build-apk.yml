@@ -3,26 +3,30 @@ name: Build Aurelia Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Create Android WebView Wrapper Project
+          distribution: temurin
+          java-version: "17"
+      - name: Install Android SDK and Build APK
         run: |
+          set -e
+          mkdir -p /opt/android-sdk/cmdline-tools
+          curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
+          unzip -oq /tmp/cmdtools.zip -d /opt/android-sdk/cmdline-tools
+          mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest
+          export ANDROID_HOME=/opt/android-sdk
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools" >/dev/null
+
           mkdir -p android-app/app/src/main/java/com/aurelia/manga
           mkdir -p android-app/app/src/main/res/layout
           mkdir -p android-app/app/src/main/res/values
@@ -203,18 +207,12 @@ jobs:
           }
           EOF
 
-      - name: Build Debug APK
-        working-directory: android-app
-        run: |
-          if ! command -v gradle >/dev/null 2>&1; then
-            wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip -O /tmp/gradle.zip
-            unzip -q /tmp/gradle.zip -d /opt/gradle
-            export PATH="/opt/gradle/gradle-8.7/bin:$PATH"
-          fi
-          gradle assembleDebug --no-daemon
+          curl -sSL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o /tmp/gradle.zip
+          unzip -oq /tmp/gradle.zip -d /opt/gradle
+          cd android-app
+          /opt/gradle/gradle-8.7/bin/gradle assembleDebug --no-daemon
 
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: aurelia-manga-apk
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
