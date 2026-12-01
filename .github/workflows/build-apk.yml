@@ -18,18 +18,25 @@ jobs:
       - name: Install Android SDK and Build APK
         run: |
           set -e
+          export ANDROID_HOME=/opt/android-sdk
+          export ANDROID_SDK_ROOT=/opt/android-sdk
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+
           mkdir -p /opt/android-sdk/cmdline-tools
           curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
           unzip -oq /tmp/cmdtools.zip -d /opt/android-sdk/cmdline-tools
           mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest
-          export ANDROID_HOME=/opt/android-sdk
-          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
-          yes | sdkmanager --licenses >/dev/null
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools" >/dev/null
+
+          (yes || true) | sdkmanager --sdk_root=/opt/android-sdk --licenses >/dev/null
+          sdkmanager --sdk_root=/opt/android-sdk "platforms;android-34" "build-tools;34.0.0" "platform-tools" >/dev/null
 
           mkdir -p android-app/app/src/main/java/com/aurelia/manga
           mkdir -p android-app/app/src/main/res/layout
           mkdir -p android-app/app/src/main/res/values
+
+          cat << 'EOF' > android-app/local.properties
+          sdk.dir=/opt/android-sdk
+          EOF
 
           cat << 'EOF' > android-app/settings.gradle
           rootProject.name = "AureliaManga"
@@ -210,7 +217,7 @@ jobs:
           curl -sSL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o /tmp/gradle.zip
           unzip -oq /tmp/gradle.zip -d /opt/gradle
           cd android-app
-          /opt/gradle/gradle-8.7/bin/gradle assembleDebug --no-daemon
+          /opt/gradle/gradle-8.7/bin/gradle assembleDebug --no-daemon -Dorg.gradle.project.android.aapt2FromMavenOverride=/opt/android-sdk/build-tools/34.0.0/aapt2
 
       - uses: actions/upload-artifact@v4
         with:
