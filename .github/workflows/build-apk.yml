@@ -34,6 +34,39 @@ jobs:
           mkdir -p android-app/app/src/main/res/layout
           mkdir -p android-app/app/src/main/res/values
 
+          python3 - << 'PYEOF'
+          import os
+          from PIL import Image, ImageDraw
+
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+
+          src_path = None
+          for candidate in ["1796058540877.jpg", "app-icon.png", "app-icon.jpg", "icon.png", "icon.jpg"]:
+              if os.path.exists(candidate):
+                  src_path = candidate
+                  break
+
+          if src_path:
+              base = Image.open(src_path).convert("RGBA")
+          else:
+              base = Image.new("RGBA", (512, 512), (24, 24, 38, 255))
+              draw = ImageDraw.Draw(base)
+              draw.ellipse((64, 64, 448, 448), fill=(229, 9, 20, 255))
+
+          for folder, px in sizes.items():
+              out_dir = f"android-app/app/src/main/res/{folder}"
+              os.makedirs(out_dir, exist_ok=True)
+              resized = base.resize((px, px), Image.Resampling.LANCZOS)
+              resized.save(f"{out_dir}/ic_launcher.png", "PNG")
+              resized.save(f"{out_dir}/ic_launcher_round.png", "PNG")
+          PYEOF
+
           cat << 'EOF' > android-app/gradle.properties
           android.useAndroidX=true
           EOF
@@ -116,6 +149,8 @@ jobs:
               <uses-permission android:name="android.permission.INTERNET" />
               <application
                   android:allowBackup="true"
+                  android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher_round"
                   android:label="Aurelia Manga"
                   android:usesCleartextTraffic="false"
                   android:theme="@style/Theme.AppCompat.NoActionBar">
@@ -229,8 +264,9 @@ jobs:
           unzip -oq /tmp/gradle.zip -d /opt/gradle
           cd android-app
           /opt/gradle/gradle-8.7/bin/gradle assembleDebug --no-daemon -Dorg.gradle.project.android.aapt2FromMavenOverride=/opt/android-sdk/build-tools/34.0.0/aapt2
+          cp app/build/outputs/apk/debug/app-debug.apk /tmp/Aurelia-Manga.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: aurelia-manga-apk
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          path: /tmp/Aurelia-Manga.apk
