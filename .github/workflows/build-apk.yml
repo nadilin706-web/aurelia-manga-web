@@ -34,38 +34,13 @@ jobs:
           mkdir -p android-app/app/src/main/res/layout
           mkdir -p android-app/app/src/main/res/values
 
-          python3 - << 'PYEOF'
-          import os
-          from PIL import Image, ImageDraw
-
-          sizes = {
-              "mipmap-mdpi": 48,
-              "mipmap-hdpi": 72,
-              "mipmap-xhdpi": 96,
-              "mipmap-xxhdpi": 144,
-              "mipmap-xxxhdpi": 192,
-          }
-
-          src_path = None
-          for candidate in ["1796058540877.jpg", "app-icon.png", "app-icon.jpg", "icon.png", "icon.jpg"]:
-              if os.path.exists(candidate):
-                  src_path = candidate
-                  break
-
-          if src_path:
-              base = Image.open(src_path).convert("RGBA")
-          else:
-              base = Image.new("RGBA", (512, 512), (24, 24, 38, 255))
-              draw = ImageDraw.Draw(base)
-              draw.ellipse((64, 64, 448, 448), fill=(229, 9, 20, 255))
-
-          for folder, px in sizes.items():
-              out_dir = f"android-app/app/src/main/res/{folder}"
-              os.makedirs(out_dir, exist_ok=True)
-              resized = base.resize((px, px), Image.Resampling.LANCZOS)
-              resized.save(f"{out_dir}/ic_launcher.png", "PNG")
-              resized.save(f"{out_dir}/ic_launcher_round.png", "PNG")
-          PYEOF
+          for folder in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            mkdir -p "android-app/app/src/main/res/$folder"
+            if [ -f "1796058540877.jpg" ]; then
+              cp "1796058540877.jpg" "android-app/app/src/main/res/$folder/ic_launcher.jpg"
+              cp "1796058540877.jpg" "android-app/app/src/main/res/$folder/ic_launcher_round.jpg"
+            fi
+          done
 
           cat << 'EOF' > android-app/gradle.properties
           android.useAndroidX=true
