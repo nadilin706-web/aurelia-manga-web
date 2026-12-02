@@ -11,83 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
-                - name: Enable Immersive Fullscreen Reader in Android MainActivity
-        run: |
-          python3 - <<'EOF'
-          import pathlib
-
-          root = pathlib.Path(".")
-          java_snippet = """
-          @android.webkit.JavascriptInterface
-          public void setReaderFullscreen(final boolean enabled) {
-              runOnUiThread(new Runnable() {
-                  @Override
-                  public void run() {
-                      androidx.core.view.WindowInsetsControllerCompat controller =
-                          androidx.core.view.WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-                      if (controller == null) return;
-                      if (enabled) {
-                          androidx.core.view.WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-                          controller.setSystemBarsBehavior(
-                              androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-                          controller.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars());
-                      } else {
-                          androidx.core.view.WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
-                          controller.show(androidx.core.view.WindowInsetsCompat.Type.systemBars());
-                      }
-                  }
-              });
-          }
-          """
-
-          kotlin_snippet = """
-          @android.webkit.JavascriptInterface
-          fun setReaderFullscreen(enabled: Boolean) {
-              runOnUiThread {
-                  val controller = androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
-                  if (enabled) {
-                      androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
-                      controller.systemBarsBehavior =
-                          androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-                      controller.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
-                  } else {
-                      androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, true)
-                      controller.show(androidx.core.view.WindowInsetsCompat.Type.systemBars())
-                  }
-              }
-          }
-          """
-
-          for f in root.rglob("MainActivity.java"):
-              txt = f.read_text(encoding="utf-8", errors="ignore")
-              if "setReaderFullscreen" not in txt and "}" in txt:
-                  idx = txt.rfind("}")
-                  txt = txt[:idx] + java_snippet + "\n}\n"
-                  if "addJavascriptInterface(" in txt and "AndroidBridge" not in txt:
-                      txt = txt.replace(
-                          "addJavascriptInterface(",
-                          "addJavascriptInterface(this, \"AndroidBridge\"); // "
-                      )
-                  f.write_text(txt, encoding="utf-8")
-                  print("Patched:", f)
-
-          for f in root.rglob("MainActivity.kt"):
-              txt = f.read_text(encoding="utf-8", errors="ignore")
-              if "setReaderFullscreen" not in txt and "}" in txt:
-                  idx = txt.rfind("}")
-                  txt = txt[:idx] + kotlin_snippet + "\n}\n"
-                  if "addJavascriptInterface(" in txt and "AndroidBridge" not in txt:
-                      txt = txt.replace(
-                          "addJavascriptInterface(",
-                          "addJavascriptInterface(this, \"AndroidBridge\"); // "
-                      )
-                  f.write_text(txt, encoding="utf-8")
-                  print("Patched:", f)
-          EOF
 
       - name: Install Android SDK and Build APK
         run: |
@@ -97,266 +25,213 @@ jobs:
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
 
           mkdir -p /opt/android-sdk/cmdline-tools
-          curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
-          unzip -oq /tmp/cmdtools.zip -d /opt/android-sdk/cmdline-tools
+          curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdline-tools.zip
+          unzip -oq /tmp/cmdline-tools.zip -d /opt/android-sdk/cmdline-tools
           mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest
 
-          (yes || true) | sdkmanager --sdk_root=/opt/android-sdk --licenses >/dev/null
+          (yes || true) | sdkmanager --sdk_root=/opt/android-sdk --licenses >/dev/null 2>&1
           sdkmanager --sdk_root=/opt/android-sdk "platforms;android-34" "build-tools;34.0.0" "platform-tools" >/dev/null
 
-          mkdir -p android-app/app/src/main/java/com/aurelia/manga
-          mkdir -p android-app/app/src/main/res/layout
-          mkdir -p android-app/app/src/main/res/values
+          APP_DIR="android-app"
+          rm -rf "$APP_DIR"
+          mkdir -p "$APP_DIR/app/src/main/java/com/aurelia/manga"
+          mkdir -p "$APP_DIR/app/src/main/res/layout"
+          mkdir -p "$APP_DIR/app/src/main/res/values"
+          mkdir -p "$APP_DIR/app/src/main/assets/www"
 
-          for folder in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
-            mkdir -p "android-app/app/src/main/res/$folder"
-            if [ -f "1796058540877.jpg" ]; then
-              cp "1796058540877.jpg" "android-app/app/src/main/res/$folder/ic_launcher.jpg"
-              cp "1796058540877.jpg" "android-app/app/src/main/res/$folder/ic_launcher_round.jpg"
-            fi
-          done
+          if [ -f "index.html" ]; then
+            cp "index.html" "$APP_DIR/app/src/main/assets/www/index.html"
+          fi
 
-          cat << 'EOF' > android-app/gradle.properties
-          android.useAndroidX=true
-          EOF
-
-          cat << 'EOF' > android-app/local.properties
-          sdk.dir=/opt/android-sdk
-          EOF
-
-          cat << 'EOF' > android-app/settings.gradle
-          rootProject.name = "AureliaManga"
+          cat <<'EOF' > "$APP_DIR/settings.gradle"
+          rootProject.name = 'AureliaManga'
           include ':app'
           EOF
 
-          cat << 'EOF' > android-app/build.gradle
+          cat <<'EOF' > "$APP_DIR/build.gradle"
           buildscript {
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-              dependencies {
-                  classpath 'com.android.tools.build:gradle:8.3.2'
-              }
+            repositories {
+              google()
+              mavenCentral()
+            }
+            dependencies {
+              classpath 'com.android.tools.build:gradle:8.7.2'
+            }
           }
           allprojects {
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-              configurations.all {
-                  resolutionStrategy {
-                      force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
-                      force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
-                      force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
-                  }
-              }
+            repositories {
+              google()
+              mavenCentral()
+            }
           }
           EOF
 
-          cat << 'EOF' > android-app/app/build.gradle
+          cat <<'EOF' > "$APP_DIR/app/build.gradle"
           plugins {
-              id 'com.android.application'
+            id 'com.android.application'
           }
 
           android {
-              namespace "com.aurelia.manga"
-              compileSdk 34
+            namespace 'com.aurelia.manga'
+            compileSdk 34
 
-              defaultConfig {
-                  applicationId "com.aurelia.manga"
-                  minSdk 24
-                  targetSdk 34
-                  versionCode 1
-                  versionName "1.0"
-              }
+            defaultConfig {
+              applicationId 'com.aurelia.manga'
+              minSdk 24
+              targetSdk 34
+              versionCode 370
+              versionName '3.7.0'
+            }
 
-              buildTypes {
-                  release {
-                      minifyEnabled false
-                  }
-                  debug {
-                      minifyEnabled false
-                  }
+            buildTypes {
+              release {
+                minifyEnabled false
               }
+              debug {
+                minifyEnabled false
+              }
+            }
 
-              compileOptions {
-                  sourceCompatibility JavaVersion.VERSION_17
-                  targetCompatibility JavaVersion.VERSION_17
-              }
+            compileOptions {
+              sourceCompatibility JavaVersion.VERSION_17
+              targetCompatibility JavaVersion.VERSION_17
+            }
           }
 
           dependencies {
-              implementation 'androidx.appcompat:appcompat:1.6.1'
-              implementation 'androidx.activity:activity:1.8.2'
+            implementation 'androidx.appcompat:appcompat:1.7.0'
+            implementation 'androidx.core:core:1.13.1'
+            implementation 'androidx.webkit:webkit:1.11.0'
           }
           EOF
 
-          cat << 'EOF' > android-app/app/src/main/AndroidManifest.xml
+          cat <<'EOF' > "$APP_DIR/app/src/main/AndroidManifest.xml"
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <uses-permission android:name="android.permission.INTERNET" />
-              <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-              <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
-              <application
-                  android:allowBackup="true"
-                  android:icon="@mipmap/ic_launcher"
-                  android:roundIcon="@mipmap/ic_launcher_round"
-                  android:label="Aurelia Manga"
-                  android:usesCleartextTraffic="false"
-                  android:theme="@style/Theme.AppCompat.NoActionBar">
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="true"
-                      android:configChanges="orientation|screenSize|keyboardHidden">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-              </application>
+            <uses-permission android:name="android.permission.INTERNET" />
+            <application
+              android:label="Aurelia Manga"
+              android:usesCleartextTraffic="true"
+              android:theme="@style/Theme.AppCompat.NoActionBar">
+              <activity
+                android:name=".MainActivity"
+                android:exported="true"
+                android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN" />
+                  <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+              </activity>
+            </application>
           </manifest>
           EOF
 
-          cat << 'EOF' > android-app/app/src/main/res/values/strings.xml
-          <resources>
-              <string name="app_name">Aurelia Manga</string>
-          </resources>
-          EOF
-
-          cat << 'EOF' > android-app/app/src/main/res/layout/activity_main.xml
+          cat <<'EOF' > "$APP_DIR/app/src/main/res/layout/activity_main.xml"
           <?xml version="1.0" encoding="utf-8"?>
           <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#09090B">
+            <WebView
+              android:id="@+id/webview"
               android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              android:background="#000000">
-              <WebView
-                  android:id="@+id/webView"
-                  android:layout_width="match_parent"
-                  android:layout_height="match_parent" />
+              android:layout_height="match_parent" />
           </FrameLayout>
           EOF
 
-          cat << 'EOF' > android-app/app/src/main/java/com/aurelia/manga/MainActivity.java
+          cat <<'EOF' > "$APP_DIR/app/src/main/java/com/aurelia/manga/MainActivity.java"
           package com.aurelia.manga;
 
           import android.annotation.SuppressLint;
-          import android.net.Uri;
           import android.os.Bundle;
-          import android.view.WindowManager;
-          import android.webkit.ValueCallback;
+          import android.webkit.JavascriptInterface;
           import android.webkit.WebChromeClient;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
+          import android.view.WindowManager;
           import androidx.activity.OnBackPressedCallback;
-          import androidx.activity.result.ActivityResultLauncher;
-          import androidx.activity.result.contract.ActivityResultContracts;
           import androidx.appcompat.app.AppCompatActivity;
+          import androidx.core.view.WindowCompat;
+          import androidx.core.view.WindowInsetsCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
 
           public class MainActivity extends AppCompatActivity {
-              private static final String APP_URL = "https://nadilin706-web.github.io/aurelia-manga-web/";
-              private WebView webView;
-              private ValueCallback<Uri[]> filePathCallback;
+            private WebView webView;
 
-              private final ActivityResultLauncher<String> pickImageLauncher =
-                      registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
-                          if (filePathCallback != null) {
-                              if (uri != null) {
-                                  filePathCallback.onReceiveValue(new Uri[]{uri});
-                              } else {
-                                  filePathCallback.onReceiveValue(null);
-                              }
-                              filePathCallback = null;
-                          }
-                      });
+            @SuppressLint("SetJavaScriptEnabled")
+            @Override
+            protected void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              getWindow().setFlags(
+                WindowManager.LayoutParams.FLAG_SECURE,
+                WindowManager.LayoutParams.FLAG_SECURE
+              );
+              setContentView(R.layout.activity_main);
 
-              @SuppressLint("SetJavaScriptEnabled")
-              @Override
-              protected void onCreate(Bundle savedInstanceState) {
-                  super.onCreate(savedInstanceState);
-                  getWindow().setFlags(
-                          WindowManager.LayoutParams.FLAG_SECURE,
-                          WindowManager.LayoutParams.FLAG_SECURE
-                  );
-                  setContentView(R.layout.activity_main);
+              webView = findViewById(R.id.webview);
+              WebSettings settings = webView.getSettings();
+              settings.setJavaScriptEnabled(true);
+              settings.setDomStorageEnabled(true);
+              settings.setDatabaseEnabled(true);
+              settings.setAllowFileAccess(true);
+              settings.setMediaPlaybackRequiresUserGesture(false);
 
-                  webView = findViewById(R.id.webView);
-                  WebSettings settings = webView.getSettings();
-                  settings.setJavaScriptEnabled(true);
-                  settings.setDomStorageEnabled(true);
-                  settings.setDatabaseEnabled(true);
-                  settings.setAllowFileAccess(true);
-                  settings.setAllowContentAccess(true);
-                  settings.setMediaPlaybackRequiresUserGesture(false);
+              webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
+              webView.setWebViewClient(new WebViewClient());
+              webView.setWebChromeClient(new WebChromeClient());
+              webView.loadUrl("https://nadilin706-web.github.io/aurelia-manga-web/");
 
-                  webView.setWebViewClient(new WebViewClient() {
-                      @Override
-                      public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                          view.loadUrl(url);
-                          return true;
-                      }
-                  });
-
-                  webView.setWebChromeClient(new WebChromeClient() {
-                      @Override
-                      public boolean onShowFileChooser(
-                              WebView webView,
-                              ValueCallback<Uri[]> filePathCallback,
-                              FileChooserParams fileChooserParams
-                      ) {
-                          if (MainActivity.this.filePathCallback != null) {
-                              MainActivity.this.filePathCallback.onReceiveValue(null);
-                          }
-                          MainActivity.this.filePathCallback = filePathCallback;
-                          try {
-                              pickImageLauncher.launch("image/*");
-                              return true;
-                          } catch (Exception e) {
-                              MainActivity.this.filePathCallback = null;
-                              return false;
-                          }
-                      }
-                  });
-
-                  webView.loadUrl(APP_URL);
-
-                  getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-                      @Override
-                      public void handleOnBackPressed() {
-                          handleAndroidBackPress();
-                      }
-                  });
-              }
-
-              private void handleAndroidBackPress() {
+              getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                @Override
+                public void handleOnBackPressed() {
                   if (webView != null) {
-                      webView.evaluateJavascript(
-                              "if (typeof window.handleAndroidBackPress === 'function') { window.handleAndroidBackPress(); } else { 'NO_JS_HANDLER'; }",
-                              result -> {
-                                  if (result == null || result.contains("NO_JS_HANDLER")) {
-                                      if (webView.canGoBack()) {
-                                          webView.goBack();
-                                      } else {
-                                          finish();
-                                      }
-                                  }
-                              }
-                      );
-                  } else {
-                      finish();
+                    webView.evaluateJavascript(
+                      "(function(){ if (typeof window.handleAndroidBackPress === 'function') { return String(window.handleAndroidBackPress()); } return 'false'; })()",
+                      result -> {
+                        if (!"true".equals(result.replace("\"", ""))) {
+                          if (webView.canGoBack()) {
+                            webView.goBack();
+                          } else {
+                            setEnabled(false);
+                            getOnBackPressedDispatcher().onBackPressed();
+                          }
+                        }
+                      }
+                    );
                   }
+                }
+              });
+            }
+
+            public class AndroidBridge {
+              @JavascriptInterface
+              public void setReaderFullscreen(final boolean enabled) {
+                runOnUiThread(() -> {
+                  WindowInsetsControllerCompat controller =
+                    WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+                  if (controller == null) return;
+                  if (enabled) {
+                    WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+                    controller.setSystemBarsBehavior(
+                      WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                    );
+                    controller.hide(WindowInsetsCompat.Type.systemBars());
+                  } else {
+                    WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
+                    controller.show(WindowInsetsCompat.Type.systemBars());
+                  }
+                });
               }
+            }
           }
           EOF
 
-          curl -sSL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o /tmp/gradle.zip
-          unzip -oq /tmp/gradle.zip -d /opt/gradle
-          cd android-app
-          /opt/gradle/gradle-8.7/bin/gradle assembleDebug --no-daemon -Dorg.gradle.project.android.aapt2FromMavenOverride=/opt/android-sdk/build-tools/34.0.0/aapt2
-          cp app/build/outputs/apk/debug/app-debug.apk /tmp/Aurelia-Manga.apk
+          cd "$APP_DIR"
+          gradle assembleDebug --no-daemon
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: aurelia-manga-apk
-          path: /tmp/Aurelia-Manga.apk
+          name: Aurelia-Manga-APK
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
