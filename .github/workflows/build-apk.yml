@@ -40,7 +40,7 @@ jobs:
 
           APP_DIR="android-app"
           rm -rf "$APP_DIR"
-          mkdir -p "$APP_DIR/app/src/main/java/com/aurelia/manga"
+          mkdir -p "$APP_DIR/app/src/main/java/com/aurelia/manga/admin"
           mkdir -p "$APP_DIR/app/src/main/res/layout"
           mkdir -p "$APP_DIR/app/src/main/res/values"
           mkdir -p "$APP_DIR/app/src/main/res/mipmap-xxxhdpi"
@@ -50,7 +50,9 @@ jobs:
           mkdir -p "$APP_DIR/app/src/main/res/mipmap-mdpi"
           mkdir -p "$APP_DIR/app/src/main/assets/www"
 
-          if [ -f "index.html" ]; then
+          if [ -f "admin.html" ]; then
+            cp "admin.html" "$APP_DIR/app/src/main/assets/www/admin.html"
+          elif [ -f "index.html" ]; then
             cp "index.html" "$APP_DIR/app/src/main/assets/www/index.html"
           fi
 
@@ -96,7 +98,7 @@ jobs:
           EOF
 
           cat <<'EOF' > "$APP_DIR/settings.gradle"
-          rootProject.name = 'AureliaManga'
+          rootProject.name = 'AureliaAdmin'
           include ':app'
           EOF
 
@@ -122,11 +124,11 @@ jobs:
           apply plugin: 'com.android.application'
 
           android {
-            namespace 'com.aurelia.manga'
+            namespace 'com.aurelia.manga.admin'
             compileSdk 34
 
             defaultConfig {
-              applicationId 'com.aurelia.manga'
+              applicationId 'com.aurelia.manga.admin'
               minSdk 24
               targetSdk 34
               versionCode 373
@@ -171,7 +173,7 @@ jobs:
             <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
             <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
             <application
-              android:label="Aurelia Manga"
+              android:label="Aurelia Admin"
               android:icon="@mipmap/ic_launcher"
               android:roundIcon="@mipmap/ic_launcher_round"
               android:usesCleartextTraffic="true"
@@ -202,8 +204,8 @@ jobs:
           </FrameLayout>
           EOF
 
-          cat <<'EOF' > "$APP_DIR/app/src/main/java/com/aurelia/manga/MainActivity.java"
-          package com.aurelia.manga;
+          cat <<'EOF' > "$APP_DIR/app/src/main/java/com/aurelia/manga/admin/MainActivity.java"
+          package com.aurelia.manga.admin;
 
           import android.annotation.SuppressLint;
           import android.app.Activity;
@@ -289,7 +291,7 @@ jobs:
                 }
               });
 
-              webView.loadUrl("https://nadilin706-web.github.io/aurelia-manga-web/");
+              webView.loadUrl("https://nadilin706-web.github.io/aurelia-manga-web/admin.html");
 
               getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
                 @Override
