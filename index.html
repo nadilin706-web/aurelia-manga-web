@@ -66,6 +66,23 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .reader-panel-item { content-visibility: auto; contain-intrinsic-size: 900px; transform: translateZ(0); }
 
+    #auth-modal {
+      position: fixed;
+      inset: 0;
+      overflow-y: auto;
+    }
+    #auth-bg-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      z-index: 0;
+    }
+
     #reader-modal {
       position: fixed;
       inset: 0;
@@ -229,8 +246,22 @@
     </div>
   </div>
 
-  <!-- TOAST CONTAINER -->
+  <!-- TOAST CONTAINER (SINGLE CLEAN TOAST) -->
   <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[9000] flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- FLOATING SUPPORT CHAT LOGO BUTTON -->
+  <button
+    type="button"
+    onclick="openSupportChoiceOrChat()"
+    aria-label="Support Chat"
+    title="Support Chat"
+    class="fixed right-3.5 bottom-20 md:bottom-6 z-40 w-12 h-12 rounded-2xl gold-gradient text-obsidian shadow-2xl border border-champagne/60 flex items-center justify-center hover:scale-105 active:scale-95 transition"
+  >
+    <span class="relative flex items-center justify-center text-lg font-extrabold">
+      🎧
+      <span id="fab-admin-online-dot" class="hidden w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-obsidian absolute -top-0.5 -right-0.5"></span>
+    </span>
+  </button>
 
   <!-- 1. PINNED TOP STATUS BAR -->
   <header id="top-status-bar" class="pinned-top-chrome top-0 z-40 velvet-panel border-b border-gold/25 px-3 py-2 h-[46px] flex items-center">
@@ -248,7 +279,7 @@
           ⬆ Update
         </button>
         <span id="cloud-sync-indicator" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Connecting...
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Ready
         </span>
         <button id="top-cta-btn" onclick="handleTopBarAction()" class="px-3.5 py-1.5 rounded-lg gold-gradient text-obsidian font-bold text-[11px] tracking-wide shadow hover:opacity-95 active:scale-95 transition">
           Sign In
@@ -274,14 +305,14 @@
         <button onclick="navigateTo('premium')" data-nav="premium" class="nav-link px-3 py-1.5 rounded-lg text-xs font-semibold transition" data-i18n="nav_premium">Premium</button>
         <button onclick="navigateTo('payment')" data-nav="payment" class="nav-link px-3 py-1.5 rounded-lg text-xs font-semibold transition" data-i18n="nav_payment">Payment</button>
         <button onclick="navigateTo('history')" data-nav="history" class="nav-link px-3 py-1.5 rounded-lg text-xs font-semibold transition" data-i18n="nav_history">History</button>
-        <button onclick="navigateTo('account')" data-nav="account" class="nav-link px-3 py-1.5 rounded-lg text-xs font-semibold transition" data-i18n="nav_account">Account</button>
+        <button onclick="navigateTo('account')" data-nav="account" class="nav-link px-3 py-1.5 rounded-lg text-xs font-semibold transition" data-i18n="nav_account">Settings</button>
       </div>
 
       <div class="flex items-center gap-1.5">
         <button onclick="navigateTo('payment')" class="px-3 py-1.5 rounded-xl gold-gradient text-obsidian text-[11px] font-extrabold shadow hover:opacity-95 transition">
           💳 <span data-i18n="nav_payment">Payment</span>
         </button>
-        <button onclick="openSupportChatModal()" class="px-3 py-1.5 rounded-xl bg-velvet border border-gold/25 text-champagne text-[11px] font-semibold hover:border-gold/50 transition">
+        <button onclick="openSupportChoiceOrChat()" class="px-3 py-1.5 rounded-xl bg-velvet border border-gold/25 text-champagne text-[11px] font-semibold hover:border-gold/50 transition">
           💬 <span data-i18n="btn_support">Support</span>
         </button>
       </div>
@@ -612,7 +643,7 @@
                 <div id="slip-placeholder" class="text-center p-3">
                   <div class="text-gold text-xl mb-1">📷</div>
                   <p class="text-xs font-semibold text-champagne" data-i18n="select_slip_btn">ငွေလွှဲ Screenshot ပုံ ရွေးချယ်ရန် နှိပ်ပါ</p>
-                  <p class="text-[10px] text-slate-400 mt-0.5">Cloudinary Fast Upload</p>
+                  <p class="text-[10px] text-slate-400 mt-0.5">Cloud Fast Upload</p>
                 </div>
                 <img id="slip-preview-img" class="hidden w-full h-full object-contain" alt="Payment Slip Preview" />
               </label>
@@ -637,7 +668,10 @@
       </div>
 
       <div class="velvet-panel rounded-2xl p-5 space-y-3">
-        <h3 class="font-display full-title text-sm font-bold text-champagne">၁။ Payments & Slips</h3>
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-display full-title text-sm font-bold text-champagne">၁။ Payments & Slips</h3>
+          <span class="text-[10px] text-amber-300 font-semibold">Latest 3 Auto-Kept</span>
+        </div>
         <div id="history-payments-list" class="space-y-3"></div>
       </div>
 
@@ -768,12 +802,12 @@
       <div class="velvet-panel rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="text-[10px] font-bold uppercase tracking-widest text-gold px-1">ABOUT & STORAGE</div>
 
-        <div onclick="openSupportChatModal()" class="p-3.5 rounded-2xl bg-velvet hover:bg-velvetElevated border border-white/10 flex items-center justify-between cursor-pointer transition">
+        <div onclick="openSupportChoiceOrChat()" class="p-3.5 rounded-2xl bg-velvet hover:bg-velvetElevated border border-white/10 flex items-center justify-between cursor-pointer transition">
           <div class="flex items-center gap-3">
             <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center text-sm">💬</span>
             <div>
               <div class="text-xs font-bold text-white" data-i18n="help_support">Help & support</div>
-              <div class="text-[11px] text-slate-400">Admin Support Chat & Password Recovery</div>
+              <div class="text-[11px] text-slate-400">Telegram & Live Admin Support Chat</div>
             </div>
           </div>
           <span class="text-slate-400 text-sm">›</span>
@@ -807,8 +841,9 @@
           🚪 <span data-i18n="btn_signout">Sign out (Release Device Lock)</span>
         </button>
 
-        <div class="text-center text-[10px] text-slate-500 pt-1">
-          AURELIA Imperial Edition · v3.8.2
+        <!-- Developer Credit Location 2: Settings Bottom -->
+        <div id="settings-developer-footer" class="text-center text-[10px] text-slate-400 pt-1">
+          AURELIA <span class="live-version-badge font-mono text-champagne">v3.8.2</span> · Developed by Nadi Shein Lin
         </div>
       </div>
     </section>
@@ -818,12 +853,18 @@
   <!-- 4. MOBILE BOTTOM NAVIGATION -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 velvet-panel border-t border-gold/20 px-1 py-1.5">
     <div class="grid grid-cols-6 gap-0.5 text-center">
-      <button onclick="navigateTo('home')" data-nav="home" class="nav-link flex flex-col items-center py-1.5 rounded-xl text-[9px] font-semibold"><span class="text-sm leading-none mb-1">⌂</span><span data-i18n="nav_home">Home</span></button>
-      <button onclick="navigateTo('categories')" data-nav="categories" class="nav-link flex flex-col items-center py-1.5 rounded-xl text-[9px] font-semibold"><span class="text-sm leading-none mb-1">🗂</span><span data-i18n="nav_categories">Discover</span></button>
-      <button onclick="navigateTo('premium')" data-nav="premium" class="nav-link flex flex-col items-center py-1.5 rounded-xl text-[9px] font-semibold"><span class="text-sm leading-none mb-1">♛</span><span data-i18n="nav_premium">Premium</span></button>
-      <button onclick="navigateTo('payment')" data-nav="payment" class="nav-link flex flex-col items-center py-1.5 rounded-xl text-[9px] font-extrabold text-champagne"><span class="text-sm leading-none mb-1">💳</span><span data-i18n="nav_payment">Payment</span></button>
-      <button onclick="navigateTo('history')" data-nav="history" class="nav-link flex flex-col items-center py-1.5 rounded-xl text-[9px] font-semibold"><span class="text-sm leading-none mb-1">☰</span><span data-i18n="nav_history">History</span></button>
-      <button onclick="navigateTo('account')" data-nav="account" class="nav-link flex flex-col items-center py-1.5 rounded-xl text-[9px] font-semibold"><span class="text-sm leading-none mb-1">☺</span><span data-i18n="nav_account">Settings</span></button>
+      <button onclick="navigateTo('home')" data-nav="home" class="nav-link flex flex-col items-center py-1.5 rounded-xl text-[9px] font-semibold text-slate-400"><span class="text-sm leading-none mb-1">⌂</span><span data-i18n="nav_home">Home</span></button>
+      <button onclick="navigateTo('categories')" data-nav="categories" class="nav-link flex flex-col items-center py-1.5 rounded-xl text-[9px] font-semibold text-slate-400"><span class="text-sm leading-none mb-1">🧭</span><span data-i18n="nav_categories">Discover</span></button>
+      <button onclick="navigateTo('premium')" data-nav="premium" class="nav-link flex flex-col items-center py-1.5 rounded-xl text-[9px] font-semibold text-slate-400"><span class="text-sm leading-none mb-1">♛</span><span data-i18n="nav_premium">Premium</span></button>
+      <button onclick="navigateTo('payment')" data-nav="payment" class="nav-link flex flex-col items-center py-1.5 rounded-xl text-[9px] font-semibold text-slate-400"><span class="text-sm leading-none mb-1">💳</span><span data-i18n="nav_payment">Payment</span></button>
+      <button onclick="navigateTo('history')" data-nav="history" class="nav-link flex flex-col items-center py-1.5 rounded-xl text-[9px] font-semibold text-slate-400"><span class="text-sm leading-none mb-1">☰</span><span data-i18n="nav_history">History</span></button>
+      <button onclick="navigateTo('account')" data-nav="account" class="nav-link flex flex-col items-center py-1.5 rounded-xl text-[9px] font-semibold text-slate-400">
+        <svg class="w-4 h-4 mb-1 leading-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span data-i18n="nav_account">Settings</span>
+      </button>
     </div>
   </nav>
 
@@ -1045,115 +1086,181 @@
     </div>
   </div>
 
-  <!-- 8. AUTHENTICATION MODAL -->
-  <div id="auth-modal" class="fixed inset-0 z-[80] bg-black/85 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="smooth-modal-card velvet-panel rounded-3xl max-w-md w-full p-6 space-y-5 relative my-auto gold-glow">
+  <!-- 8. PREMIUM AUTHENTICATION MODAL WITH ADMIN CUSTOM FULL-BLEED BACKGROUND -->
+  <div id="auth-modal" class="fixed inset-0 z-[80] bg-obsidian/90 backdrop-blur-md hidden items-center justify-center p-4">
+    <div id="auth-bg-layer" class="hidden"></div>
+    <div id="auth-bg-scrim" class="fixed inset-0 bg-black/55 pointer-events-none z-[1]"></div>
+
+    <div class="smooth-modal-card velvet-panel rounded-3xl max-w-md w-full p-6 space-y-5 relative z-10 my-auto gold-glow border border-gold/40">
       <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-velvetElevated text-slate-400 hover:text-white flex items-center justify-center text-xs">✕</button>
       <div class="text-center">
+        <div class="text-gold text-xl leading-none mb-1">♛</div>
         <div class="w-11 h-11 rounded-2xl gold-gradient text-obsidian font-display font-extrabold text-xl flex items-center justify-center mx-auto shadow-lg">A</div>
-        <h2 class="font-display full-title text-xl font-bold text-white mt-3">AURELIA Member Access</h2>
-        <p id="auth-context-hint" class="text-xs text-slate-400 mt-1">1-Device Login စနစ်ဖြင့် လုံခြုံစွာ အသုံးပြုပါ</p>
+        <h2 class="font-display full-title text-xl font-extrabold text-white mt-2.5 tracking-wider">AURELIA MANGA</h2>
+        <p id="auth-context-hint" class="text-xs text-slate-300 mt-1">Gmail သို့မဟုတ် ဖုန်းနံပါတ်ဖြင့် ဝင်ရောက်ပါ</p>
       </div>
 
       <div class="grid grid-cols-2 gap-1.5 bg-velvet p-1 rounded-xl border border-white/10">
-        <button type="button" onclick="switchAuthTab('signup')" id="tab-btn-signup" class="py-2 rounded-lg text-xs font-bold transition">Sign Up</button>
-        <button type="button" onclick="switchAuthTab('login')" id="tab-btn-login" class="py-2 rounded-lg text-xs font-bold transition">Login</button>
+        <button type="button" onclick="switchAuthTab('login')" id="tab-btn-login" class="py-2 rounded-lg text-xs font-bold transition">Sign In</button>
+        <button type="button" onclick="switchAuthTab('signup')" id="tab-btn-signup" class="py-2 rounded-lg text-xs font-bold transition">Create Account</button>
       </div>
 
       <div id="signup-success-banner" class="hidden rounded-2xl p-3.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-xs leading-relaxed">
         <div class="font-bold text-emerald-300 flex items-center gap-1.5">
-          <span>✔</span> Sign Up Success! Please Login to continue.
+          <span>✔</span> Sign Up Success! Please Sign In to continue.
         </div>
       </div>
 
-      <form id="form-signup" onsubmit="handleSignUpSubmit(event)" class="space-y-3.5">
+      <form id="form-signup" onsubmit="handleSignUpSubmit(event)" class="hidden space-y-3.5">
         <div>
           <label class="block text-[11px] font-semibold text-slate-300 mb-1">Full Name</label>
-          <input id="signup-name" type="text" required placeholder="ဥပမာ - Aung Kyaw" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
+          <input id="signup-name" type="text" required placeholder="ဥပမာ - Nadi Shein Lin" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet/90 border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Gmail / Phone</label>
-          <input id="signup-identifier" type="text" required placeholder="example@gmail.com (သို့) 09xxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Gmail or Phone Number</label>
+          <input id="signup-identifier" type="text" required placeholder="example@gmail.com (သို့) 09xxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet/90 border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Password (8+ chars)</label>
-          <input id="signup-password" type="password" minlength="8" required placeholder="အနည်းဆုံး 8 လုံး ရိုက်ထည့်ပါ" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Password (8+ characters)</label>
+          <div class="relative">
+            <input id="signup-password" type="password" minlength="8" required placeholder="အနည်းဆုံး 8 လုံး ရိုက်ထည့်ပါ" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-velvet/90 border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
+            <button type="button" onclick="togglePasswordVisibility('signup-password')" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-gold">👁</button>
+          </div>
         </div>
         <button id="signup-submit-btn" type="submit" class="w-full py-3 rounded-xl gold-gradient text-obsidian font-extrabold text-xs tracking-wide shadow-lg hover:opacity-95 transition">
-          Sign Up
+          Create Account
         </button>
       </form>
 
-      <form id="form-login" onsubmit="handleLoginSubmit(event)" class="hidden space-y-3.5">
+      <form id="form-login" onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
         <div>
-          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Gmail / Phone</label>
-          <input id="login-identifier" type="text" oninput="checkTrustedDeviceAutoFill()" required placeholder="example@gmail.com (သို့) 09xxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Gmail or Phone Number</label>
+          <input id="login-identifier" type="text" oninput="checkTrustedDeviceAutoFill()" required placeholder="example@gmail.com (သို့) 09xxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet/90 border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
         </div>
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label class="block text-[11px] font-semibold text-slate-300">Password (8+ chars)</label>
+            <label class="block text-[11px] font-semibold text-slate-300">Password (8+ characters)</label>
             <span id="trusted-device-badge" class="hidden text-[10px] font-bold text-emerald-400">✔ Trusted Device</span>
           </div>
-          <input id="login-password" type="password" placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
+          <div class="relative">
+            <input id="login-password" type="password" placeholder="Password (8+ characters)" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-velvet/90 border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
+            <button type="button" onclick="togglePasswordVisibility('login-password')" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-gold">👁</button>
+          </div>
         </div>
         <div class="flex items-center justify-between pt-0.5">
           <label class="inline-flex items-center gap-2 cursor-pointer">
             <input id="login-remember-checkbox" type="checkbox" class="w-4 h-4 rounded accent-[#D4AF37] bg-velvet border-white/20 cursor-pointer" />
-            <span class="text-xs font-semibold text-champagne">remember</span>
+            <span class="text-xs font-semibold text-champagne">Remember Me</span>
           </label>
-          <button type="button" onclick="openSupportChatModal()" class="text-xs font-semibold text-gold hover:underline">Forget Password</button>
+          <button type="button" onclick="openSupportChoiceModal('Need Password Help?')" class="text-xs font-semibold text-gold hover:underline">Need Password Help?</button>
         </div>
         <button id="login-submit-btn" type="submit" class="w-full py-3 rounded-xl gold-gradient text-obsidian font-extrabold text-xs tracking-wide shadow-lg hover:opacity-95 transition">
-          Login
+          Sign In
+        </button>
+      </form>
+
+      <!-- Developer Credit Location 1: Login / Sign-Up Footer -->
+      <div class="text-center text-[10px] text-slate-300/85 pt-2 border-t border-white/10">
+        © 2026 AURELIA <span class="live-version-badge font-mono text-champagne">v3.8.2</span> · Developed by Nadi Shein Lin
+      </div>
+    </div>
+  </div>
+
+  <!-- 9A. 2-CHOICE SUPPORT MODAL (TELEGRAM OR LIVE IN-APP SUPPORT CHAT) -->
+  <div id="support-choice-modal" class="fixed inset-0 z-[84] bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="smooth-modal-card velvet-panel rounded-3xl max-w-sm w-full p-5 space-y-4 gold-glow border border-gold/40">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="support-choice-title" class="font-display full-title text-base font-bold text-white">AURELIA Support</h3>
+          <p class="text-[11px] text-slate-400">ဆက်သွယ်လိုသည့် နည်းလမ်းကို ရွေးချယ်ပါ</p>
+        </div>
+        <button type="button" onclick="closeSupportChoiceModal()" class="w-8 h-8 rounded-full bg-velvetElevated text-slate-300 text-xs flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <button type="button" onclick="launchAdminTelegramDirect()" class="w-full p-3.5 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-left flex items-center justify-between transition">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-sky-500/25 text-sky-300 flex items-center justify-center text-lg font-bold">✈</span>
+            <div>
+              <div class="text-xs font-extrabold text-white">Telegram Direct</div>
+              <div id="support-choice-tg-sub" class="text-[10px] text-sky-200 truncate max-w-[190px]">Admin Telegram Link</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-sky-300">Open ›</span>
+        </button>
+
+        <button type="button" onclick="closeSupportChoiceModal(); openLiveSupportChatBox();" class="w-full p-3.5 rounded-2xl gold-gradient text-obsidian text-left flex items-center justify-between shadow-lg transition">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-obsidian/20 text-obsidian flex items-center justify-center text-lg font-extrabold">💬</span>
+            <div>
+              <div class="text-xs font-extrabold">Admin Support Chat</div>
+              <div class="text-[10px] font-semibold opacity-85">App အတွင်း တိုက်ရိုက် စာ/ဓာတ်ပုံ ပို့ရန်</div>
+            </div>
+          </div>
+          <span class="text-xs font-extrabold">Chat ›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9B. 1-ON-1 LIVE IN-APP SUPPORT CHAT BOX (TEXT + PHOTO + AI AUTO-REPLY + ADMIN ONLINE DOT + 7D AUTO-DELETE) -->
+  <div id="live-support-chat-modal" class="fixed inset-0 z-[86] bg-black/85 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4">
+    <div class="smooth-modal-card velvet-panel rounded-3xl max-w-md w-full h-[86dvh] max-h-[680px] flex flex-col overflow-hidden gold-glow border border-gold/40">
+      <div class="px-4 py-3 bg-velvet border-b border-gold/25 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl gold-gradient text-obsidian flex items-center justify-center text-base font-extrabold shrink-0">🎧</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h3 class="font-display full-title text-sm font-bold text-white truncate">Admin Support Chat</h3>
+              <span id="chat-admin-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-700/60 text-slate-300">
+                <span id="chat-admin-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                <span id="chat-admin-status-text">Offline</span>
+              </span>
+            </div>
+            <p class="text-[10px] text-slate-400 truncate">7-Day Auto-Delete · Developed by Nadi Shein Lin</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="launchAdminTelegramDirect()" class="px-2.5 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px] font-bold">TG</button>
+          <button type="button" onclick="closeLiveSupportChatBox()" class="w-8 h-8 rounded-full bg-velvetElevated text-slate-300 hover:text-white flex items-center justify-center text-xs">✕</button>
+        </div>
+      </div>
+
+      <div id="live-chat-messages-list" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 bg-[#09090B]/70">
+        <div class="text-center text-[11px] text-slate-400 py-6">Loading chat...</div>
+      </div>
+
+      <div id="live-chat-img-preview-bar" class="hidden px-3.5 py-2 bg-velvet border-t border-white/10 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <img id="live-chat-pending-img" src="" class="w-10 h-10 rounded-lg object-cover border border-gold/40" alt="Preview" />
+          <span class="text-[11px] text-champagne truncate">ဓာတ်ပုံ ပို့ရန် အဆင်သင့်ဖြစ်ပါပြီ</span>
+        </div>
+        <button type="button" onclick="clearPendingChatImage()" class="text-xs text-rose-300 font-bold px-2 py-1">✕</button>
+      </div>
+
+      <form onsubmit="handleUserSendChatMessage(event)" class="p-3 bg-velvet border-t border-gold/20 flex items-center gap-2 shrink-0">
+        <label class="w-9 h-9 rounded-xl bg-velvetElevated border border-gold/30 text-champagne flex items-center justify-center cursor-pointer text-sm shrink-0" title="Send Photo">
+          📷
+          <input id="live-chat-photo-input" type="file" accept="image/*" onchange="handleChatPhotoSelected(event)" class="hidden" />
+        </label>
+        <input id="live-chat-text-input" type="text" placeholder="Admin ထံ စာရေးပို့ပါ..." class="flex-1 px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
+        <button id="live-chat-send-btn" type="submit" class="px-4 py-2 rounded-xl gold-gradient text-obsidian font-extrabold text-xs shadow shrink-0">
+          Send
         </button>
       </form>
     </div>
   </div>
 
-  <!-- 9. ADMIN SUPPORT & PASSWORD RECOVERY CHAT MODAL -->
-  <div id="admin-chat-modal" class="fixed inset-0 z-[85] bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="smooth-modal-card velvet-panel rounded-3xl max-w-md w-full p-6 space-y-4 gold-glow">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl gold-gradient text-obsidian flex items-center justify-center font-bold text-lg">💬</div>
-          <div>
-            <h3 class="font-display full-title text-base font-bold text-white">AURELIA Admin Support</h3>
-            <p class="text-[11px] text-champagne">Help / Password Recovery / Device Unlock</p>
-          </div>
-        </div>
-        <button onclick="closeAdminChatModal()" class="p-2 rounded-xl bg-velvetElevated text-slate-400 hover:text-white">✕</button>
-      </div>
-
-      <div class="p-4 rounded-2xl bg-velvet border border-gold/25 text-xs text-slate-300 space-y-2 leading-relaxed">
-        <p>သင့်အကောင့်၏ <span class="text-champagne font-semibold">အမည် / Gmail / ဖုန်းနံပါတ်</span> (နှင့် Transaction ID) ကို Admin Chat သို့ ပေးပို့နိုင်ပါသည်။</p>
-        <div class="pt-1 flex items-center justify-between text-[11px] bg-velvetElevated px-3 py-2 rounded-xl">
-          <span class="text-slate-400">Admin Chat:</span>
-          <span id="admin-chat-link-display" class="text-gold font-semibold truncate max-w-[210px]">In-App Support Ready</span>
-        </div>
-      </div>
-
-      <div id="support-admin-replies-box" class="hidden space-y-1.5 max-h-36 overflow-y-auto"></div>
-
-      <div class="flex flex-col gap-2.5">
-        <button onclick="launchAdminChatExternal()" class="w-full py-3 rounded-xl gold-gradient text-obsidian font-extrabold text-xs shadow-lg">
-          Open Admin Chat
-        </button>
-        <div class="border-t border-white/10 pt-3 space-y-2">
-          <input id="recovery-request-input" type="text" placeholder="Name + Gmail / Phone + Request" class="w-full px-3 py-2 rounded-xl bg-velvet border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
-          <button onclick="sendInAppRecoveryRequest()" class="w-full py-2.5 rounded-xl bg-velvetElevated border border-gold/35 text-champagne font-bold text-xs hover:bg-gold/10 transition">
-            Send Request to Admin
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 10. TERMS & PRIVACY MODAL -->
+  <!-- 10. TERMS & PRIVACY MODAL (DEVELOPER CREDIT LOCATION 3: ABOUT / INFO) -->
   <div id="terms-modal" class="fixed inset-0 z-[88] bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="smooth-modal-card velvet-panel rounded-3xl max-w-md w-full p-6 space-y-4 gold-glow">
       <div class="flex items-center justify-between">
-        <h3 class="font-display full-title text-base font-bold text-champagne">Terms & DRM Privacy Policy</h3>
+        <h3 class="font-display full-title text-base font-bold text-champagne">About AURELIA & Privacy</h3>
         <button onclick="closeTermsModal()" class="p-2 rounded-xl bg-velvetElevated text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div class="p-3 rounded-2xl bg-velvet border border-gold/25 text-xs space-y-1">
+        <div class="font-bold text-white">AURELIA Manga · <span class="live-version-badge font-mono text-champagne">v3.8.2</span></div>
+        <div class="text-champagne font-semibold">Developed by Nadi Shein Lin</div>
       </div>
       <div class="text-xs text-slate-300 space-y-2 leading-relaxed">
         <p>၁။ AURELIA ရှိ Manga, Manhwa နှင့် Manhua ပုံများအားလုံးကို Copyright & DRM ဖြင့် ကာကွယ်ထားပါသည်။</p>
@@ -1163,7 +1270,7 @@
     </div>
   </div>
 
-  <!-- PART 1: CORE UI -->
+  <!-- PART 1: CORE UI + INSTANT STARTUP RENDER -->
   <script>
     const DEFAULT_GENRE_LIBRARY = [
       'Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Historical', 'Horror', 'Isekai',
@@ -1174,20 +1281,95 @@
 
     const CURRENT_APP_VERSION_CODE = 382;
     const CURRENT_APP_VERSION_NAME = 'v3.8.2';
+    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
     const KEEP_LATEST_ACTIVITY_COUNT = 7;
+    const KEEP_LATEST_PAYMENTS_COUNT = 3;
+
+    const STORAGE_KEYS = {
+      DEVICE_ID: 'aurelia_device_id_v3',
+      GUEST_CHAT_ID: 'aurelia_guest_chat_thread_v1',
+      SESSION: 'aurelia_active_session_v3',
+      TRUSTED_TOKENS: 'aurelia_trusted_devices_v3',
+      READING_PROGRESS: 'aurelia_reading_progress_v1',
+      READ_CHAPTERS: 'aurelia_read_chapters_v1',
+      FAVORITES: 'aurelia_favorites_v1',
+      PREFS: 'aurelia_user_prefs_v1',
+      LANG: 'aurelia_app_lang_v1',
+      THEME: 'aurelia_theme_mode_v1',
+      INSTALLED_VER: 'aurelia_installed_ver_code_v1',
+      USER_RATINGS: 'aurelia_user_ratings_v1',
+      VIEWED_SERIES: 'aurelia_viewed_series_v1',
+      CACHED_CATALOG: 'aurelia_cached_catalog_v1',
+      CACHED_CONFIG: 'aurelia_cached_config_v1',
+      CACHED_UPDATE: 'aurelia_cached_update_v1',
+      CACHED_USER: 'aurelia_cached_user_v1',
+      CACHED_PAYMENTS: 'aurelia_cached_payments_v1'
+    };
+
+    const DEFAULT_REMOTE_CONFIG = {
+      adminChatLink: '',
+      authBgImage: '',
+      authBgOpacity: 100,
+      authBgBlur: 0,
+      highlightsEnabled: true,
+      highlightImages: [],
+      maxAccountsPerDevice: 2,
+      genreLibrary: DEFAULT_GENRE_LIBRARY,
+      categoryLayouts: {
+        Manhwa: { bg: 'white', gap: 'seamless' },
+        Manga: { bg: 'dark', gap: 'spaced' },
+        Manhua: { bg: 'white', gap: 'seamless' }
+      },
+      cloudinary: { cloudName: 'ab6fllmp', uploadPreset: 'aurelia_unsigned' },
+      packages: {
+        '1M': { code: '1M', label: '1 MONTH', days: 30, price: 5000, subtitle: 'All Premium Chapters + Ad-Free Reading' },
+        '3M': { code: '3M', label: '3 MONTHS', days: 90, price: 13500, subtitle: 'Popular · Full Access + Ad-Free', badge: 'POPULAR' },
+        '6M': { code: '6M', label: '6 MONTHS', days: 180, price: 25000, subtitle: 'Best Value · Full Access + Ad-Free' }
+      },
+      paymentMethods: {
+        KBZPay: { enabled: true, label: 'KBZPay', accountName: 'U TIN OO', phone: '09967743898', note: 'payment', qrImage: '' },
+        WaveMoney: { enabled: true, label: 'Wave Money', accountName: 'Soe Min Thu', phone: '09989164452', note: 'payment', qrImage: '' }
+      }
+    };
+
+    function readLocal(key, fallback) {
+      try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch { return fallback; }
+    }
+    function writeLocal(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    function getOrCreateDeviceId() {
+      let devId = localStorage.getItem(STORAGE_KEYS.DEVICE_ID);
+      if (!devId) {
+        devId = 'DEV-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+        localStorage.setItem(STORAGE_KEYS.DEVICE_ID, devId);
+      }
+      return devId;
+    }
+    const CURRENT_DEVICE_ID = getOrCreateDeviceId();
+
+    // Hydrate cached snapshots immediately for Instant Startup Render
+    const initialCachedCatalog = readLocal(STORAGE_KEYS.CACHED_CATALOG, []);
+    const initialCachedConfig = readLocal(STORAGE_KEYS.CACHED_CONFIG, null);
+    const initialCachedUpdate = readLocal(STORAGE_KEYS.CACHED_UPDATE, null);
+    const activeSessionObj = readLocal(STORAGE_KEYS.SESSION, null);
+    const initialCachedUser = activeSessionObj?.identifier ? readLocal(STORAGE_KEYS.CACHED_USER, null) : null;
+    const initialCachedPayments = activeSessionObj?.identifier ? readLocal(STORAGE_KEYS.CACHED_PAYMENTS, []) : [];
 
     window.AURELIA_STATE = {
       currentView: 'home',
       lang: 'my',
       themeMode: 'dark',
       authUser: null,
-      currentUserData: null,
-      myPaymentsList: [],
-      supportReplies: [],
-      cloudCatalog: [],
-      remoteConfig: null,
-      remoteAppUpdate: null,
+      currentUserData: initialCachedUser,
+      myPaymentsList: Array.isArray(initialCachedPayments) ? initialCachedPayments : [],
+      supportChatMessages: [],
+      adminOnlinePresence: false,
+      cloudCatalog: Array.isArray(initialCachedCatalog) ? initialCachedCatalog : [],
+      remoteConfig: initialCachedConfig,
+      remoteAppUpdate: initialCachedUpdate,
       quickChipFilter: 'ALL',
       advFilters: {
         type: 'ALL',
@@ -1295,43 +1477,64 @@
       }
     };
 
-    const STORAGE_KEYS = {
-      DEVICE_ID: 'aurelia_device_id_v3',
-      SESSION: 'aurelia_active_session_v3',
-      TRUSTED_TOKENS: 'aurelia_trusted_devices_v3',
-      READING_PROGRESS: 'aurelia_reading_progress_v1',
-      READ_CHAPTERS: 'aurelia_read_chapters_v1',
-      FAVORITES: 'aurelia_favorites_v1',
-      PREFS: 'aurelia_user_prefs_v1',
-      LANG: 'aurelia_app_lang_v1',
-      THEME: 'aurelia_theme_mode_v1',
-      INSTALLED_VER: 'aurelia_installed_ver_code_v1',
-      SUPPORT_REQS: 'aurelia_my_support_reqs_v1',
-      USER_RATINGS: 'aurelia_user_ratings_v1',
-      VIEWED_SERIES: 'aurelia_viewed_series_v1'
-    };
+    window.AURELIA_STATE.prefs = { ...window.AURELIA_STATE.prefs, ...readLocal(STORAGE_KEYS.PREFS, {}) };
+    window.AURELIA_STATE.lang = localStorage.getItem(STORAGE_KEYS.LANG) === 'en' ? 'en' : 'my';
+    window.AURELIA_STATE.themeMode = localStorage.getItem(STORAGE_KEYS.THEME) === 'light' ? 'light' : 'dark';
+    applyThemeModeClass();
 
-    const DEFAULT_REMOTE_CONFIG = {
-      adminChatLink: '',
-      highlightsEnabled: true,
-      highlightImages: [],
-      maxAccountsPerDevice: 2,
-      genreLibrary: DEFAULT_GENRE_LIBRARY,
-      categoryLayouts: {
-        Manhwa: { bg: 'white', gap: 'seamless' },
-        Manga: { bg: 'dark', gap: 'spaced' },
-        Manhua: { bg: 'white', gap: 'seamless' }
-      },
-      cloudinary: { cloudName: 'ab6fllmp', uploadPreset: 'aurelia_unsigned' },
-      packages: {
-        '1M': { code: '1M', label: '1 MONTH', days: 30, price: 5000, subtitle: 'All Premium Chapters + Ad-Free Reading' },
-        '3M': { code: '3M', label: '3 MONTHS', days: 90, price: 13500, subtitle: 'Popular · Full Access + Ad-Free', badge: 'POPULAR' },
-        '6M': { code: '6M', label: '6 MONTHS', days: 180, price: 25000, subtitle: 'Best Value · Full Access + Ad-Free' }
-      },
-      paymentMethods: {
-        KBZPay: { enabled: true, label: 'KBZPay', accountName: 'U TIN OO', phone: '09967743898', note: 'payment', qrImage: '' },
-        WaveMoney: { enabled: true, label: 'Wave Money', accountName: 'Soe Min Thu', phone: '09989164452', note: 'payment', qrImage: '' }
+    function getOrCreateGuestChatThreadId() {
+      let gid = localStorage.getItem(STORAGE_KEYS.GUEST_CHAT_ID);
+      if (!gid) {
+        gid = 'GUEST_' + CURRENT_DEVICE_ID + '_' + Math.random().toString(36).substring(2, 7).toUpperCase();
+        localStorage.setItem(STORAGE_KEYS.GUEST_CHAT_ID, gid);
       }
+      return gid;
+    }
+
+    function getActiveChatThreadId() {
+      const user = window.AURELIA_STATE.currentUserData;
+      if (user && user.id) return `CHAT_${user.id}`;
+      return `CHAT_${getOrCreateGuestChatThreadId()}`;
+    }
+
+    function getActiveVersionLabel() {
+      const upd = window.AURELIA_STATE.remoteAppUpdate;
+      if (upd && upd.versionName) return String(upd.versionName);
+      return CURRENT_APP_VERSION_NAME;
+    }
+
+    function syncLiveVersionBadges() {
+      const verText = getActiveVersionLabel();
+      document.querySelectorAll('.live-version-badge').forEach(el => {
+        el.textContent = verText;
+      });
+    }
+
+    function applyAuthBackgroundFromConfig() {
+      const cfg = getConfig();
+      const bgLayer = document.getElementById('auth-bg-layer');
+      const scrim = document.getElementById('auth-bg-scrim');
+      if (!bgLayer) return;
+      const rawUrl = (cfg.authBgImage || '').trim();
+      const opVal = Math.max(0, Math.min(100, Number(cfg.authBgOpacity ?? 100))) / 100;
+      const blurVal = Math.max(0, Math.min(30, Number(cfg.authBgBlur ?? 0)));
+      if (rawUrl) {
+        bgLayer.style.backgroundImage = `url("${optimizeImageUrl(rawUrl, 1600)}")`;
+        bgLayer.style.opacity = String(opVal);
+        bgLayer.style.filter = blurVal > 0 ? `blur(${blurVal}px)` : 'none';
+        bgLayer.classList.remove('hidden');
+        if (scrim) scrim.classList.remove('hidden');
+      } else {
+        bgLayer.style.backgroundImage = '';
+        bgLayer.classList.add('hidden');
+        if (scrim) scrim.classList.add('hidden');
+      }
+    }
+
+    window.togglePasswordVisibility = function(inputId) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      inp.type = inp.type === 'password' ? 'text' : 'password';
     };
 
     window.setAppThemeMode = function(mode) {
@@ -1356,13 +1559,13 @@
       if (sub) sub.textContent = isLight ? 'Light Mode' : 'Dark Mode';
     }
 
-    // Version comparison: only show update if remote versionCode > current installed versionCode
     function getEffectiveInstalledVersionCode() {
       const saved = Number(localStorage.getItem(STORAGE_KEYS.INSTALLED_VER)) || 0;
       return Math.max(CURRENT_APP_VERSION_CODE, saved);
     }
 
     function evaluateAppUpdateStatus() {
+      syncLiveVersionBadges();
       const upd = window.AURELIA_STATE.remoteAppUpdate;
       const topBtn = document.getElementById('top-update-noti-btn');
       const homeBanner = document.getElementById('home-update-banner');
@@ -1377,7 +1580,7 @@
         if (topBtn) topBtn.classList.add('hidden');
         if (homeBanner) homeBanner.classList.add('hidden');
         if (lockScreen) { lockScreen.classList.add('hidden'); lockScreen.classList.remove('flex'); }
-        if (settingsSub) settingsSub.textContent = `${CURRENT_APP_VERSION_NAME} · Up to date`;
+        if (settingsSub) settingsSub.textContent = `${getActiveVersionLabel()} · Up to date`;
         return;
       }
 
@@ -1395,7 +1598,7 @@
         homeBanner.classList.remove('hidden');
         document.getElementById('home-update-banner-title').textContent = `⬆ Update ${upd.versionName} Available (Current: ${CURRENT_APP_VERSION_NAME})`;
         document.getElementById('home-update-banner-sub').textContent = isOverdue
-          ? '၇ ရက် ကျော်သွားပြီ ဖြစ်သည့်အတွက် Update တင်ပြီးမှသာ ဆက်လက်အသုံးပြုနိုင်ပါမည်။'
+          ? '၇ ရက် ကျော်သွားပြီ ဖြစ်သည့်အတွက် Update တင်ပြီးမှသာ Version အသစ်ဖြင့် ပြန်လည်အသုံးပြုနိုင်ပါမည်။'
           : `၇ ရက်အတွင်း Update တင်ပါ (${daysLeft} ရက် ကျန်ရှိသည်) — ${upd.releaseNotes || ''}`;
       }
       if (settingsSub) {
@@ -1403,7 +1606,7 @@
       }
 
       if (isOverdue && lockScreen) {
-        document.getElementById('mandatory-lock-desc').textContent = `Version ${upd.versionName} ထွက်ရှိပြီး ${upd.graceDays || 7} ရက် ကျော်သွားပြီ ဖြစ်သည့်အတွက် Update တင်ပြီးမှသာ ပြန်လည်အသုံးပြုနိုင်ပါမည်။`;
+        document.getElementById('mandatory-lock-desc').textContent = `Version ${upd.versionName} ထွက်ရှိပြီး ${upd.graceDays || 7} ရက် ကျော်သွားပြီ ဖြစ်သည့်အတွက် Update တင်ပြီးမှသာ Version အသစ်ဖြင့် ပြန်လည်အသုံးပြုနိုင်ပါမည်။`;
         document.getElementById('mandatory-lock-notes').textContent = upd.releaseNotes || 'Please install the latest app version to continue.';
         lockScreen.classList.remove('hidden');
         lockScreen.classList.add('flex');
@@ -1417,7 +1620,7 @@
       const upd = window.AURELIA_STATE.remoteAppUpdate;
       const installedVer = getEffectiveInstalledVersionCode();
       if (!upd || (Number(upd.versionCode) || 0) <= installedVer) {
-        showToast(`${CURRENT_APP_VERSION_NAME} — လက်ရှိ ဗားရှင်းအသစ် သုံးနေပါတယ် ✔`, 'success');
+        showToast(`${getActiveVersionLabel()} — လက်ရှိ ဗားရှင်းအသစ် သုံးနေပါတယ် ✔`, 'success');
         return;
       }
       const enforcedAtMs = Number(upd.enforcedAtMs) || ((Number(upd.publishedAtMs) || Date.now()) + 7 * 86400000);
@@ -1463,6 +1666,12 @@
       return [...latestSeven, ...validOlder].slice(0, KEEP_LATEST_ACTIVITY_COUNT);
     }
 
+    function keepLatestThreePayments(list) {
+      const arr = Array.isArray(list) ? [...list] : [];
+      arr.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
+      return arr.slice(0, KEEP_LATEST_PAYMENTS_COUNT);
+    }
+
     let scrollDimTimer = null;
     function setupPinnedTopScrollDimming() {
       const topBars = document.querySelectorAll('.pinned-top-chrome');
@@ -1477,28 +1686,6 @@
       };
       window.addEventListener('scroll', onScrollActivity, { passive: true });
     }
-
-    function getOrCreateDeviceId() {
-      let devId = localStorage.getItem(STORAGE_KEYS.DEVICE_ID);
-      if (!devId) {
-        devId = 'DEV-' + Math.random().toString(36).substring(2, 10).toUpperCase();
-        localStorage.setItem(STORAGE_KEYS.DEVICE_ID, devId);
-      }
-      return devId;
-    }
-    const CURRENT_DEVICE_ID = getOrCreateDeviceId();
-
-    function readLocal(key, fallback) {
-      try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch { return fallback; }
-    }
-    function writeLocal(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
-    }
-
-    window.AURELIA_STATE.prefs = { ...window.AURELIA_STATE.prefs, ...readLocal(STORAGE_KEYS.PREFS, {}) };
-    window.AURELIA_STATE.lang = localStorage.getItem(STORAGE_KEYS.LANG) === 'en' ? 'en' : 'my';
-    window.AURELIA_STATE.themeMode = localStorage.getItem(STORAGE_KEYS.THEME) === 'light' ? 'light' : 'dark';
-    applyThemeModeClass();
 
     function optimizeImageUrl(url, width = 1100) {
       if (!url || typeof url !== 'string') return '';
@@ -1675,6 +1862,7 @@
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       if (!container) return;
+      container.innerHTML = '';
       const colors = {
         success: 'border-emerald-500/50 text-emerald-200',
         error: 'border-rose-500/50 text-rose-200',
@@ -1685,7 +1873,7 @@
       el.className = `velvet-panel px-4 py-3 rounded-xl border ${colors[type] || colors.info} text-xs font-semibold shadow-2xl text-center leading-relaxed transition-all duration-300`;
       el.textContent = message;
       container.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 4200);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3800);
     }
 
     window.copyText = function(text) {
@@ -1715,8 +1903,12 @@
         window.closeUserUpdateModal();
         return true;
       }
-      if (!document.getElementById('admin-chat-modal').classList.contains('hidden')) {
-        window.closeAdminChatModal();
+      if (!document.getElementById('live-support-chat-modal').classList.contains('hidden')) {
+        window.closeLiveSupportChatBox();
+        return true;
+      }
+      if (!document.getElementById('support-choice-modal').classList.contains('hidden')) {
+        window.closeSupportChoiceModal();
         return true;
       }
       if (!document.getElementById('terms-modal').classList.contains('hidden')) {
@@ -1755,7 +1947,8 @@
       if (!document.getElementById('series-modal').classList.contains('hidden')) { closeSeriesModal(); return; }
       if (!document.getElementById('advanced-search-modal').classList.contains('hidden')) { closeAdvancedSearchModal(); return; }
       if (!document.getElementById('user-update-modal').classList.contains('hidden')) { closeUserUpdateModal(); return; }
-      if (!document.getElementById('admin-chat-modal').classList.contains('hidden')) { closeAdminChatModal(); return; }
+      if (!document.getElementById('live-support-chat-modal').classList.contains('hidden')) { closeLiveSupportChatBox(); return; }
+      if (!document.getElementById('support-choice-modal').classList.contains('hidden')) { closeSupportChoiceModal(); return; }
       if (!document.getElementById('terms-modal').classList.contains('hidden')) { closeTermsModal(); return; }
       if (!document.getElementById('auth-modal').classList.contains('hidden')) { closeAuthModal(); return; }
       const stack = window.AURELIA_STATE.historyStack;
@@ -1791,10 +1984,12 @@
       }
     };
 
-    window.openAuthModal = function(defaultTab = 'signup', hintText = '', afterAction = null) {
+    window.openAuthModal = function(defaultTab = 'login', hintText = '', afterAction = null) {
       if (typeof afterAction === 'function') pendingPostAuthAction = afterAction;
       if (hintText) document.getElementById('auth-context-hint').textContent = hintText;
       document.getElementById('signup-success-banner').classList.add('hidden');
+      applyAuthBackgroundFromConfig();
+      syncLiveVersionBadges();
       switchAuthTab(defaultTab);
       const modal = document.getElementById('auth-modal');
       modal.classList.remove('hidden');
@@ -1873,49 +2068,126 @@
       else navigateTo('history');
     };
 
-    function renderSupportRepliesInModal() {
-      const box = document.getElementById('support-admin-replies-box');
-      if (!box) return;
-      const myReqIds = readLocal(STORAGE_KEYS.SUPPORT_REQS, []);
-      const replies = (window.AURELIA_STATE.supportReplies || []).filter(r => r.adminReply && myReqIds.includes(r.id));
-      if (replies.length === 0) {
-        box.classList.add('hidden');
-        box.innerHTML = '';
+    window.openSupportChoiceModal = function(customTitle = 'AURELIA Support') {
+      const cfg = getConfig();
+      document.getElementById('support-choice-title').textContent = customTitle;
+      document.getElementById('support-choice-tg-sub').textContent = cfg.adminChatLink || 'Admin Telegram Link';
+      const m = document.getElementById('support-choice-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.closeSupportChoiceModal = function() {
+      const m = document.getElementById('support-choice-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    window.openSupportChoiceOrChat = function() {
+      openSupportChoiceModal('AURELIA Support');
+    };
+
+    window.launchAdminTelegramDirect = function() {
+      const cfg = getConfig();
+      const raw = (cfg.adminChatLink || '').trim();
+      if (!raw) {
+        showToast('Admin က Telegram Link မထည့်ရသေးပါ — In-App Chat ကို အသုံးပြုပါ', 'warning');
+        closeSupportChoiceModal();
+        openLiveSupportChatBox();
         return;
       }
-      box.classList.remove('hidden');
-      box.innerHTML = replies.map(r => `
-        <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs space-y-1">
-          <div class="text-[10px] font-extrabold text-emerald-300">♛ Admin Reply (${r.repliedAt || r.createdAt})</div>
-          <div class="text-white">${r.adminReply}</div>
-        </div>
-      `).join('');
+      const url = raw.startsWith('http') ? raw : (raw.startsWith('@') ? `https://t.me/${raw.slice(1)}` : `https://t.me/${raw}`);
+      window.open(url, '_blank', 'noopener');
+    };
+
+    function updateAdminOnlineIndicatorUI() {
+      const online = window.AURELIA_STATE.adminOnlinePresence === true;
+      const fabDot = document.getElementById('fab-admin-online-dot');
+      const badge = document.getElementById('chat-admin-status-badge');
+      const dot = document.getElementById('chat-admin-dot');
+      const txt = document.getElementById('chat-admin-status-text');
+      if (fabDot) fabDot.classList.toggle('hidden', !online);
+      if (badge && dot && txt) {
+        if (online) {
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+          txt.textContent = 'Online';
+        } else {
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-700/60 text-slate-300';
+          dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+          txt.textContent = 'Offline';
+        }
+      }
     }
 
-    window.openSupportChatModal = function() {
-      const cfg = getConfig();
-      const user = window.AURELIA_STATE.currentUserData;
-      document.getElementById('admin-chat-link-display').textContent = cfg.adminChatLink || 'In-App Admin Support Ready';
-      const prefill = user?.displayIdentifier || document.getElementById('login-identifier').value.trim();
-      if (prefill && !document.getElementById('recovery-request-input').value) {
-        document.getElementById('recovery-request-input').value = prefill;
+    function renderLiveChatMessagesUI() {
+      const listEl = document.getElementById('live-chat-messages-list');
+      if (!listEl) return;
+      updateAdminOnlineIndicatorUI();
+      const now = Date.now();
+      const msgs = (window.AURELIA_STATE.supportChatMessages || [])
+        .filter(m => (now - (Number(m.timestamp) || 0)) < SEVEN_DAYS_MS)
+        .sort((a, b) => (Number(a.timestamp) || 0) - (Number(b.timestamp) || 0));
+
+      if (msgs.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center text-xs text-slate-400 py-8 space-y-1">
+            <div>Admin နှင့် တိုက်ရိုက် စကားပြောရန် အောက်မှ စာ သို့မဟုတ် ဓာတ်ပုံ ပို့ပါ။</div>
+            <div class="text-[10px] text-champagne">စကားပြောမှတ်တမ်းများကို ၇ ရက်ကျော်လျှင် အလိုအလျောက် ဖျက်ပေးပါသည်။</div>
+          </div>
+        `;
+        return;
       }
-      renderSupportRepliesInModal();
-      const modal = document.getElementById('admin-chat-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+
+      listEl.innerHTML = msgs.map(m => {
+        const isUser = m.sender === 'user';
+        const isAi = m.sender === 'ai';
+        const imgHtml = m.imageUrl ? `<img src="${optimizeImageUrl(m.imageUrl, 700)}" onclick="window.open(this.src, '_blank')" class="max-w-[210px] rounded-xl border border-white/15 mb-1.5 cursor-pointer pointer-events-auto" alt="Chat Photo"/>` : '';
+        const textHtml = m.text ? `<div class="whitespace-pre-wrap break-words">${m.text.replace(/</g, '&lt;')}</div>` : '';
+        const senderLabel = isUser ? 'You' : (isAi ? '✦ AI Assistant' : '♛ Admin');
+
+        if (isUser) {
+          return `
+            <div class="flex justify-end">
+              <div class="max-w-[80%] rounded-2xl rounded-br-sm px-3.5 py-2.5 gold-gradient text-obsidian text-xs font-semibold shadow">
+                <div class="text-[9px] font-extrabold opacity-75 mb-0.5">${senderLabel} · ${m.timeLabel || ''}</div>
+                ${imgHtml}
+                ${textHtml}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="flex justify-start">
+            <div class="max-w-[82%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 ${isAi ? 'bg-velvetElevated border border-gold/25 text-champagne' : 'bg-velvet border border-emerald-500/35 text-white'} text-xs shadow">
+              <div class="text-[9px] font-extrabold ${isAi ? 'text-gold' : 'text-emerald-300'} mb-0.5">${senderLabel} · ${m.timeLabel || ''}</div>
+              ${imgHtml}
+              ${textHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+      listEl.scrollTop = listEl.scrollHeight;
+    }
+
+    window.openLiveSupportChatBox = function() {
+      const m = document.getElementById('live-support-chat-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      if (typeof window.subscribeActiveSupportThread === 'function') {
+        window.subscribeActiveSupportThread();
+      }
+      renderLiveChatMessagesUI();
     };
-    window.closeAdminChatModal = function() {
-      const modal = document.getElementById('admin-chat-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+
+    window.closeLiveSupportChatBox = function() {
+      const m = document.getElementById('live-support-chat-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     };
-    window.launchAdminChatExternal = function() {
-      const cfg = getConfig();
-      if (cfg.adminChatLink && cfg.adminChatLink.startsWith('http')) window.open(cfg.adminChatLink, '_blank', 'noopener');
-      else showToast('Use the request form below to message Admin directly', 'info');
-    };
+
     window.openTermsModal = function() {
+      syncLiveVersionBadges();
       const modal = document.getElementById('terms-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -2026,6 +2298,7 @@
           series.ratingSum = curSum + star;
           series.ratingCount = curCount + 1;
         }
+        writeLocal(STORAGE_KEYS.CACHED_CATALOG, window.AURELIA_STATE.cloudCatalog);
         if (typeof window.syncSeriesRatingToCloud === 'function') {
           window.syncSeriesRatingToCloud(seriesId, series.ratingSum, series.ratingCount);
         }
@@ -2461,6 +2734,7 @@
         viewedMap[series.id] = true;
         writeLocal(STORAGE_KEYS.VIEWED_SERIES, viewedMap);
         series.viewsCount = (Number(series.viewsCount) || 0) + 1;
+        writeLocal(STORAGE_KEYS.CACHED_CATALOG, window.AURELIA_STATE.cloudCatalog);
         if (typeof window.incrementSeriesViewInCloud === 'function') {
           window.incrementSeriesViewInCloud(series.id, series.viewsCount);
         }
@@ -2837,7 +3111,7 @@
     window.clearAppReaderCache = function() {
       window.AURELIA_STATE.loadedChapterPanelsCache = {};
       document.getElementById('cache-size-label').textContent = '0.0 MB cached';
-      showToast('Cache cleared ✔', 'success');
+      showToast('Reader cache cleared ✔', 'success');
     };
 
     function updateTopStatusBar() {
@@ -2981,7 +3255,7 @@
 
     function renderHistoryView() {
       const user = window.AURELIA_STATE.currentUserData;
-      const list = window.AURELIA_STATE.myPaymentsList;
+      const list = keepLatestThreePayments(window.AURELIA_STATE.myPaymentsList);
       const expiryBox = document.getElementById('history-expiry-summary');
       const payList = document.getElementById('history-payments-list');
       const logList = document.getElementById('history-activity-log');
@@ -3033,8 +3307,8 @@
             <div class="w-14 h-14 rounded-2xl gold-gradient text-obsidian font-display font-extrabold text-2xl flex items-center justify-center mx-auto">A</div>
             <h2 class="font-display full-title text-xl font-bold text-white">Guest Visitor</h2>
             <div class="flex justify-center gap-3 pt-2">
-              <button onclick="openAuthModal('signup')" class="px-5 py-2.5 rounded-xl gold-gradient text-obsidian font-bold text-xs">Sign Up</button>
-              <button onclick="openAuthModal('login')" class="px-5 py-2.5 rounded-xl bg-velvetElevated border border-gold/40 text-champagne font-bold text-xs">Login</button>
+              <button onclick="openAuthModal('signup')" class="px-5 py-2.5 rounded-xl gold-gradient text-obsidian font-bold text-xs">Create Account</button>
+              <button onclick="openAuthModal('login')" class="px-5 py-2.5 rounded-xl bg-velvetElevated border border-gold/40 text-champagne font-bold text-xs">Sign In</button>
             </div>
           </div>
         `;
@@ -3048,6 +3322,7 @@
       document.getElementById('settings-membership-sub').textContent = premActive ? `${rank.label} · ${rank.key === 'special' ? 'VIP Lifetime' : daysLeft + ' days left'}` : 'Members Tier';
       document.getElementById('settings-device-sub').textContent = `${CURRENT_DEVICE_ID} · 1-Device Active`;
 
+      const usrCode = user.id || 'USR-MEMBER';
       card.innerHTML = `
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3.5 min-w-0">
@@ -3058,6 +3333,10 @@
                 <span class="px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase ${premActive ? 'gold-gradient text-obsidian' : 'bg-emerald-500/20 text-emerald-300'}">${rank.label}</span>
               </div>
               <p class="text-xs text-slate-400 truncate mt-0.5">${user.displayIdentifier}</p>
+              <div class="mt-1.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-velvet border border-gold/30">
+                <span class="font-mono text-[10px] font-bold text-champagne">${usrCode}</span>
+                <button type="button" onclick="copyText('${usrCode}')" class="px-1.5 py-0.5 rounded bg-velvetElevated text-[9px] font-extrabold text-gold hover:bg-gold/20">Copy</button>
+              </div>
             </div>
           </div>
           <button onclick="navigateTo('history')" class="px-3.5 py-2 rounded-xl bg-velvetElevated border border-gold/35 text-champagne font-bold text-xs shrink-0">History</button>
@@ -3088,8 +3367,11 @@
 
     window.refreshAllUI = function() {
       applyTranslations();
+      syncLiveVersionBadges();
+      applyAuthBackgroundFromConfig();
       evaluateAppUpdateStatus();
       updateTopStatusBar();
+      updateAdminOnlineIndicatorUI();
       renderHighlightsBillboard();
       updateImperialPassCard();
       renderContinueReadingSection();
@@ -3097,19 +3379,21 @@
       renderDynamicCheckoutUI();
       renderHistoryView();
       renderAccountView();
-      renderSupportRepliesInModal();
+      renderLiveChatMessagesUI();
     };
 
+    // Instant Startup Render immediately on launch using cached data
     setupSecurityDeterrents();
     setupPinnedTopScrollDimming();
     switchViewInternal('home', true);
+
     setInterval(() => {
       updateTopStatusBar();
       evaluateAppUpdateStatus();
     }, 30000);
   </script>
 
-  <!-- PART 2: FIREBASE CLOUD -->
+  <!-- PART 2: FIREBASE CLOUD + QUIET BACKGROUND SYNC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -3126,21 +3410,27 @@
 
     const appId = "aurelia-manga";
     const THREE_MINUTES_MS = 3 * 60 * 1000;
+    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
     const app = initializeApp(FIREBASE_WEB_CONFIG);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
     let liveReaderDocId = null;
     let liveReaderTimer = null;
+    let unsubChatThread = null;
+    let pendingChatImageUrl = '';
 
     async function reportUserAppErrorToAdmin(source, message, stackDetail = '') {
       try {
         const errId = 'UERR-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+        const user = window.AURELIA_STATE.currentUserData;
         await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'error_incidents', errId), {
           id: errId,
           source: `UserApp:${source}`,
           message: String(message || 'User App Error'),
           stack: String(stackDetail || '').slice(0, 600),
+          userId: user?.id || 'GUEST',
+          userName: user?.fullName || 'Guest',
           deviceId: CURRENT_DEVICE_ID,
           alarmActive: true,
           adminApprovedForAi: false,
@@ -3202,6 +3492,123 @@
       window.stopLiveReaderPresence();
     });
 
+    // 1-on-1 Support Chat Thread + 7-Day Auto-Cleanup + Smart AI Auto-Reply
+    window.subscribeActiveSupportThread = function() {
+      if (!window.AURELIA_STATE.authUser) return;
+      if (unsubChatThread) { unsubChatThread(); unsubChatThread = null; }
+      const threadId = getActiveChatThreadId();
+      const threadDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'support_chats', threadId);
+      unsubChatThread = onSnapshot(threadDocRef, async (snap) => {
+        if (!snap.exists()) {
+          window.AURELIA_STATE.supportChatMessages = [];
+          renderLiveChatMessagesUI();
+          return;
+        }
+        const tData = snap.data();
+        const now = Date.now();
+        const rawMsgs = Array.isArray(tData.messages) ? tData.messages : [];
+        const validMsgs = rawMsgs.filter(m => (now - (Number(m.timestamp) || 0)) < SEVEN_DAYS_MS);
+        window.AURELIA_STATE.supportChatMessages = validMsgs;
+        renderLiveChatMessagesUI();
+
+        if (validMsgs.length !== rawMsgs.length) {
+          try {
+            await setDoc(threadDocRef, { messages: validMsgs, updatedAt: now }, { merge: true });
+          } catch {}
+        }
+      });
+    };
+
+    window.handleChatPhotoSelected = async function(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const compressed = await compressImageFile(file, 800, 0.8);
+      const cfg = getConfig();
+      const uploaded = await uploadSlipToCloudinary(file, cfg.cloudinary?.cloudName || 'ab6fllmp', cfg.cloudinary?.uploadPreset || 'aurelia_unsigned', compressed);
+      pendingChatImageUrl = uploaded.slipUrl || compressed;
+      document.getElementById('live-chat-pending-img').src = pendingChatImageUrl;
+      document.getElementById('live-chat-img-preview-bar').classList.remove('hidden');
+    };
+
+    window.clearPendingChatImage = function() {
+      pendingChatImageUrl = '';
+      const inp = document.getElementById('live-chat-photo-input');
+      if (inp) inp.value = '';
+      document.getElementById('live-chat-img-preview-bar').classList.add('hidden');
+    };
+
+    window.handleUserSendChatMessage = async function(e) {
+      e.preventDefault();
+      if (!window.AURELIA_STATE.authUser) { showToast('Connecting...', 'warning'); return; }
+      const inputEl = document.getElementById('live-chat-text-input');
+      const text = (inputEl.value || '').trim();
+      const imgUrl = pendingChatImageUrl;
+      if (!text && !imgUrl) return;
+
+      const sendBtn = document.getElementById('live-chat-send-btn');
+      sendBtn.disabled = true;
+
+      try {
+        const user = window.AURELIA_STATE.currentUserData;
+        const threadId = getActiveChatThreadId();
+        const threadDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'support_chats', threadId);
+        const now = Date.now();
+        const timeLabel = new Date(now).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        const snap = await getDoc(threadDocRef);
+        const existing = snap.exists() && Array.isArray(snap.data().messages) ? snap.data().messages : [];
+        const activeMsgs = existing.filter(m => (now - (Number(m.timestamp) || 0)) < SEVEN_DAYS_MS);
+
+        const userMsg = {
+          id: 'MSG-' + now.toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 5).toUpperCase(),
+          sender: 'user',
+          text,
+          imageUrl: imgUrl || '',
+          timestamp: now,
+          timeLabel
+        };
+
+        const updatedMsgs = [...activeMsgs, userMsg];
+        const adminHasReplied = activeMsgs.some(m => m.sender === 'admin');
+        const userMsgCount = activeMsgs.filter(m => m.sender === 'user').length + 1;
+
+        if (!adminHasReplied) {
+          const aiReplyText = userMsgCount === 1
+            ? 'မင်္ဂလာပါဗျ'
+            : 'Admin မအားလပ်သေးပါသဖြင့် မေးမြန်းလိုရာများကို ပို့ပေးထားနိုင်ပါသည်';
+          updatedMsgs.push({
+            id: 'AI-' + (now + 1).toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 5).toUpperCase(),
+            sender: 'ai',
+            text: aiReplyText,
+            imageUrl: '',
+            timestamp: now + 1,
+            timeLabel: new Date(now + 1).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          });
+        }
+
+        const lastPreview = text || '📷 Photo';
+        await setDoc(threadDocRef, {
+          threadId,
+          userId: user?.id || getOrCreateGuestChatThreadId(),
+          userName: user?.fullName || 'Guest User',
+          userIdentifier: user?.displayIdentifier || CURRENT_DEVICE_ID,
+          lastMessage: lastPreview,
+          lastSender: 'user',
+          unreadByAdmin: true,
+          updatedAt: now,
+          messages: updatedMsgs
+        }, { merge: true });
+
+        inputEl.value = '';
+        clearPendingChatImage();
+      } catch (err) {
+        reportUserAppErrorToAdmin('SupportChatSend', err.message, err.stack);
+        showToast('Chat send error: ' + err.message, 'error');
+      } finally {
+        sendBtn.disabled = false;
+      }
+    };
+
     async function hashPasswordSHA256(plainText) {
       const encoder = new TextEncoder();
       const data = encoder.encode('AURELIA_SALT_2026::' + plainText);
@@ -3233,8 +3640,8 @@
       });
     }
 
-    async function uploadSlipToCloudinary(file, cloudName = 'ab6fllmp', uploadPreset = 'aurelia_unsigned') {
-      const fallbackDataUrl = window.AURELIA_CHECKOUT.slipDataUrl || (file ? await compressImageFile(file, 900, 0.78) : '');
+    async function uploadSlipToCloudinary(file, cloudName = 'ab6fllmp', uploadPreset = 'aurelia_unsigned', precompressedDataUrl = '') {
+      const fallbackDataUrl = precompressedDataUrl || window.AURELIA_CHECKOUT.slipDataUrl || (file ? await compressImageFile(file, 900, 0.78) : '');
       if (!cloudName || !uploadPreset) {
         return { slipUrl: fallbackDataUrl, slipDataUrl: fallbackDataUrl };
       }
@@ -3315,12 +3722,14 @@
           }
           activeSessionVersion = Number(data.sessionVersion) || 1;
           const cleanedLogs = applyMonthlyAndLatest7ActivityRule(data.activityLog || []);
-          window.AURELIA_STATE.currentUserData = { ...data, activityLog: cleanedLogs };
+          const nextUser = { ...data, activityLog: cleanedLogs };
+          window.AURELIA_STATE.currentUserData = nextUser;
+          writeLocal(STORAGE_KEYS.CACHED_USER, nextUser);
 
           if (Array.isArray(data.paymentIds) && data.paymentIds.length > 0) {
             const map = new Map();
             window.AURELIA_STATE.myPaymentsList.forEach(p => map.set(p.id, p));
-            for (const pid of data.paymentIds) {
+            for (const pid of data.paymentIds.slice(0, 6)) {
               if (!map.has(pid)) {
                 try {
                   const pSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'payments', pid));
@@ -3328,7 +3737,9 @@
                 } catch {}
               }
             }
-            window.AURELIA_STATE.myPaymentsList = Array.from(map.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+            const latest3 = keepLatestThreePayments(Array.from(map.values()));
+            window.AURELIA_STATE.myPaymentsList = latest3;
+            writeLocal(STORAGE_KEYS.CACHED_PAYMENTS, latest3);
           }
           window.refreshAllUI();
         }
@@ -3341,7 +3752,9 @@
       const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', encodeURIComponent(user.identifier)));
       if (snap.exists()) {
         const d = snap.data();
-        window.AURELIA_STATE.currentUserData = { ...d, activityLog: applyMonthlyAndLatest7ActivityRule(d.activityLog || []) };
+        const nextUser = { ...d, activityLog: applyMonthlyAndLatest7ActivityRule(d.activityLog || []) };
+        window.AURELIA_STATE.currentUserData = nextUser;
+        writeLocal(STORAGE_KEYS.CACHED_USER, nextUser);
       }
       window.refreshAllUI();
       showToast('Synced ✔', 'success');
@@ -3365,7 +3778,7 @@
       try {
         const existing = await getDoc(userDocRef);
         if (existing.exists()) {
-          showToast('Account already exists. Please Login.', 'warning');
+          showToast('Account already exists. Please Sign In.', 'warning');
           switchAuthTab('login');
           document.getElementById('login-identifier').value = rawIdentifier;
           return;
@@ -3409,12 +3822,12 @@
         document.getElementById('login-identifier').value = rawIdentifier;
         document.getElementById('login-password').value = '';
         document.getElementById('signup-success-banner').classList.remove('hidden');
-        showToast('Sign Up complete! Please Login.', 'success');
+        showToast('Sign Up complete! Please Sign In.', 'success');
       } catch (err) {
         reportUserAppErrorToAdmin('SignUp', err.message, err.stack);
         showToast('Sign Up Error: ' + err.message, 'error');
       } finally {
-        btn.disabled = false; btn.textContent = 'Sign Up';
+        btn.disabled = false; btn.textContent = 'Create Account';
       }
     };
 
@@ -3426,7 +3839,7 @@
       const password = document.getElementById('login-password').value;
       const rememberChecked = document.getElementById('login-remember-checkbox').checked;
       const identifier = normalizeIdentifier(rawIdentifier);
-      if (!identifier) { showToast('Enter Gmail or Phone', 'error'); return; }
+      if (!identifier) { showToast('Enter Gmail or Phone Number', 'error'); return; }
 
       const btn = document.getElementById('login-submit-btn');
       btn.disabled = true; btn.textContent = 'Signing In...';
@@ -3434,12 +3847,13 @@
       try {
         const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', encodeURIComponent(identifier));
         const snap = await getDoc(userDocRef);
-        if (!snap.exists()) { showToast('Account not found. Please Sign Up first.', 'error'); return; }
+        if (!snap.exists()) { showToast('Account not found. Please Create Account first.', 'error'); return; }
         const user = snap.data();
 
         if (user.suspended === true) { showToast('Account suspended by Admin', 'error'); return; }
 
-        if (user.bypassDeviceLock !== true && user.activeDeviceId && user.activeDeviceId !== CURRENT_DEVICE_ID) {
+        const isSameRegisteredPhone = (user.lastDeviceId === CURRENT_DEVICE_ID) || (user.createdDeviceId === CURRENT_DEVICE_ID);
+        if (user.bypassDeviceLock !== true && user.activeDeviceId && user.activeDeviceId !== CURRENT_DEVICE_ID && !isSameRegisteredPhone) {
           showToast(`Logged in on another device (${user.activeDeviceId}). Logout there first.`, 'error');
           return;
         }
@@ -3469,8 +3883,11 @@
         await setDoc(userDocRef, { authUid: authUser.uid, activeDeviceId: CURRENT_DEVICE_ID, lastDeviceId: CURRENT_DEVICE_ID, activityLog: logs }, { merge: true });
 
         activeSessionVersion = Number(user.sessionVersion) || 1;
-        window.AURELIA_STATE.currentUserData = { ...user, authUid: authUser.uid, activeDeviceId: CURRENT_DEVICE_ID, lastDeviceId: CURRENT_DEVICE_ID, activityLog: logs };
+        const nextUser = { ...user, authUid: authUser.uid, activeDeviceId: CURRENT_DEVICE_ID, lastDeviceId: CURRENT_DEVICE_ID, activityLog: logs };
+        window.AURELIA_STATE.currentUserData = nextUser;
+        writeLocal(STORAGE_KEYS.CACHED_USER, nextUser);
         subscribeToUserProfile(identifier);
+        window.subscribeActiveSupportThread();
         closeAuthModal();
         window.refreshAllUI();
         showToast(`Welcome ${user.fullName}`, 'success');
@@ -3479,7 +3896,7 @@
         reportUserAppErrorToAdmin('Login', err.message, err.stack);
         showToast('Login Error: ' + err.message, 'error');
       } finally {
-        btn.disabled = false; btn.textContent = 'Login';
+        btn.disabled = false; btn.textContent = 'Sign In';
       }
     };
 
@@ -3504,24 +3921,11 @@
       window.AURELIA_STATE.currentUserData = null;
       window.AURELIA_STATE.myPaymentsList = [];
       localStorage.removeItem(STORAGE_KEYS.SESSION);
+      localStorage.removeItem(STORAGE_KEYS.CACHED_USER);
+      localStorage.removeItem(STORAGE_KEYS.CACHED_PAYMENTS);
       window.refreshAllUI();
       switchViewInternal('home', true);
       if (!skipCloudRelease) showToast('Logged out & device lock released', 'info');
-    };
-
-    window.sendInAppRecoveryRequest = async function() {
-      const info = document.getElementById('recovery-request-input').value.trim();
-      if (!info) { showToast('Enter name & contact info', 'error'); return; }
-      const reqId = 'REC-' + Date.now().toString(36).toUpperCase();
-      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'recovery_requests', reqId), {
-        id: reqId, info, deviceId: CURRENT_DEVICE_ID, status: 'pending', timestamp: Date.now(), createdAt: new Date().toLocaleString()
-      });
-      const savedIds = readLocal(STORAGE_KEYS.SUPPORT_REQS, []);
-      savedIds.unshift(reqId);
-      writeLocal(STORAGE_KEYS.SUPPORT_REQS, savedIds.slice(0, 20));
-      document.getElementById('recovery-request-input').value = '';
-      renderSupportRepliesInModal();
-      showToast('Request sent to Admin ✔', 'success');
     };
 
     window.handleSlipFileChange = async function(event) {
@@ -3544,7 +3948,7 @@
       if (!window.AURELIA_CHECKOUT.slipDataUrl && !window.AURELIA_CHECKOUT.slipFile) { showToast('Screenshot required', 'error'); return; }
 
       const btn = document.getElementById('submit-payment-btn');
-      btn.disabled = true; btn.textContent = '⏳ Uploading to Cloudinary...';
+      btn.disabled = true; btn.textContent = '⏳ Uploading...';
 
       try {
         const txnKey = encodeURIComponent(window.AURELIA_CHECKOUT.selectedMethod + '_' + txnRaw.toUpperCase());
@@ -3575,7 +3979,7 @@
         };
         await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'payments', paymentId), paymentObj);
 
-        const updatedPaymentIds = [paymentId, ...(user.paymentIds || [])].slice(0, 50);
+        const updatedPaymentIds = [paymentId, ...(user.paymentIds || [])].slice(0, 10);
         const updatedLogs = applyMonthlyAndLatest7ActivityRule([
           { type: 'PAYMENT_SUBMITTED', title: `Submitted ${activePlan.code} (${Number(activePlan.price).toLocaleString()} MMK)`, detail: `Txn: ${txnRaw.toUpperCase()} · Pending`, timestamp: Date.now(), time: new Date().toLocaleString() },
           ...(user.activityLog || [])
@@ -3584,6 +3988,10 @@
 
         user.paymentIds = updatedPaymentIds;
         user.activityLog = updatedLogs;
+        writeLocal(STORAGE_KEYS.CACHED_USER, user);
+        const latest3 = keepLatestThreePayments([paymentObj, ...window.AURELIA_STATE.myPaymentsList]);
+        window.AURELIA_STATE.myPaymentsList = latest3;
+        writeLocal(STORAGE_KEYS.CACHED_PAYMENTS, latest3);
         window.AURELIA_CHECKOUT.slipFile = null;
         window.AURELIA_CHECKOUT.slipDataUrl = '';
         document.getElementById('checkout-txn-input').value = '';
@@ -3602,17 +4010,31 @@
       }
     };
 
+    // Background Quiet Cloud Sync (non-blocking after Instant Startup Render)
     async function initCloudConnection() {
       try {
         const cred = await signInAnonymously(auth);
         window.AURELIA_STATE.authUser = cred.user;
         document.getElementById('cloud-sync-indicator').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Secured Cloud';
+        window.subscribeActiveSupportThread();
+
+        onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'admin_presence', 'status'), (snap) => {
+          if (snap.exists()) {
+            const p = snap.data();
+            const isFresh = p.online === true && (Date.now() - (Number(p.lastSeen) || 0)) < 120000;
+            window.AURELIA_STATE.adminOnlinePresence = isFresh;
+          } else {
+            window.AURELIA_STATE.adminOnlinePresence = false;
+          }
+          updateAdminOnlineIndicatorUI();
+        });
 
         onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'app_update', 'latest'), (snap) => {
           if (snap.exists()) {
             const prevVer = window.AURELIA_STATE.remoteAppUpdate?.versionCode || 0;
             const info = snap.data();
             window.AURELIA_STATE.remoteAppUpdate = info;
+            writeLocal(STORAGE_KEYS.CACHED_UPDATE, info);
             evaluateAppUpdateStatus();
             if (Number(info.versionCode) > getEffectiveInstalledVersionCode() && Number(info.versionCode) !== prevVer) {
               showToast(`⬆ New App Version ${info.versionName} Available! (${info.graceDays || 7} days grace)`, 'warning');
@@ -3624,7 +4046,7 @@
           if (snap.exists()) {
             const data = snap.data();
             if (data.updatedAt && data.updatedAt > Date.now() + 600000) { window.AURELIA_STATE.serverTimeOffsetMs = data.updatedAt - Date.now(); }
-            window.AURELIA_STATE.remoteConfig = {
+            const mergedConfig = {
               ...DEFAULT_REMOTE_CONFIG, ...data,
               genreLibrary: Array.isArray(data.genreLibrary) && data.genreLibrary.length > 0 ? data.genreLibrary : DEFAULT_GENRE_LIBRARY,
               categoryLayouts: { ...DEFAULT_REMOTE_CONFIG.categoryLayouts, ...(data.categoryLayouts || {}) },
@@ -3636,6 +4058,8 @@
                 WaveMoney: { ...DEFAULT_REMOTE_CONFIG.paymentMethods.WaveMoney, ...(data.paymentMethods?.WaveMoney || {}) }
               }
             };
+            window.AURELIA_STATE.remoteConfig = mergedConfig;
+            writeLocal(STORAGE_KEYS.CACHED_CONFIG, mergedConfig);
             const noteInput = document.getElementById('checkout-note-input');
             if (noteInput) delete noteInput.dataset.userEdited;
             window.refreshAllUI();
@@ -3647,6 +4071,7 @@
           snap.forEach(d => list.push(d.data()));
           list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
           window.AURELIA_STATE.cloudCatalog = list;
+          writeLocal(STORAGE_KEYS.CACHED_CATALOG, list);
           window.refreshAllUI();
         });
 
@@ -3658,22 +4083,11 @@
           const map = new Map();
           window.AURELIA_STATE.myPaymentsList.forEach(p => map.set(p.id, p));
           snap.forEach(d => map.set(d.id, d.data()));
-          window.AURELIA_STATE.myPaymentsList = Array.from(map.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          const latest3 = keepLatestThreePayments(Array.from(map.values()));
+          window.AURELIA_STATE.myPaymentsList = latest3;
+          writeLocal(STORAGE_KEYS.CACHED_PAYMENTS, latest3);
           window.refreshAllUI();
         });
-
-        const myReqIds = readLocal(STORAGE_KEYS.SUPPORT_REQS, []);
-        if (myReqIds.length > 0) {
-          onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'recovery_requests'), (snap) => {
-            const replies = [];
-            snap.forEach(d => {
-              const item = d.data();
-              if (myReqIds.includes(item.id)) replies.push(item);
-            });
-            window.AURELIA_STATE.supportReplies = replies;
-            renderSupportRepliesInModal();
-          });
-        }
 
         const session = readLocal(STORAGE_KEYS.SESSION, null);
         if (session && session.identifier) {
@@ -3683,10 +4097,12 @@
             subscribeToUserProfile(session.identifier);
           } else {
             localStorage.removeItem(STORAGE_KEYS.SESSION);
+            localStorage.removeItem(STORAGE_KEYS.CACHED_USER);
+            localStorage.removeItem(STORAGE_KEYS.CACHED_PAYMENTS);
           }
         }
-      } catch (err) {
-        document.getElementById('cloud-sync-indicator').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Local Preview';
+      } catch {
+        document.getElementById('cloud-sync-indicator').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Offline Cache';
       }
     }
 
