@@ -1,4 +1,4 @@
-name: Build Aurelia Android APK
+Name: Build Aurelia Android APK
 
 on:
   workflow_dispatch:
@@ -13,18 +13,6 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 2
-
-      - name: Detect Admin vs User Target
-        id: target
-        run: |
-          CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
-          if echo "$CHANGED" | grep -qx "admin.html" && ! echo "$CHANGED" | grep -qx "index.html"; then
-            echo "apk_name=Admin.apk" >> "$GITHUB_OUTPUT"
-            echo "artifact_name=Admin" >> "$GITHUB_OUTPUT"
-          else
-            echo "apk_name=Aurelia-Manga.apk" >> "$GITHUB_OUTPUT"
-            echo "artifact_name=Aurelia-Manga-APK" >> "$GITHUB_OUTPUT"
-          fi
 
       - uses: actions/setup-java@v5
         with:
@@ -361,10 +349,20 @@ jobs:
           cd "$APP_DIR"
           gradle assembleDebug --no-daemon
 
-      - name: Prepare Output APK
-        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk "android-app/app/build/outputs/apk/debug/${{ steps.target.outputs.apk_name }}"
+      - name: Upload Debug APK Artifact
+        run: |
+          CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
+          if echo "$CHANGED" | grep -qx "admin.html" && ! echo "$CHANGED" | grep -qx "index.html"; then
+            cp android-app/app/build/outputs/apk/debug/app-debug.apk android-app/app/build/outputs/apk/debug/Admin.apk
+            echo "ARTIFACT_NAME=Admin" >> "$GITHUB_ENV"
+            echo "APK_PATH=android-app/app/build/outputs/apk/debug/Admin.apk" >> "$GITHUB_ENV"
+          else
+            cp android-app/app/build/outputs/apk/debug/app-debug.apk android-app/app/build/outputs/apk/debug/Aurelia-Manga.apk
+            echo "ARTIFACT_NAME=Aurelia-Manga-APK" >> "$GITHUB_ENV"
+            echo "APK_PATH=android-app/app/build/outputs/apk/debug/Aurelia-Manga.apk" >> "$GITHUB_ENV"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.target.outputs.artifact_name }}
-          path: android-app/app/build/outputs/apk/debug/${{ steps.target.outputs.apk_name }}
+          name: ${{ env.ARTIFACT_NAME }}
+          path: ${{ env.APK_PATH }}
