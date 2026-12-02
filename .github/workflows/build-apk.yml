@@ -60,7 +60,7 @@ jobs:
           from PIL import Image, ImageDraw
 
           src_icon = None
-          for candidate in ["icon.png", "app-icon.png", "logo.png", "favicon.png", "assets/icon.png", "assets/logo.png"]:
+          for candidate in ["1796058540877.jpg", "icon.png", "app-icon.png", "logo.png", "favicon.png", "assets/icon.png", "assets/logo.png"]:
               if os.path.isfile(candidate):
                   src_icon = candidate
                   break
@@ -129,8 +129,8 @@ jobs:
               applicationId 'com.aurelia.manga'
               minSdk 24
               targetSdk 34
-              versionCode 371
-              versionName '3.7.1'
+              versionCode 372
+              versionName '3.7.2'
             }
 
             buildTypes {
