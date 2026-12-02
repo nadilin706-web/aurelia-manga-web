@@ -15,6 +15,80 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+                - name: Enable Immersive Fullscreen Reader in Android MainActivity
+        run: |
+          python3 - <<'EOF'
+          import pathlib
+
+          root = pathlib.Path(".")
+          java_snippet = """
+          @android.webkit.JavascriptInterface
+          public void setReaderFullscreen(final boolean enabled) {
+              runOnUiThread(new Runnable() {
+                  @Override
+                  public void run() {
+                      androidx.core.view.WindowInsetsControllerCompat controller =
+                          androidx.core.view.WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+                      if (controller == null) return;
+                      if (enabled) {
+                          androidx.core.view.WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+                          controller.setSystemBarsBehavior(
+                              androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                          controller.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars());
+                      } else {
+                          androidx.core.view.WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
+                          controller.show(androidx.core.view.WindowInsetsCompat.Type.systemBars());
+                      }
+                  }
+              });
+          }
+          """
+
+          kotlin_snippet = """
+          @android.webkit.JavascriptInterface
+          fun setReaderFullscreen(enabled: Boolean) {
+              runOnUiThread {
+                  val controller = androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
+                  if (enabled) {
+                      androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
+                      controller.systemBarsBehavior =
+                          androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                      controller.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+                  } else {
+                      androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, true)
+                      controller.show(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+                  }
+              }
+          }
+          """
+
+          for f in root.rglob("MainActivity.java"):
+              txt = f.read_text(encoding="utf-8", errors="ignore")
+              if "setReaderFullscreen" not in txt and "}" in txt:
+                  idx = txt.rfind("}")
+                  txt = txt[:idx] + java_snippet + "\n}\n"
+                  if "addJavascriptInterface(" in txt and "AndroidBridge" not in txt:
+                      txt = txt.replace(
+                          "addJavascriptInterface(",
+                          "addJavascriptInterface(this, \"AndroidBridge\"); // "
+                      )
+                  f.write_text(txt, encoding="utf-8")
+                  print("Patched:", f)
+
+          for f in root.rglob("MainActivity.kt"):
+              txt = f.read_text(encoding="utf-8", errors="ignore")
+              if "setReaderFullscreen" not in txt and "}" in txt:
+                  idx = txt.rfind("}")
+                  txt = txt[:idx] + kotlin_snippet + "\n}\n"
+                  if "addJavascriptInterface(" in txt and "AndroidBridge" not in txt:
+                      txt = txt.replace(
+                          "addJavascriptInterface(",
+                          "addJavascriptInterface(this, \"AndroidBridge\"); // "
+                      )
+                  f.write_text(txt, encoding="utf-8")
+                  print("Patched:", f)
+          EOF
+
       - name: Install Android SDK and Build APK
         run: |
           set -e
