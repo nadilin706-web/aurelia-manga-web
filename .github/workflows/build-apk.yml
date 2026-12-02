@@ -19,7 +19,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.7.2"
+          gradle-version: "8.7"
 
       - name: Install Android SDK and Build APK
         run: |
@@ -239,6 +239,14 @@ jobs:
             }
           }
           EOF
+
+          python3 - <<'PY'
+          import pathlib
+          for p in pathlib.Path("android-app").rglob("*"):
+              if p.is_file() and p.suffix in {".gradle", ".properties", ".xml", ".java"}:
+                  lines = [ln[10:] if ln.startswith("          ") else ln for ln in p.read_text().splitlines()]
+                  p.write_text("\n".join(lines) + "\n")
+          PY
 
           cd "$APP_DIR"
           gradle assembleDebug --no-daemon
