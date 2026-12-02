@@ -33,7 +33,7 @@ jobs:
           unzip -oq /tmp/cmdline-tools.zip -d /opt/android-sdk/cmdline-tools
           mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest
 
-          (yes || true) | sdkmanager --sdk_root=/opt/android-sdk --licenses >/dev/null 2>&1
+          yes '' 2>/dev/null | sdkmanager --sdk_root=/opt/android-sdk --licenses >/dev/null 2>&1 || true
           sdkmanager --sdk_root=/opt/android-sdk "platforms;android-34" "build-tools;34.0.0" "platform-tools" >/dev/null
 
           APP_DIR="android-app"
