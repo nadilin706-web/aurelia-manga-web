@@ -54,9 +54,10 @@ jobs:
             cp "index.html" "$APP_DIR/app/src/main/assets/www/index.html"
           fi
 
+          python3 -m pip install -q pillow
           python3 - <<'PY'
-          import os, shutil
-          from PIL import Image, ImageDraw, ImageFont
+          import os
+          from PIL import Image, ImageDraw
 
           src_icon = None
           for candidate in ["icon.png", "app-icon.png", "logo.png", "favicon.png", "assets/icon.png", "assets/logo.png"]:
