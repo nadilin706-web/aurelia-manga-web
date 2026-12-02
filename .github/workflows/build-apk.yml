@@ -28,16 +28,14 @@ jobs:
           export ANDROID_SDK_ROOT=/opt/android-sdk
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
 
-          mkdir -p /opt/android-sdk/cmdline-tools /opt/android-sdk/licenses
+          mkdir -p /opt/android-sdk/cmdline-tools
           curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdline-tools.zip
           unzip -oq /tmp/cmdline-tools.zip -d /opt/android-sdk/cmdline-tools
           mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest
 
-          printf "8933bad161af4178b1185d1a37fbf41ea5269c55\nd56f5187479451eabf01fb78af6dfcb131a6481e\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n" > /opt/android-sdk/licenses/android-sdk-license
-          printf "84831b9409646a918e30573bab4c9c91346d8abd\n" > /opt/android-sdk/licenses/android-sdk-preview-license
-          printf "d975f751698a77b662f1256debe73315e7f4830a\n" > /opt/android-sdk/licenses/android-googletv-license
-          printf "33b6a2b64607f11b759f320ef9dff4ae5c47d97a\n" > /opt/android-sdk/licenses/google-gdk-license
-
+          set +e
+          yes | sdkmanager --sdk_root=/opt/android-sdk --licenses >/dev/null 2>&1
+          set -e
           sdkmanager --sdk_root=/opt/android-sdk --install "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
           APP_DIR="android-app"
@@ -256,3 +254,4 @@ jobs:
         with:
           name: Aurelia-Manga-APK
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
+
