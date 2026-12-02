@@ -1,4 +1,4 @@
-name: Build Aurelia Android APK
+Name: Build Aurelia Android APK
 
 on:
   workflow_dispatch:
@@ -348,9 +348,9 @@ jobs:
           gradle assembleDebug --no-daemon
 
       - name: Upload Debug APK Artifact
-        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk android-app/app/build/outputs/apk/debug/Aurelia-Manga.apk
+        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk android-app/app/build/outputs/apk/debug/Admin.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: Admin-APK
-          path: android-app/app/build/outputs/apk/debug/Aurelia-Manga.apk
+          path: android-app/app/build/outputs/apk/debug/Admin.apk
