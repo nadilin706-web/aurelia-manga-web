@@ -1,4 +1,4 @@
-Name: Build Aurelia Android APK
+name: Build Aurelia Android APK
 
 on:
   workflow_dispatch:
@@ -11,8 +11,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 2
 
       - uses: actions/setup-java@v5
         with:
@@ -350,19 +348,9 @@ jobs:
           gradle assembleDebug --no-daemon
 
       - name: Upload Debug APK Artifact
-        run: |
-          CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
-          if echo "$CHANGED" | grep -qx "admin.html" && ! echo "$CHANGED" | grep -qx "index.html"; then
-            cp android-app/app/build/outputs/apk/debug/app-debug.apk android-app/app/build/outputs/apk/debug/Admin.apk
-            echo "ARTIFACT_NAME=Admin" >> "$GITHUB_ENV"
-            echo "APK_PATH=android-app/app/build/outputs/apk/debug/Admin.apk" >> "$GITHUB_ENV"
-          else
-            cp android-app/app/build/outputs/apk/debug/app-debug.apk android-app/app/build/outputs/apk/debug/Aurelia-Manga.apk
-            echo "ARTIFACT_NAME=Aurelia-Manga-APK" >> "$GITHUB_ENV"
-            echo "APK_PATH=android-app/app/build/outputs/apk/debug/Aurelia-Manga.apk" >> "$GITHUB_ENV"
-          fi
+        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk android-app/app/build/outputs/apk/debug/Aurelia-Manga.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.ARTIFACT_NAME }}
-          path: ${{ env.APK_PATH }}
+          name: Admin-APK
+          path: android-app/app/build/outputs/apk/debug/Aurelia-Manga.apk
