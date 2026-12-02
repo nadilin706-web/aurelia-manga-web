@@ -53,6 +53,7 @@ jobs:
           org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
           android.useAndroidX=true
           android.nonTransitiveRClass=true
+          android.suppressUnsupportedCompileSdk=34
           EOF
 
           cat <<'EOF' > "$APP_DIR/settings.gradle"
@@ -109,10 +110,10 @@ jobs:
           }
 
           dependencies {
-            implementation 'androidx.appcompat:appcompat:1.7.0'
-            implementation 'androidx.core:core:1.13.1'
-            implementation 'androidx.activity:activity:1.9.3'
-            implementation 'androidx.webkit:webkit:1.11.0'
+            implementation 'androidx.appcompat:appcompat:1.6.1'
+            implementation 'androidx.core:core:1.12.0'
+            implementation 'androidx.activity:activity:1.8.2'
+            implementation 'androidx.webkit:webkit:1.9.0'
           }
           EOF
 
@@ -254,4 +255,3 @@ jobs:
         with:
           name: Aurelia-Manga-APK
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
-
