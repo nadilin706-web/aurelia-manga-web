@@ -66,7 +66,6 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .reader-panel-item { content-visibility: auto; contain-intrinsic-size: 900px; transform: translateZ(0); }
 
-    /* Immersive Full-Screen Reader Overlay (only active inside #reader-modal) */
     #reader-modal {
       position: fixed;
       inset: 0;
@@ -233,7 +232,7 @@
   <!-- TOAST CONTAINER -->
   <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[9000] flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
 
-  <!-- 1. PINNED TOP STATUS BAR (VISIBLE ON ALL TABS, DIMS WHILE SCROLLING) -->
+  <!-- 1. PINNED TOP STATUS BAR -->
   <header id="top-status-bar" class="pinned-top-chrome top-0 z-40 velvet-panel border-b border-gold/25 px-3 py-2 h-[46px] flex items-center">
     <div class="max-w-5xl w-full mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -258,7 +257,7 @@
     </div>
   </header>
 
-  <!-- 2. BRAND NAVBAR (HOME SCREEN ONLY — NEVER OVERLAPS OTHER TABS) -->
+  <!-- 2. BRAND NAVBAR (HOME SCREEN ONLY) -->
   <nav id="main-brand-navbar" class="pinned-top-chrome top-[46px] z-30 bg-obsidian/95 backdrop-blur-md border-b border-white/5 px-4 py-2.5 h-[62px] flex items-center">
     <div class="max-w-5xl w-full mx-auto flex items-center justify-between">
       <div onclick="navigateTo('home')" class="flex items-center gap-2.5 cursor-pointer">
@@ -292,7 +291,7 @@
   <!-- 3. MAIN VIEWS -->
   <main id="main-content-wrapper" class="max-w-5xl mx-auto px-4 pt-[118px] pb-28">
 
-    <!-- HOME VIEW: BILLBOARD -> CONTINUE READING -> TOP 10 THIS WEEK -> LATEST UPDATES -> FEATURED -->
+    <!-- HOME VIEW -->
     <section id="view-home" class="smooth-view space-y-6">
 
       <!-- Update Notice Banner -->
@@ -809,7 +808,7 @@
         </button>
 
         <div class="text-center text-[10px] text-slate-500 pt-1">
-          AURELIA Imperial Edition · v3.7.0
+          AURELIA Imperial Edition · v3.8.2
         </div>
       </div>
     </section>
@@ -886,7 +885,7 @@
     </div>
   </div>
 
-  <!-- 6. HERO SERIES DETAIL MODAL (STEALTH CHAPTER LIST — NO LOCK ICONS) -->
+  <!-- 6. HERO SERIES DETAIL MODAL -->
   <div id="series-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4">
     <div class="smooth-modal-card velvet-panel rounded-3xl max-w-2xl w-full max-h-[92dvh] overflow-y-auto gold-glow relative">
       <div class="relative h-56 sm:h-64 overflow-hidden rounded-t-3xl bg-[#141022]">
@@ -968,12 +967,10 @@
     </div>
   </div>
 
-  <!-- 7. SECURE PRO READER MODAL (IMMERSIVE FULL SCREEN INSIDE READER ONLY — RESTORES ALL UI ON EXIT) -->
+  <!-- 7. SECURE PRO READER MODAL -->
   <div id="reader-modal" class="fixed inset-0 z-[70] bg-obsidian hidden flex-col">
-    <!-- Floating compact x/y counter in top-right -->
     <div id="reader-floating-page-pill">1/1</div>
 
-    <!-- Top Chrome (Tap center screen to toggle visibility) -->
     <div id="reader-top-bar" class="velvet-panel border-b border-gold/25 px-3 py-2.5 flex items-center justify-between gap-2 shrink-0 reader-bar-hidden" onclick="event.stopPropagation()">
       <button onclick="backFromReaderToSeries()" class="px-3 py-1.5 rounded-xl bg-velvetElevated text-xs font-semibold text-slate-200 hover:text-gold shrink-0">← Back</button>
       <div class="text-center min-w-0">
@@ -991,7 +988,6 @@
       </div>
     </div>
 
-    <!-- Full-Bleed Continuous Canvas (100vw x 100dvh, 0px gaps) -->
     <div id="reader-scroll-area" onclick="handleReaderTapZone(event)" onscroll="handleReaderScroll()" class="relative flex-1 overflow-y-auto bg-[#060608] transition duration-150">
       <div class="pointer-events-none fixed inset-0 z-20 overflow-hidden flex items-center justify-center opacity-[0.06]">
         <div id="reader-watermark-text" class="watermark-float font-mono text-sm sm:text-lg font-bold text-champagne whitespace-nowrap tracking-widest">AURELIA PROTECTED</div>
@@ -999,7 +995,6 @@
       <div id="reader-panels-container" class="w-full max-w-2xl mx-auto relative z-10 m-0 p-0"></div>
     </div>
 
-    <!-- Bottom Chrome (Tap center screen to toggle visibility) -->
     <div id="reader-bottom-bar" class="velvet-panel border-t border-gold/25 px-3.5 py-2.5 space-y-2 shrink-0 reader-bar-hidden" onclick="event.stopPropagation()">
       <div class="flex items-center gap-2.5 max-w-2xl mx-auto">
         <span id="reader-scrubber-start" class="text-[10px] font-mono text-slate-400">1</span>
@@ -1168,7 +1163,7 @@
     </div>
   </div>
 
-  <!-- PART 1: CORE UI, DARK/LIGHT THEME, AUTO-SCROLL UP/DOWN, ANDROID BACK BRIDGE, UPDATE 7D LOCK & ACTIVITY 30D+7 -->
+  <!-- PART 1: CORE UI -->
   <script>
     const DEFAULT_GENRE_LIBRARY = [
       'Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Historical', 'Horror', 'Isekai',
@@ -1177,8 +1172,8 @@
       'Slice of Life', 'Supernatural', 'System', 'Time Travel', 'Tragedy', 'Webtoon'
     ];
 
-    const CURRENT_APP_VERSION_CODE = 370;
-    const CURRENT_APP_VERSION_NAME = 'v3.7.0';
+    const CURRENT_APP_VERSION_CODE = 382;
+    const CURRENT_APP_VERSION_NAME = 'v3.8.2';
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
     const KEEP_LATEST_ACTIVITY_COUNT = 7;
 
@@ -1339,7 +1334,6 @@
       }
     };
 
-    // Dark Mode / Light Mode Toggle
     window.setAppThemeMode = function(mode) {
       const target = mode === 'light' ? 'light' : 'dark';
       window.AURELIA_STATE.themeMode = target;
@@ -1362,7 +1356,7 @@
       if (sub) sub.textContent = isLight ? 'Light Mode' : 'Dark Mode';
     }
 
-    // App Update Notification, Update Modal & 7-Day Mandatory Lock Evaluator
+    // Version comparison: only show update if remote versionCode > current installed versionCode
     function getEffectiveInstalledVersionCode() {
       const saved = Number(localStorage.getItem(STORAGE_KEYS.INSTALLED_VER)) || 0;
       return Math.max(CURRENT_APP_VERSION_CODE, saved);
@@ -1376,7 +1370,8 @@
       const settingsSub = document.getElementById('settings-update-sub');
 
       const installedVer = getEffectiveInstalledVersionCode();
-      const hasNewer = upd && upd.active !== false && Number(upd.versionCode) > installedVer;
+      const remoteVer = Number(upd?.versionCode) || 0;
+      const hasNewer = Boolean(upd && upd.active !== false && remoteVer > 0 && remoteVer > installedVer);
 
       if (!hasNewer) {
         if (topBtn) topBtn.classList.add('hidden');
@@ -1398,7 +1393,7 @@
       }
       if (homeBanner) {
         homeBanner.classList.remove('hidden');
-        document.getElementById('home-update-banner-title').textContent = `⬆ Update ${upd.versionName} Available (Current: v${(installedVer / 100).toFixed(1)})`;
+        document.getElementById('home-update-banner-title').textContent = `⬆ Update ${upd.versionName} Available (Current: ${CURRENT_APP_VERSION_NAME})`;
         document.getElementById('home-update-banner-sub').textContent = isOverdue
           ? '၇ ရက် ကျော်သွားပြီ ဖြစ်သည့်အတွက် Update တင်ပြီးမှသာ ဆက်လက်အသုံးပြုနိုင်ပါမည်။'
           : `၇ ရက်အတွင်း Update တင်ပါ (${daysLeft} ရက် ကျန်ရှိသည်) — ${upd.releaseNotes || ''}`;
@@ -1420,7 +1415,11 @@
 
     window.openUserUpdateModal = function() {
       const upd = window.AURELIA_STATE.remoteAppUpdate;
-      if (!upd) { showToast('လက်ရှိ Update အသစ် မရှိသေးပါ', 'info'); return; }
+      const installedVer = getEffectiveInstalledVersionCode();
+      if (!upd || (Number(upd.versionCode) || 0) <= installedVer) {
+        showToast(`${CURRENT_APP_VERSION_NAME} — လက်ရှိ ဗားရှင်းအသစ် သုံးနေပါတယ် ✔`, 'success');
+        return;
+      }
       const enforcedAtMs = Number(upd.enforcedAtMs) || ((Number(upd.publishedAtMs) || Date.now()) + 7 * 86400000);
       const daysLeft = Math.max(0, Math.ceil((enforcedAtMs - Date.now()) / 86400000));
       document.getElementById('upd-modal-title').textContent = `AURELIA ${upd.versionName || 'New Version'}`;
@@ -1451,7 +1450,6 @@
       showToast(`App Updated to ${upd.versionName} ✔`, 'success');
     };
 
-    // Monthly (30d) auto-cleanup + Keep latest 7 actions fixed
     function applyMonthlyAndLatest7ActivityRule(logs) {
       const arr = Array.isArray(logs) ? [...logs] : [];
       if (arr.length === 0) return [];
@@ -1510,7 +1508,6 @@
       return url;
     }
 
-    // Billboard: Auto-rotation + Manual Swipe + Prev/Next Buttons + Dots
     let highlightIndex = 0;
     let highlightTimer = null;
     let highlightResumeTimer = null;
@@ -1701,7 +1698,6 @@
       try { history.pushState({ step: stepLabel }, '', ''); } catch {}
     }
 
-    // Android APK / WebView Back Bridge (prevents skipping modals/views)
     window.handleAndroidBackPress = function() {
       if (!document.getElementById('reader-modal').classList.contains('hidden')) {
         window.backFromReaderToSeries();
@@ -2691,7 +2687,6 @@
       else scrollArea.scrollTop = 0;
     };
 
-    // Auto-Scroll supporting both 'down' and 'up'
     function stopAutoScrollTimerOnly() {
       if (window.AURELIA_STATE.autoScrollState.timer) {
         clearInterval(window.AURELIA_STATE.autoScrollState.timer);
@@ -2780,7 +2775,6 @@
       const area = document.getElementById('reader-scroll-area');
       const rect = area.getBoundingClientRect();
       const relY = (event.clientY - rect.top) / rect.height;
-      // Center zone toggles Full-Screen chrome bars on/off; top/bottom zones scroll if enabled
       if (relY >= 0.25 && relY <= 0.75) {
         setReaderChromeBarsVisible(!window.AURELIA_STATE.activeReaderContext.barsVisible);
         return;
@@ -3115,7 +3109,7 @@
     }, 30000);
   </script>
 
-  <!-- PART 2: FIREBASE CLOUD + ERROR REPORTER + APP UPDATE LISTENER + CLOUDINARY + 1-DEVICE LOCK -->
+  <!-- PART 2: FIREBASE CLOUD -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -3620,7 +3614,7 @@
             const info = snap.data();
             window.AURELIA_STATE.remoteAppUpdate = info;
             evaluateAppUpdateStatus();
-            if (Number(info.versionCode) > CURRENT_APP_VERSION_CODE && Number(info.versionCode) !== prevVer) {
+            if (Number(info.versionCode) > getEffectiveInstalledVersionCode() && Number(info.versionCode) !== prevVer) {
               showToast(`⬆ New App Version ${info.versionName} Available! (${info.graceDays || 7} days grace)`, 'warning');
             }
           }
