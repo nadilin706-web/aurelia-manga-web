@@ -129,8 +129,8 @@ jobs:
               applicationId 'com.aurelia.manga'
               minSdk 24
               targetSdk 34
-              versionCode 372
-              versionName '3.7.2'
+              versionCode 373
+              versionName '3.7.3'
             }
 
             buildTypes {
@@ -348,7 +348,9 @@ jobs:
           gradle assembleDebug --no-daemon
 
       - name: Upload Debug APK Artifact
-        uses: actions/upload-artifact@v4
+        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk android-app/app/build/outputs/apk/debug/Aurelia-Manga.apk
+
+      - uses: actions/upload-artifact@v4
         with:
           name: Aurelia-Manga-APK
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          path: android-app/app/build/outputs/apk/debug/Aurelia-Manga.apk
