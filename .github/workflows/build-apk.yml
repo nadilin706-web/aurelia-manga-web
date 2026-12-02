@@ -1,4 +1,4 @@
-name: Build Aurelia Android APK
+name: Build Aurelia Admin APK
 
 on:
   workflow_dispatch:
@@ -21,7 +21,7 @@ jobs:
         with:
           gradle-version: "8.7"
 
-      - name: Install Android SDK and Build APK
+      - name: Install Android SDK and Build Aurelia Admin APK
         run: |
           set -e
           export ANDROID_HOME=/opt/android-sdk
@@ -38,9 +38,9 @@ jobs:
           set -e
           sdkmanager --sdk_root=/opt/android-sdk --install "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
-          APP_DIR="android-app"
+          APP_DIR="android-admin-app"
           rm -rf "$APP_DIR"
-          mkdir -p "$APP_DIR/app/src/main/java/com/aurelia/manga"
+          mkdir -p "$APP_DIR/app/src/main/java/com/aurelia/manga/admin"
           mkdir -p "$APP_DIR/app/src/main/res/layout"
           mkdir -p "$APP_DIR/app/src/main/res/values"
           mkdir -p "$APP_DIR/app/src/main/res/mipmap-xxxhdpi"
@@ -50,8 +50,8 @@ jobs:
           mkdir -p "$APP_DIR/app/src/main/res/mipmap-mdpi"
           mkdir -p "$APP_DIR/app/src/main/assets/www"
 
-          if [ -f "index.html" ]; then
-            cp "index.html" "$APP_DIR/app/src/main/assets/www/index.html"
+          if [ -f "admin.html" ]; then
+            cp "admin.html" "$APP_DIR/app/src/main/assets/www/admin.html"
           fi
 
           python3 -m pip install -q pillow
@@ -83,7 +83,7 @@ jobs:
           }
           for folder, sz in sizes.items():
               resized = base.resize((sz, sz), Image.LANCZOS)
-              out_dir = f"android-app/app/src/main/res/{folder}"
+              out_dir = f"android-admin-app/app/src/main/res/{folder}"
               resized.save(f"{out_dir}/ic_launcher.png")
               resized.save(f"{out_dir}/ic_launcher_round.png")
           PY
@@ -96,7 +96,7 @@ jobs:
           EOF
 
           cat <<'EOF' > "$APP_DIR/settings.gradle"
-          rootProject.name = 'AureliaManga'
+          rootProject.name = 'AureliaAdmin'
           include ':app'
           EOF
 
@@ -122,11 +122,11 @@ jobs:
           apply plugin: 'com.android.application'
 
           android {
-            namespace 'com.aurelia.manga'
+            namespace 'com.aurelia.manga.admin'
             compileSdk 34
 
             defaultConfig {
-              applicationId 'com.aurelia.manga'
+              applicationId 'com.aurelia.manga.admin'
               minSdk 24
               targetSdk 34
               versionCode 383
@@ -171,7 +171,7 @@ jobs:
             <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
             <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
             <application
-              android:label="Aurelia Manga"
+              android:label="Aurelia Admin"
               android:icon="@mipmap/ic_launcher"
               android:roundIcon="@mipmap/ic_launcher_round"
               android:usesCleartextTraffic="true"
@@ -202,8 +202,8 @@ jobs:
           </FrameLayout>
           EOF
 
-          cat <<'EOF' > "$APP_DIR/app/src/main/java/com/aurelia/manga/MainActivity.java"
-          package com.aurelia.manga;
+          cat <<'EOF' > "$APP_DIR/app/src/main/java/com/aurelia/manga/admin/MainActivity.java"
+          package com.aurelia.manga.admin;
 
           import android.annotation.SuppressLint;
           import android.app.Activity;
@@ -216,7 +216,6 @@ jobs:
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
-          import android.view.WindowManager;
           import androidx.activity.OnBackPressedCallback;
           import androidx.activity.result.ActivityResultLauncher;
           import androidx.activity.result.contract.ActivityResultContracts;
@@ -253,10 +252,7 @@ jobs:
             @Override
             protected void onCreate(Bundle savedInstanceState) {
               super.onCreate(savedInstanceState);
-              getWindow().setFlags(
-                WindowManager.LayoutParams.FLAG_SECURE,
-                WindowManager.LayoutParams.FLAG_SECURE
-              );
+              // FLAG_SECURE is intentionally omitted for Aurelia Admin so screenshot & screen recording work.
               setContentView(R.layout.activity_main);
 
               webView = findViewById(R.id.webview);
@@ -284,12 +280,13 @@ jobs:
                   Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                   intent.addCategory(Intent.CATEGORY_OPENABLE);
                   intent.setType("image/*");
-                  fileChooserLauncher.launch(Intent.createChooser(intent, "ငွေလွှဲပြေစာပုံ ရွေးပါ"));
+                  intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                  fileChooserLauncher.launch(Intent.createChooser(intent, "ပုံများ ရွေးချယ်ပါ"));
                   return true;
                 }
               });
 
-              webView.loadUrl("https://nadilin706-web.github.io/aurelia-manga-web/");
+              webView.loadUrl("https://nadilin706-web.github.io/aurelia-manga-web/admin.html");
 
               getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
                 @Override
@@ -338,7 +335,7 @@ jobs:
 
           python3 - <<'PY'
           import pathlib
-          for p in pathlib.Path("android-app").rglob("*"):
+          for p in pathlib.Path("android-admin-app").rglob("*"):
               if p.is_file() and p.suffix in {".gradle", ".properties", ".xml", ".java"}:
                   lines = [ln[10:] if ln.startswith("          ") else ln for ln in p.read_text().splitlines()]
                   p.write_text("\n".join(lines) + "\n")
@@ -347,10 +344,10 @@ jobs:
           cd "$APP_DIR"
           gradle assembleDebug --no-daemon
 
-      - name: Upload Debug APK Artifact
-        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk android-app/app/build/outputs/apk/debug/Aurelia-Manga.apk
+      - name: Upload Debug Admin APK Artifact
+        run: cp android-admin-app/app/build/outputs/apk/debug/app-debug.apk android-admin-app/app/build/outputs/apk/debug/Aurelia-Admin.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Aurelia-Manga-APK
-          path: android-app/app/build/outputs/apk/debug/Aurelia-Manga.apk
+          name: Aurelia-Admin-APK
+          path: android-admin-app/app/build/outputs/apk/debug/Aurelia-Admin.apk
