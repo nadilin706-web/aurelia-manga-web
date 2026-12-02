@@ -19,11 +19,9 @@ jobs:
         run: |
           CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
           if echo "$CHANGED" | grep -qx "admin.html" && ! echo "$CHANGED" | grep -qx "index.html"; then
-            echo "is_admin=true" >> "$GITHUB_OUTPUT"
             echo "apk_name=Admin.apk" >> "$GITHUB_OUTPUT"
             echo "artifact_name=Admin" >> "$GITHUB_OUTPUT"
           else
-            echo "is_admin=false" >> "$GITHUB_OUTPUT"
             echo "apk_name=Aurelia-Manga.apk" >> "$GITHUB_OUTPUT"
             echo "artifact_name=Aurelia-Manga-APK" >> "$GITHUB_OUTPUT"
           fi
