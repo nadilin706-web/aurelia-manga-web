@@ -43,11 +43,49 @@ jobs:
           mkdir -p "$APP_DIR/app/src/main/java/com/aurelia/manga"
           mkdir -p "$APP_DIR/app/src/main/res/layout"
           mkdir -p "$APP_DIR/app/src/main/res/values"
+          mkdir -p "$APP_DIR/app/src/main/res/mipmap-xxxhdpi"
+          mkdir -p "$APP_DIR/app/src/main/res/mipmap-xxhdpi"
+          mkdir -p "$APP_DIR/app/src/main/res/mipmap-xhdpi"
+          mkdir -p "$APP_DIR/app/src/main/res/mipmap-hdpi"
+          mkdir -p "$APP_DIR/app/src/main/res/mipmap-mdpi"
           mkdir -p "$APP_DIR/app/src/main/assets/www"
 
           if [ -f "index.html" ]; then
             cp "index.html" "$APP_DIR/app/src/main/assets/www/index.html"
           fi
+
+          python3 - <<'PY'
+          import os, shutil
+          from PIL import Image, ImageDraw, ImageFont
+
+          src_icon = None
+          for candidate in ["icon.png", "app-icon.png", "logo.png", "favicon.png", "assets/icon.png", "assets/logo.png"]:
+              if os.path.isfile(candidate):
+                  src_icon = candidate
+                  break
+
+          if src_icon:
+              base = Image.open(src_icon).convert("RGBA")
+          else:
+              base = Image.new("RGBA", (512, 512), (18, 18, 22, 255))
+              draw = ImageDraw.Draw(base)
+              draw.rounded_rectangle([24, 24, 488, 488], radius=110, fill=(24, 24, 30, 255), outline=(212, 175, 55, 255), width=14)
+              draw.polygon([(256, 110), (145, 395), (195, 395), (222, 322), (290, 322), (317, 395), (367, 395)], fill=(212, 175, 55, 255))
+              draw.polygon([(256, 175), (235, 282), (277, 282)], fill=(24, 24, 30, 255))
+
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+          for folder, sz in sizes.items():
+              resized = base.resize((sz, sz), Image.LANCZOS)
+              out_dir = f"android-app/app/src/main/res/{folder}"
+              resized.save(f"{out_dir}/ic_launcher.png")
+              resized.save(f"{out_dir}/ic_launcher_round.png")
+          PY
 
           cat <<'EOF' > "$APP_DIR/gradle.properties"
           org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
@@ -90,8 +128,8 @@ jobs:
               applicationId 'com.aurelia.manga'
               minSdk 24
               targetSdk 34
-              versionCode 370
-              versionName '3.7.0'
+              versionCode 371
+              versionName '3.7.1'
             }
 
             buildTypes {
@@ -129,8 +167,12 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.INTERNET" />
+            <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+            <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
             <application
               android:label="Aurelia Manga"
+              android:icon="@mipmap/ic_launcher"
+              android:roundIcon="@mipmap/ic_launcher_round"
               android:usesCleartextTraffic="true"
               android:theme="@style/Theme.AppCompat.NoActionBar">
               <activity
@@ -163,14 +205,20 @@ jobs:
           package com.aurelia.manga;
 
           import android.annotation.SuppressLint;
+          import android.app.Activity;
+          import android.content.Intent;
+          import android.net.Uri;
           import android.os.Bundle;
           import android.webkit.JavascriptInterface;
+          import android.webkit.ValueCallback;
           import android.webkit.WebChromeClient;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
           import android.view.WindowManager;
           import androidx.activity.OnBackPressedCallback;
+          import androidx.activity.result.ActivityResultLauncher;
+          import androidx.activity.result.contract.ActivityResultContracts;
           import androidx.appcompat.app.AppCompatActivity;
           import androidx.core.view.WindowCompat;
           import androidx.core.view.WindowInsetsCompat;
@@ -178,6 +226,27 @@ jobs:
 
           public class MainActivity extends AppCompatActivity {
             private WebView webView;
+            private ValueCallback<Uri[]> filePathCallback;
+
+            private final ActivityResultLauncher<Intent> fileChooserLauncher =
+              registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (filePathCallback == null) return;
+                Uri[] results = null;
+                if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+                  Intent data = result.getData();
+                  if (data.getClipData() != null) {
+                    int count = data.getClipData().getItemCount();
+                    results = new Uri[count];
+                    for (int i = 0; i < count; i++) {
+                      results[i] = data.getClipData().getItemAt(i).getUri();
+                    }
+                  } else if (data.getData() != null) {
+                    results = new Uri[]{ data.getData() };
+                  }
+                }
+                filePathCallback.onReceiveValue(results);
+                filePathCallback = null;
+              });
 
             @SuppressLint("SetJavaScriptEnabled")
             @Override
@@ -195,11 +264,30 @@ jobs:
               settings.setDomStorageEnabled(true);
               settings.setDatabaseEnabled(true);
               settings.setAllowFileAccess(true);
+              settings.setAllowContentAccess(true);
               settings.setMediaPlaybackRequiresUserGesture(false);
 
               webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
               webView.setWebViewClient(new WebViewClient());
-              webView.setWebChromeClient(new WebChromeClient());
+              webView.setWebChromeClient(new WebChromeClient() {
+                @Override
+                public boolean onShowFileChooser(
+                  WebView view,
+                  ValueCallback<Uri[]> callback,
+                  FileChooserParams fileChooserParams
+                ) {
+                  if (filePathCallback != null) {
+                    filePathCallback.onReceiveValue(null);
+                  }
+                  filePathCallback = callback;
+                  Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                  intent.addCategory(Intent.CATEGORY_OPENABLE);
+                  intent.setType("image/*");
+                  fileChooserLauncher.launch(Intent.createChooser(intent, "ငွေလွှဲပြေစာပုံ ရွေးပါ"));
+                  return true;
+                }
+              });
+
               webView.loadUrl("https://nadilin706-web.github.io/aurelia-manga-web/");
 
               getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
