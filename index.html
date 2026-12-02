@@ -2620,6 +2620,7 @@
       const reader = document.getElementById('reader-modal');
       reader.classList.remove('hidden');
       reader.classList.add('flex');
+      try { window.AndroidBridge?.setReaderFullscreen?.(true); } catch {}
       if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {});
       }
@@ -2824,6 +2825,7 @@
       document.getElementById('reader-brightness-drawer').classList.add('hidden');
       reader.classList.add('hidden');
       reader.classList.remove('flex');
+      try { window.AndroidBridge?.setReaderFullscreen?.(false); } catch {}
       if (document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
       }
