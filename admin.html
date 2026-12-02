@@ -98,265 +98,257 @@
   </div>
 
   <div id="admin-shell" class="hidden min-h-dvh flex flex-col">
-    <header class="sticky top-0 z-40 glass-card border-b border-gold/30 px-4 py-3.5">
-      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl gold-gradient text-obsidian font-display font-extrabold text-xl flex items-center justify-center shadow-lg">♛</div>
+    <header class="sticky top-0 z-40 glass-card border-b border-gold/30 px-3 sm:px-4 py-2">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl gold-gradient text-obsidian font-display font-extrabold text-base flex items-center justify-center shadow-lg">♛</div>
           <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="font-display full-title text-base sm:text-xl font-extrabold tracking-wider gold-text-gradient">AURELIA ADMIN STUDIO</h1>
-              <span id="sync-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Online · Firestore + Cloud
+            <div class="flex flex-wrap items-center gap-1.5">
+              <h1 class="font-display full-title text-sm sm:text-base font-extrabold tracking-wider gold-text-gradient">AURELIA ADMIN STUDIO</h1>
+              <span id="sync-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Online
               </span>
             </div>
-            <p id="admin-logged-email" class="text-[11px] text-slate-400 mt-0.5">nadilin706@gmail.com</p>
+            <p id="admin-logged-email" class="text-[10px] text-slate-400 leading-none">nadilin706@gmail.com</p>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="refreshEntireAdminStudio()" class="px-3 py-1.5 rounded-xl gold-gradient text-obsidian text-xs font-extrabold shadow hover:opacity-95 transition">↻ Refresh All</button>
-          <button id="admin-noti-toggle-btn" type="button" onclick="toggleAdminNotification()" class="px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-amber-400/40 text-amber-300 text-xs font-bold hover:bg-amber-500/15 transition" title="Toggle Admin Notifications">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="window.handleAndroidBackPress()" class="px-2.5 py-1 rounded-xl bg-velvetElevated border border-gold/35 text-champagne text-[11px] font-bold hover:bg-gold/15 transition">← Back</button>
+          <button type="button" onclick="refreshEntireAdminStudio()" class="px-2.5 py-1 rounded-xl gold-gradient text-obsidian text-[11px] font-extrabold shadow hover:opacity-95 transition">↻ Refresh</button>
+          <button id="admin-noti-toggle-btn" type="button" onclick="toggleAdminNotification()" class="px-2.5 py-1 rounded-xl bg-velvetElevated border border-amber-400/40 text-amber-300 text-[11px] font-bold hover:bg-amber-500/15 transition" title="Toggle Admin Notifications">
             🔔 <span id="ext-noti-status-label">Noti Off</span>
           </button>
-          <button onclick="switchAdminTab('storage')" class="px-3 py-1.5 rounded-xl bg-velvetElevated border border-gold/35 text-champagne text-xs font-bold hover:border-gold transition">
+          <button onclick="switchAdminTab('storage')" class="px-2.5 py-1 rounded-xl bg-velvetElevated border border-gold/35 text-champagne text-[11px] font-bold hover:border-gold transition">
             💾 <span id="header-total-data-size">0.00 MB</span>
           </button>
-          <button onclick="signOutAdmin()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold hover:bg-rose-500/25 transition">🚪 Sign Out</button>
+          <button onclick="signOutAdmin()" class="px-2 py-1 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[11px] font-bold hover:bg-rose-500/25 transition">🚪</button>
         </div>
       </div>
     </header>
 
-    <section class="max-w-6xl w-full mx-auto px-4 pt-5">
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        <div onclick="switchAdminTab('payments')" class="glass-card rounded-2xl p-4 cursor-pointer hover:border-gold/50 transition relative">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">ငွေလွှဲစစ်ဆေး (Pending)</div>
-          <div id="kpi-pending-slips" class="full-title text-2xl font-extrabold text-white mt-1">0</div>
-          <div id="kpi-payments-autorefresh-label" class="text-[11px] text-emerald-300 mt-0.5">Auto-Refresh: 60s (Payments only)</div>
+    <section class="max-w-6xl w-full mx-auto px-3 sm:px-4 pt-2.5">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <div onclick="switchAdminTab('payments')" class="glass-card rounded-2xl p-2.5 cursor-pointer hover:border-gold/50 transition relative">
+          <div class="text-[9px] font-bold uppercase tracking-wider text-amber-300">ငွေလွှဲ (Pending)</div>
+          <div id="kpi-pending-slips" class="full-title text-lg sm:text-xl font-extrabold text-white">0</div>
+          <div id="kpi-payments-autorefresh-label" class="text-[9px] text-emerald-300 truncate">Auto-Refresh: 60s</div>
         </div>
-        <div onclick="switchAdminTab('errors')" id="kpi-error-alarm-card" class="glass-card rounded-2xl p-4 border border-rose-500/35 cursor-pointer transition">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-rose-300">🚨 Error Alarm</div>
-          <div id="kpi-error-alarm-count" class="full-title text-2xl font-extrabold text-rose-300 mt-1">0</div>
-          <div id="kpi-error-alarm-sub" class="text-[11px] text-slate-400 mt-0.5">No active error alarm</div>
+        <div onclick="switchAdminTab('errors')" id="kpi-error-alarm-card" class="glass-card rounded-2xl p-2.5 border border-rose-500/35 cursor-pointer transition">
+          <div class="text-[9px] font-bold uppercase tracking-wider text-rose-300">🚨 Error Alarm</div>
+          <div id="kpi-error-alarm-count" class="full-title text-lg sm:text-xl font-extrabold text-rose-300">0</div>
+          <div id="kpi-error-alarm-sub" class="text-[9px] text-slate-400 truncate">No active error alarm</div>
         </div>
-        <div onclick="switchAdminTab('users')" class="glass-card rounded-2xl p-4 cursor-pointer hover:border-gold/50 transition">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-gold">Active Premium</div>
-          <div id="kpi-active-premium" class="full-title text-2xl font-extrabold text-champagne mt-1">0</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">လက်ရှိ Premium သုံးစွဲသူ</div>
+        <div onclick="switchAdminTab('users')" class="glass-card rounded-2xl p-2.5 cursor-pointer hover:border-gold/50 transition">
+          <div class="text-[9px] font-bold uppercase tracking-wider text-gold">Active Premium</div>
+          <div id="kpi-active-premium" class="full-title text-lg sm:text-xl font-extrabold text-champagne">0</div>
+          <div class="text-[9px] text-slate-400 truncate">Premium သုံးစွဲသူ</div>
         </div>
-        <div onclick="switchAdminTab('users')" class="glass-card rounded-2xl p-4 cursor-pointer hover:border-gold/50 transition">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Total Members</div>
-          <div id="kpi-total-users" class="full-title text-2xl font-extrabold text-white mt-1">0</div>
-          <div id="kpi-top-read-series" class="text-[11px] text-champagne mt-0.5 break-words">Top: -</div>
+        <div onclick="switchAdminTab('users')" class="glass-card rounded-2xl p-2.5 cursor-pointer hover:border-gold/50 transition">
+          <div class="text-[9px] font-bold uppercase tracking-wider text-emerald-300">Total Members</div>
+          <div id="kpi-total-users" class="full-title text-lg sm:text-xl font-extrabold text-white">0</div>
+          <div id="kpi-top-read-series" class="text-[9px] text-champagne truncate">Top: -</div>
         </div>
-        <div onclick="switchAdminTab('storage')" class="col-span-2 sm:col-span-1 glass-card rounded-2xl p-4 cursor-pointer hover:border-gold/50 transition">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Cloud Storage Used</div>
-          <div id="kpi-cloud-storage" class="full-title text-xl sm:text-2xl font-extrabold text-white mt-1">0.00 MB</div>
-          <div id="kpi-cloud-rem" class="text-[11px] text-emerald-300 mt-0.5">ကျန်ရှိ: တွက်ချက်နေသည်</div>
+        <div onclick="switchAdminTab('storage')" class="col-span-2 sm:col-span-1 glass-card rounded-2xl p-2.5 cursor-pointer hover:border-gold/50 transition">
+          <div class="text-[9px] font-bold uppercase tracking-wider text-sky-300">Cloud Storage</div>
+          <div id="kpi-cloud-storage" class="full-title text-lg font-extrabold text-white">0.00 MB</div>
+          <div id="kpi-cloud-rem" class="text-[9px] text-emerald-300 truncate">ကျန်ရှိ: တွက်ချက်နေသည်</div>
         </div>
       </div>
     </section>
 
-    <section class="max-w-6xl w-full mx-auto px-4 pt-5">
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2.5">
-        <button onclick="switchAdminTab('payments')" data-tab="payments" class="admin-sq-tile glass-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1 transition relative">
-          <span id="tab-badge-pending" class="px-1.5 py-0.5 rounded-full text-[9px] bg-amber-400 text-obsidian font-extrabold absolute top-1.5 right-1.5 hidden">0</span>
-          <span class="text-xl">💳</span>
-          <span class="full-title text-[11px] font-extrabold text-white">ငွေလွှဲစစ်ဆေး</span>
-          <span class="text-[9px] text-emerald-300">1m Auto-Refresh</span>
+    <section class="max-w-6xl w-full mx-auto px-3 sm:px-4 pt-2.5">
+      <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-1.5 sm:gap-2">
+        <button onclick="switchAdminTab('payments')" data-tab="payments" class="admin-sq-tile glass-card rounded-2xl p-2 flex flex-col items-center justify-center text-center gap-0.5 transition relative">
+          <span id="tab-badge-pending" class="px-1.5 py-0.5 rounded-full text-[9px] bg-amber-400 text-obsidian font-extrabold absolute top-1 right-1 hidden">0</span>
+          <span class="text-base">💳</span>
+          <span class="full-title text-[10px] font-extrabold text-white">ငွေလွှဲစစ်ဆေး</span>
+          <span class="text-[8px] text-emerald-300">1m Auto</span>
         </button>
-        <button onclick="switchAdminTab('users')" data-tab="users" class="admin-sq-tile glass-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1 transition relative">
-          <span id="tab-badge-support" class="px-1.5 py-0.5 rounded-full text-[9px] bg-sky-400 text-obsidian font-extrabold absolute top-1.5 right-1.5 hidden">0</span>
-          <span class="text-xl">👥</span>
-          <span class="full-title text-[11px] font-extrabold text-white">အကောင့် & Device</span>
-          <span class="text-[9px] text-slate-400">10 / Page · Tier</span>
+        <button onclick="switchAdminTab('users')" data-tab="users" class="admin-sq-tile glass-card rounded-2xl p-2 flex flex-col items-center justify-center text-center gap-0.5 transition relative">
+          <span id="tab-badge-support" class="px-1.5 py-0.5 rounded-full text-[9px] bg-sky-400 text-obsidian font-extrabold absolute top-1 right-1 hidden">0</span>
+          <span class="text-base">👥</span>
+          <span class="full-title text-[10px] font-extrabold text-white">အကောင့် & Device</span>
+          <span class="text-[8px] text-slate-400">10 / Page</span>
         </button>
-        <button onclick="switchAdminTab('supportchat')" data-tab="supportchat" class="admin-sq-tile glass-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1 transition relative">
-          <span id="tab-badge-chat" class="px-1.5 py-0.5 rounded-full text-[9px] bg-emerald-400 text-obsidian font-extrabold absolute top-1.5 right-1.5 hidden">0</span>
-          <span class="text-xl">💬</span>
-          <span class="full-title text-[11px] font-extrabold text-white">Support Chat</span>
-          <span class="text-[9px] text-emerald-300">1-on-1 · 7d Auto</span>
+        <button onclick="switchAdminTab('supportchat')" data-tab="supportchat" class="admin-sq-tile glass-card rounded-2xl p-2 flex flex-col items-center justify-center text-center gap-0.5 transition relative">
+          <span id="tab-badge-chat" class="px-1.5 py-0.5 rounded-full text-[9px] bg-emerald-400 text-obsidian font-extrabold absolute top-1 right-1 hidden">0</span>
+          <span class="text-base">💬</span>
+          <span class="full-title text-[10px] font-extrabold text-white">Support Chat</span>
+          <span class="text-[8px] text-emerald-300">1-on-1</span>
         </button>
-        <button onclick="switchAdminTab('content')" data-tab="content" class="admin-sq-tile glass-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1 transition">
-          <span class="text-xl">📚</span>
-          <span class="full-title text-[11px] font-extrabold text-white">ဇာတ်လမ်း & Genres</span>
-          <span class="text-[9px] text-slate-400">Custom Tags & Locks</span>
+        <button onclick="switchAdminTab('content')" data-tab="content" class="admin-sq-tile glass-card rounded-2xl p-2 flex flex-col items-center justify-center text-center gap-0.5 transition">
+          <span class="text-base">📚</span>
+          <span class="full-title text-[10px] font-extrabold text-white">ဇာတ်လမ်း & Genres</span>
+          <span class="text-[8px] text-slate-400">Catalog & Locks</span>
         </button>
-        <button onclick="switchAdminTab('settings')" data-tab="settings" class="admin-sq-tile glass-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1 transition">
-          <span class="text-xl">⚙️</span>
-          <span class="full-title text-[11px] font-extrabold text-white">QR & Layout</span>
-          <span class="text-[9px] text-slate-400">Auth BG · Billboard</span>
+        <button onclick="switchAdminTab('settings')" data-tab="settings" class="admin-sq-tile glass-card rounded-2xl p-2 flex flex-col items-center justify-center text-center gap-0.5 transition">
+          <span class="text-base">⚙️</span>
+          <span class="full-title text-[10px] font-extrabold text-white">QR & Layout</span>
+          <span class="text-[8px] text-slate-400">BG · Price · QR</span>
         </button>
-        <button onclick="switchAdminTab('errors')" data-tab="errors" id="tile-errors-btn" class="admin-sq-tile glass-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1 transition relative">
-          <span id="tab-badge-errors" class="px-1.5 py-0.5 rounded-full text-[9px] bg-rose-500 text-white font-extrabold absolute top-1.5 right-1.5 hidden">0</span>
-          <span class="text-xl">🚨</span>
-          <span class="full-title text-[11px] font-extrabold text-white">Error AI</span>
-          <span class="text-[9px] text-rose-300">Approve → AI Fix</span>
+        <button onclick="switchAdminTab('errors')" data-tab="errors" id="tile-errors-btn" class="admin-sq-tile glass-card rounded-2xl p-2 flex flex-col items-center justify-center text-center gap-0.5 transition relative">
+          <span id="tab-badge-errors" class="px-1.5 py-0.5 rounded-full text-[9px] bg-rose-500 text-white font-extrabold absolute top-1 right-1 hidden">0</span>
+          <span class="text-base">🚨</span>
+          <span class="full-title text-[10px] font-extrabold text-white">Error AI</span>
+          <span class="text-[8px] text-rose-300">Approve → Fix</span>
         </button>
-        <button onclick="switchAdminTab('appupdate')" data-tab="appupdate" class="admin-sq-tile glass-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1 transition relative">
-          <span id="tab-badge-update" class="px-1.5 py-0.5 rounded-full text-[9px] bg-gold text-obsidian font-extrabold absolute top-1.5 right-1.5 hidden">v</span>
-          <span class="text-xl">📲</span>
-          <span class="full-title text-[11px] font-extrabold text-white">App Update</span>
-          <span class="text-[9px] text-champagne">7d Grace Lock</span>
+        <button onclick="switchAdminTab('appupdate')" data-tab="appupdate" class="admin-sq-tile glass-card rounded-2xl p-2 flex flex-col items-center justify-center text-center gap-0.5 transition relative">
+          <span id="tab-badge-update" class="px-1.5 py-0.5 rounded-full text-[9px] bg-gold text-obsidian font-extrabold absolute top-1 right-1 hidden">v</span>
+          <span class="text-base">📲</span>
+          <span class="full-title text-[10px] font-extrabold text-white">App Update</span>
+          <span class="text-[8px] text-champagne">7d Grace</span>
         </button>
-        <button onclick="switchAdminTab('storage')" data-tab="storage" class="admin-sq-tile glass-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1 transition">
-          <span class="text-xl">☁️</span>
-          <span class="full-title text-[11px] font-extrabold text-white">Cloud Storage</span>
-          <span class="text-[9px] text-slate-400">Live Used & Left</span>
+        <button onclick="switchAdminTab('storage')" data-tab="storage" class="admin-sq-tile glass-card rounded-2xl p-2 flex flex-col items-center justify-center text-center gap-0.5 transition">
+          <span class="text-base">☁️</span>
+          <span class="full-title text-[10px] font-extrabold text-white">Cloud Storage</span>
+          <span class="text-[8px] text-slate-400">Live Usage</span>
         </button>
-        <button onclick="switchAdminTab('logs')" data-tab="logs" class="admin-sq-tile glass-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1 transition">
-          <span class="text-xl">📋</span>
-          <span class="full-title text-[11px] font-extrabold text-white">Audit မှတ်တမ်း</span>
-          <span class="text-[9px] text-slate-400">7d Auto-Clean</span>
+        <button onclick="switchAdminTab('logs')" data-tab="logs" class="admin-sq-tile glass-card rounded-2xl p-2 flex flex-col items-center justify-center text-center gap-0.5 transition">
+          <span class="text-base">📋</span>
+          <span class="full-title text-[10px] font-extrabold text-white">Audit မှတ်တမ်း</span>
+          <span class="text-[8px] text-slate-400">7d Auto-Clean</span>
         </button>
       </div>
     </section>
 
-    <main class="max-w-6xl w-full mx-auto px-4 pt-5 pb-16 flex-1">
-      <section id="tab-payments" class="space-y-5">
-        <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="font-display full-title text-lg font-bold text-white">ငွေလွှဲစစ်ဆေး — Screenshot နှင့် Transaction ID</h2>
-              <span id="payments-auto-timer-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-extrabold text-emerald-300">⏱ 1m Auto-Refresh Active</span>
-            </div>
-            <p class="text-xs text-slate-400 mt-0.5">ဤ `ငွေလွှဲစစ်ဆေး` အပိုင်းတစ်ခုတည်းအတွက် ၁ မိနစ် (၆၀ စက္ကန့်) တစ်ခါ အော်တိုပြန်စစ်ဆေးပေးပြီး လုပ်ဆောင်ချက်အသစ်ပေါ်တိုင်း Notification ပြပေးပါမည်။</p>
-          </div>
+    <main class="max-w-6xl w-full mx-auto px-3 sm:px-4 pt-3 pb-10 flex-1">
+      <section id="tab-payments" class="space-y-3">
+        <div class="glass-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="refreshPaymentsSectionNow(true)" class="px-3 py-2 rounded-xl bg-velvetElevated border border-gold/40 text-champagne text-xs font-bold hover:bg-gold/15">↻ Check Now</button>
-            <button type="button" onclick="cleanupExpiredPaymentSlips(true)" class="px-3 py-2 rounded-xl bg-velvetElevated border border-amber-400/40 text-amber-300 text-xs font-bold hover:bg-amber-500/15">🧹 Clean >14d Now</button>
-            <select id="payment-filter-select" onchange="renderPaymentsTab()" class="px-3.5 py-2 rounded-xl bg-velvet border border-gold/30 text-xs text-champagne focus:outline-none">
-              <option value="all">All Submissions</option>
-              <option value="pending">Pending Only (စောင့်ဆိုင်း)</option>
-              <option value="approved">Approved Only (ပြီးပါပြီ)</option>
-              <option value="rejected">Rejected / Revoked</option>
+            <h2 class="font-display full-title text-sm sm:text-base font-bold text-white">ငွေလွှဲစစ်ဆေး</h2>
+            <span id="payments-auto-timer-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[9px] font-extrabold text-emerald-300">⏱ 1m Auto</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="refreshPaymentsSectionNow(true)" class="px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-gold/40 text-champagne text-[11px] font-bold hover:bg-gold/15">↻ Check</button>
+            <button type="button" onclick="cleanupExpiredPaymentSlips(true)" class="px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-amber-400/40 text-amber-300 text-[11px] font-bold hover:bg-amber-500/15">🧹 &gt;14d</button>
+            <select id="payment-filter-select" onchange="renderPaymentsTab()" class="px-2.5 py-1.5 rounded-xl bg-velvet border border-gold/30 text-[11px] text-champagne focus:outline-none">
+              <option value="all">All</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
             </select>
           </div>
         </div>
-        <div id="payments-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="payments-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[56dvh] overflow-y-auto pr-0.5"></div>
       </section>
 
-      <section id="tab-users" class="hidden space-y-5">
-        <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="font-display full-title text-lg font-bold text-white">အသုံးပြုသူ စာရင်းနှင့် 1-Device / Account Controls</h2>
-              <span id="users-pagination-summary" class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/35 text-[10px] font-bold text-champagne">10 / Page</span>
-            </div>
-            <p class="text-xs text-slate-400 mt-0.5">တစ်မျက်နှာလျှင် ၁၀ ကောင့်စီ ပြသထားပါသည်။ User တစ်ဦးချင်းစီကို နှိပ်၍ Special Tier၊ ရက်တိုး/လျှော့၊ Unlock Device နှင့် Suspend တို့ ပြုလုပ်နိုင်ပါသည်။</p>
+      <section id="tab-users" class="hidden space-y-3">
+        <div class="glass-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="font-display full-title text-sm sm:text-base font-bold text-white">အကောင့် & 1-Device</h2>
+            <span id="users-pagination-summary" class="px-2 py-0.5 rounded-full bg-gold/15 border border-gold/35 text-[9px] font-bold text-champagne">10 / Page</span>
           </div>
-          <input id="user-search-input" type="text" oninput="onUserSearchInput()" placeholder="အမည်၊ Gmail သို့မဟုတ် ဖုန်းနံပါတ် ရှာရန်..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-velvet border border-gold/30 text-xs text-white focus:outline-none focus:border-gold" />
+          <input id="user-search-input" type="text" oninput="onUserSearchInput()" placeholder="အမည် / Gmail / ဖုန်း ရှာရန်..." class="w-full sm:w-56 px-3 py-1.5 rounded-xl bg-velvet border border-gold/30 text-xs text-white focus:outline-none focus:border-gold" />
         </div>
-        <div id="recovery-requests-box" class="hidden glass-card rounded-2xl p-4 border-2 border-amber-400/50 bg-amber-500/10 space-y-2.5"></div>
-        <div id="users-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        <div id="users-pagination-controls" class="glass-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3"></div>
+        <div id="recovery-requests-box" class="hidden glass-card rounded-2xl p-3 border-2 border-amber-400/50 bg-amber-500/10 space-y-2 max-h-40 overflow-y-auto"></div>
+        <div id="users-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[48dvh] overflow-y-auto pr-0.5"></div>
+        <div id="users-pagination-controls" class="glass-card rounded-2xl p-2.5 flex flex-wrap items-center justify-between gap-2"></div>
       </section>
 
-      <!-- 1-ON-1 LIVE SUPPORT CHAT INBOX (PER USER THREAD + PHOTO + AI STOP ON ADMIN REPLY + 7D AUTO-DELETE) -->
-      <section id="tab-supportchat" class="hidden space-y-4">
-        <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 border border-gold/35">
-          <div>
-            <h2 class="font-display full-title text-lg font-bold text-white">1-on-1 Live Support Chat Inbox</h2>
-            <p class="text-xs text-slate-400">User တစ်ယောက်ချင်းစီကို သီးသန့်ခွဲထားပါသည်။ Admin စာပို့လိုက်သည်နှင့် ထို User အတွက် AI auto-reply ရပ်သွားပြီး ၇ ရက်ကျော်မှတ်တမ်းများ အလိုအလျောက် ရှင်းလင်းပေးပါသည်။</p>
+      <!-- 1-ON-1 LIVE SUPPORT CHAT INBOX -->
+      <section id="tab-supportchat" class="hidden space-y-3">
+        <div class="glass-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 border border-gold/35">
+          <div class="flex items-center gap-2">
+            <span class="text-base">💬</span>
+            <h2 class="font-display full-title text-sm sm:text-base font-bold text-white">1-on-1 Support Chat</h2>
+            <span class="text-[10px] text-slate-400">(Admin ဖြေလျှင် AI ရပ် · 7d Auto-Clean)</span>
           </div>
-          <button type="button" onclick="cleanupExpiredChatThreads(true)" class="px-3.5 py-2 rounded-xl bg-velvetElevated border border-amber-400/40 text-amber-300 text-xs font-bold hover:bg-amber-500/15">🧹 Clean >7d Chats</button>
+          <button type="button" onclick="cleanupExpiredChatThreads(true)" class="px-2.5 py-1 rounded-xl bg-velvetElevated border border-amber-400/40 text-amber-300 text-[11px] font-bold hover:bg-amber-500/15">🧹 &gt;7d</button>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-4 min-h-[460px]">
-          <div class="glass-card rounded-2xl p-3 space-y-2 md:col-span-1 max-h-[540px] overflow-y-auto">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-champagne px-2 py-1">User Chat Threads (<span id="chat-threads-count">0</span>)</div>
+        <div class="grid md:grid-cols-3 gap-3">
+          <div class="glass-card rounded-2xl p-2.5 space-y-1.5 md:col-span-1 h-[420px] overflow-y-auto">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-champagne px-2 py-1">Threads (<span id="chat-threads-count">0</span>)</div>
             <div id="admin-chat-threads-list" class="space-y-1.5">
               <div class="text-xs text-slate-400 p-4 text-center">No user chats yet.</div>
             </div>
           </div>
 
-          <div class="glass-card rounded-2xl md:col-span-2 flex flex-col overflow-hidden border border-gold/30 h-[540px]">
-            <div id="admin-active-chat-header" class="px-4 py-3 bg-velvet border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
-              <div>
-                <div id="admin-chat-selected-user" class="text-xs font-extrabold text-champagne">User တစ်ယောက် ရွေးချယ်ပါ</div>
-                <div id="admin-chat-selected-sub" class="text-[10px] text-slate-400">ဘယ်ဘက်မှ User Thread ကို နှိပ်၍ စာ/ဓာတ်ပုံ ပြန်ပို့ပါ</div>
+          <div class="glass-card rounded-2xl md:col-span-2 flex flex-col overflow-hidden border border-gold/30 h-[420px]">
+            <div id="admin-active-chat-header" class="px-3.5 py-2 bg-velvet border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+              <div class="min-w-0">
+                <div id="admin-chat-selected-user" class="text-xs font-extrabold text-champagne truncate">User တစ်ယောက် ရွေးချယ်ပါ</div>
+                <div id="admin-chat-selected-sub" class="text-[10px] text-slate-400 truncate">Thread နှိပ်၍ စာ/ဓာတ်ပုံ ပြန်ပို့ပါ</div>
               </div>
-              <span id="admin-chat-ai-state-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-velvetElevated text-slate-300">AI Ready</span>
+              <span id="admin-chat-ai-state-pill" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-velvetElevated text-slate-300 shrink-0">AI Ready</span>
             </div>
 
-            <div id="admin-chat-messages-box" class="flex-1 overflow-y-auto p-4 space-y-2.5 bg-[#09090B]/70">
-              <div class="text-center text-xs text-slate-400 py-12">Select a user conversation on the left.</div>
+            <div id="admin-chat-messages-box" class="flex-1 overflow-y-auto p-3 space-y-2 bg-[#09090B]/70">
+              <div class="text-center text-xs text-slate-400 py-10">Select a user conversation on the left.</div>
             </div>
 
-            <div id="admin-chat-img-preview-bar" class="hidden px-4 py-2 bg-velvet border-t border-white/10 flex items-center justify-between gap-2">
+            <div id="admin-chat-img-preview-bar" class="hidden px-3.5 py-1.5 bg-velvet border-t border-white/10 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <img id="admin-chat-pending-img" src="" class="w-10 h-10 rounded-lg object-cover border border-gold/40" alt="Preview" />
-                <span class="text-[11px] text-champagne">ဓာတ်ပုံ ပို့ရန် အဆင်သင့်ဖြစ်ပါပြီ</span>
+                <img id="admin-chat-pending-img" src="" class="w-8 h-8 rounded-lg object-cover border border-gold/40" alt="Preview" />
+                <span class="text-[10px] text-champagne">ဓာတ်ပုံ အဆင်သင့်ဖြစ်ပါပြီ</span>
               </div>
-              <button type="button" onclick="clearAdminPendingChatImage()" class="text-xs text-rose-300 font-bold px-2 py-1">✕</button>
+              <button type="button" onclick="clearAdminPendingChatImage()" class="text-xs text-rose-300 font-bold px-2 py-0.5">✕</button>
             </div>
 
-            <form onsubmit="handleAdminSendChatMessage(event)" class="p-3 bg-velvet border-t border-gold/20 flex items-center gap-2 shrink-0">
-              <label class="w-9 h-9 rounded-xl bg-velvetElevated border border-gold/30 text-champagne flex items-center justify-center cursor-pointer text-sm shrink-0" title="Send Photo">
+            <form onsubmit="handleAdminSendChatMessage(event)" class="p-2.5 bg-velvet border-t border-gold/20 flex items-center gap-2 shrink-0">
+              <label class="w-8 h-8 rounded-xl bg-velvetElevated border border-gold/30 text-champagne flex items-center justify-center cursor-pointer text-xs shrink-0" title="Send Photo">
                 📷
                 <input id="admin-chat-photo-input" type="file" accept="image/*" onchange="handleAdminChatPhotoSelected(event)" class="hidden" />
               </label>
-              <input id="admin-chat-text-input" type="text" placeholder="User ထံ ပြန်ဖြေစာ ရိုက်ထည့်ပါ..." class="flex-1 px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
-              <button id="admin-chat-send-btn" type="submit" class="px-4 py-2 rounded-xl gold-gradient text-obsidian font-extrabold text-xs shadow shrink-0">
-                Send
-              </button>
+              <input id="admin-chat-text-input" type="text" placeholder="ပြန်ဖြေစာ ရိုက်ထည့်ပါ..." class="flex-1 px-3 py-1.5 rounded-xl bg-obsidian border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
+              <button id="admin-chat-send-btn" type="submit" class="px-3.5 py-1.5 rounded-xl gold-gradient text-obsidian font-extrabold text-xs shadow shrink-0">Send</button>
             </form>
           </div>
         </div>
       </section>
 
-      <section id="tab-content" class="hidden space-y-6">
-        <div class="glass-card rounded-3xl p-5 space-y-3.5 border border-gold/35">
+      <section id="tab-content" class="hidden space-y-4">
+        <div class="glass-card rounded-3xl p-4 space-y-3 border border-gold/35">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gold/15 text-champagne border border-gold/35">CUSTOM GENRE TAG LIBRARY</span>
-              <h3 class="font-display full-title text-base font-bold text-white mt-1">Genre များ စိတ်ကြိုက် ထည့်သွင်း / စီမံရန် (Drama, Romance, Action...)</h3>
-              <p class="text-[11px] text-slate-400">Admin ထည့်ထားသမျှ Genre Tag များကို User App ၏ Discover & Advanced Search တွင် အလိုအလျောက် ပြသပေးပါမည်။</p>
+            <div class="flex items-center gap-2">
+              <span class="text-base">🏷️</span>
+              <h3 class="font-display full-title text-sm sm:text-base font-bold text-white">Genres</h3>
+              <span id="genre-library-count" class="px-2 py-0.5 rounded-xl bg-velvet border border-gold/30 text-[10px] font-extrabold text-champagne">0</span>
             </div>
-            <span id="genre-library-count" class="px-3 py-1 rounded-xl bg-velvet border border-gold/30 text-xs font-extrabold text-champagne">0 Genres</span>
+            <div class="flex gap-1.5 flex-1 max-w-md">
+              <input id="new-genre-tag-input" type="text" placeholder="Genre အသစ် (Drama, Isekai...)" class="flex-1 px-3 py-1.5 rounded-xl bg-velvet border border-gold/35 text-xs text-white focus:outline-none focus:border-gold" />
+              <button type="button" onclick="addCustomGenreToLibrary()" class="px-3 py-1.5 rounded-xl gold-gradient text-obsidian font-extrabold text-xs shrink-0">+ Add</button>
+            </div>
           </div>
-          <div class="flex gap-2">
-            <input id="new-genre-tag-input" type="text" placeholder="Genre အသစ် ရိုက်ထည့်ပါ (ဥပမာ - Drama, Isekai, Murim, System, 18+...)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-velvet border border-gold/35 text-xs text-white focus:outline-none focus:border-gold" />
-            <button type="button" onclick="addCustomGenreToLibrary()" class="px-4 py-2.5 rounded-xl gold-gradient text-obsidian font-extrabold text-xs shrink-0 hover:opacity-95">+ Add Genre</button>
-          </div>
-          <div id="admin-genre-library-pills" class="flex flex-wrap gap-1.5"></div>
+          <div id="admin-genre-library-pills" class="flex flex-wrap gap-1 max-h-16 overflow-y-auto"></div>
         </div>
 
-        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="glass-card rounded-3xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/35">MANGA · MANHWA · MANHUA STUDIO</span>
-              <h2 class="font-display full-title text-lg font-bold text-white mt-1.5">ဇာတ်လမ်း + Cover + Chapter ပုံများ တင်ရန်</h2>
-              <p class="text-[11px] text-emerald-300 mt-0.5">Members Free ဖတ်ခွင့် Chapter အရေအတွက် နှင့် Chapter တစ်ခုချင်းစီ Premium Lock ကို စိတ်ကြိုက်သတ်မှတ်နိုင်ပါသည်။</p>
+            <div class="flex items-center gap-2">
+              <span class="text-base">📤</span>
+              <h2 class="font-display full-title text-sm sm:text-base font-bold text-white">ဇာတ်လမ်း & Chapter တင်ရန်</h2>
             </div>
-            <div class="flex gap-1.5 bg-velvet p-1 rounded-xl border border-white/10">
-              <button type="button" id="tab-mode-new" onclick="setUnifiedUploadMode('new')" class="px-3 py-1.5 rounded-lg text-xs font-bold gold-gradient text-obsidian">+ ဇာတ်လမ်းအသစ် & Ch. 1</button>
-              <button type="button" id="tab-mode-existing" onclick="setUnifiedUploadMode('existing')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300">+ ရှိပြီးသားဇာတ်လမ်း / Ch. ထပ်တိုးရန်</button>
+            <div class="flex gap-1 bg-velvet p-1 rounded-xl border border-white/10">
+              <button type="button" id="tab-mode-new" onclick="setUnifiedUploadMode('new')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold gold-gradient text-obsidian">+ အသစ် & Ch.1</button>
+              <button type="button" id="tab-mode-existing" onclick="setUnifiedUploadMode('existing')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300">+ ရှိပြီးသား / Ch. ထပ်တိုး</button>
             </div>
           </div>
 
-          <form onsubmit="handleUnifiedContentPublish(event)" class="space-y-4">
-            <div id="unified-new-series-box" class="space-y-3.5">
-              <div class="grid sm:grid-cols-2 gap-3.5">
+          <form onsubmit="handleUnifiedContentPublish(event)" class="space-y-3">
+            <div id="unified-new-series-box" class="space-y-2.5">
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">ဇာတ်လမ်းအမည် (Series Title)</label>
-                  <input id="pub-series-title" type="text" placeholder="ဥပမာ - အနာဂတ် ကြိုမြင်ရသူ" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
+                  <label class="block text-[10px] font-semibold text-slate-300 mb-1">ဇာတ်လမ်းအမည်</label>
+                  <input id="pub-series-title" type="text" placeholder="Series Title" class="w-full px-3 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">အမျိုးအစား (Manga / Manhwa / Manhua)</label>
-                  <select id="pub-series-category" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-gold/35 text-xs text-champagne font-bold focus:outline-none focus:border-gold">
+                  <label class="block text-[10px] font-semibold text-slate-300 mb-1">အမျိုးအစား</label>
+                  <select id="pub-series-category" class="w-full px-3 py-1.5 rounded-xl bg-velvet border border-gold/35 text-xs text-champagne font-bold focus:outline-none focus:border-gold">
                     <option value="Manhwa">Manhwa</option>
                     <option value="Manga">Manga</option>
                     <option value="Manhua">Manhua</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-champagne mb-1">Members Free ဖတ်ခွင့် Chapter အထိ (ဥပမာ 10 ဆိုလျှင် Ch.1-10 Free)</label>
-                  <input id="pub-series-free-limit" type="number" min="0" value="3" placeholder="ဥပမာ - 10" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-gold/40 text-xs text-gold font-extrabold focus:outline-none focus:border-gold" />
+                  <label class="block text-[10px] font-semibold text-champagne mb-1">Members Free Ch. အထိ</label>
+                  <input id="pub-series-free-limit" type="number" min="0" value="3" class="w-full px-3 py-1.5 rounded-xl bg-velvet border border-gold/40 text-xs text-gold font-extrabold focus:outline-none focus:border-gold" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">ရေးသားသူ / Studio & Status</label>
-                  <div class="grid grid-cols-2 gap-2">
-                    <input id="pub-series-author" type="text" value="AURELIA Studio" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white" />
-                    <select id="pub-series-status" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-champagne">
+                  <label class="block text-[10px] font-semibold text-slate-300 mb-1">Studio & Status</label>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <input id="pub-series-author" type="text" value="AURELIA Studio" class="w-full px-2.5 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-white" />
+                    <select id="pub-series-status" class="w-full px-2 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-champagne">
                       <option value="Ongoing">Ongoing</option>
                       <option value="Completed">Completed</option>
                     </select>
@@ -364,399 +356,400 @@
                 </div>
               </div>
 
-              <div class="p-3.5 rounded-2xl bg-velvet border border-gold/30 flex items-center gap-4">
-                <div id="pub-poster-preview" class="w-16 h-22 rounded-xl bg-velvetElevated border border-gold/35 flex items-center justify-center overflow-hidden shrink-0 text-[10px] text-slate-400">No Cover</div>
-                <div class="space-y-1.5 flex-1">
-                  <div class="text-xs font-bold text-champagne">၁။ Cover Photo ပုံရွေးရန်</div>
-                  <input id="pub-poster-file" type="file" accept="image/*" onchange="handlePubPosterSelect(event)" class="w-full text-[11px] text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-gold file:text-obsidian cursor-pointer" />
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                <div class="p-2.5 rounded-2xl bg-velvet border border-gold/30 flex items-center gap-3">
+                  <div id="pub-poster-preview" class="w-11 h-14 rounded-lg bg-velvetElevated border border-gold/35 flex items-center justify-center overflow-hidden shrink-0 text-[9px] text-slate-400">Cover</div>
+                  <div class="space-y-1 flex-1 min-w-0">
+                    <div class="text-[11px] font-bold text-champagne">🖼️ Cover Photo</div>
+                    <input id="pub-poster-file" type="file" accept="image/*" onchange="handlePubPosterSelect(event)" class="w-full text-[10px] text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-gold file:text-obsidian cursor-pointer" />
+                  </div>
                 </div>
-              </div>
 
-              <div class="space-y-2 p-3.5 rounded-2xl bg-velvet border border-white/10">
-                <div class="flex items-center justify-between">
-                  <label class="block text-[11px] font-bold text-champagne">Genres ရွေးချယ်ရန် / ရိုက်ထည့်ရန် (Drama, Romance, Action...)</label>
-                  <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-rose-300 cursor-pointer">
-                    <input id="pub-series-is18" type="checkbox" class="w-3.5 h-3.5 accent-rose-500" />
-                    <span>18+ / Adult Content</span>
-                  </label>
-                </div>
-                <div id="pub-genre-quick-pills" class="flex flex-wrap gap-1.5"></div>
-                <div class="grid sm:grid-cols-2 gap-2 pt-1">
-                  <input id="pub-series-genres" type="text" value="Action, Fantasy, Drama" placeholder="Drama, Romance, Action, Isekai..." class="w-full px-3.5 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" />
-                  <input id="pub-series-desc" type="text" placeholder="ဇာတ်လမ်းအကျဉ်း (Synopsis)..." class="w-full px-3.5 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" />
+                <div class="p-2.5 rounded-2xl bg-velvet border border-white/10 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold text-champagne">🏷️ Genres & Info</span>
+                    <label class="inline-flex items-center gap-1 text-[10px] font-bold text-rose-300 cursor-pointer">
+                      <input id="pub-series-is18" type="checkbox" class="w-3.5 h-3.5 accent-rose-500" />
+                      <span>18+</span>
+                    </label>
+                  </div>
+                  <div id="pub-genre-quick-pills" class="flex flex-wrap gap-1 max-h-10 overflow-y-auto"></div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <input id="pub-series-genres" type="text" value="Action, Fantasy, Drama" class="w-full px-2.5 py-1 rounded-lg bg-velvetElevated border border-white/15 text-[11px] text-white" />
+                    <input id="pub-series-desc" type="text" placeholder="အကျဉ်း..." class="w-full px-2.5 py-1 rounded-lg bg-velvetElevated border border-white/15 text-[11px] text-white" />
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div id="unified-existing-series-box" class="hidden grid sm:grid-cols-3 gap-3.5">
+            <div id="unified-existing-series-box" class="hidden grid sm:grid-cols-3 gap-2.5">
               <div>
-                <label class="block text-[11px] font-semibold text-slate-300 mb-1">ဇာတ်လမ်း ရွေးချယ်ပါ</label>
-                <select id="static-target-series" onchange="refreshStaticChapterSelect()" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-gold/40 text-xs text-champagne font-bold"></select>
+                <label class="block text-[10px] font-semibold text-slate-300 mb-1">ဇာတ်လမ်း</label>
+                <select id="static-target-series" onchange="refreshStaticChapterSelect()" class="w-full px-3 py-1.5 rounded-xl bg-velvet border border-gold/40 text-xs text-champagne font-bold"></select>
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-emerald-300 mb-1">Chapter ရွေးချယ်ပါ (အသစ်တင် / ပုံထပ်ဖြည့်)</label>
-                <select id="static-existing-ch-select" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-emerald-400/50 text-xs text-emerald-200 font-bold"></select>
+                <label class="block text-[10px] font-semibold text-emerald-300 mb-1">Chapter</label>
+                <select id="static-existing-ch-select" class="w-full px-3 py-1.5 rounded-xl bg-velvet border border-emerald-400/50 text-xs text-emerald-200 font-bold"></select>
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-amber-300 mb-1">ဤ Chapter အတွက် Access Lock</label>
-                <select id="static-chapter-lock-mode" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-amber-400/40 text-xs text-champagne font-bold">
-                  <option value="auto">Auto (Free Chapter Limit အတိုင်း)</option>
-                  <option value="premium">🔒 Premium Only (Lock ခတ်မည်)</option>
-                  <option value="free">✦ Members Free (ဖွင့်ပေးမည်)</option>
+                <label class="block text-[10px] font-semibold text-amber-300 mb-1">Access Lock</label>
+                <select id="static-chapter-lock-mode" class="w-full px-3 py-1.5 rounded-xl bg-velvet border border-amber-400/40 text-xs text-champagne font-bold">
+                  <option value="auto">Auto (Free Limit)</option>
+                  <option value="premium">🔒 Premium Only</option>
+                  <option value="free">✦ Members Free</option>
                 </select>
               </div>
             </div>
 
-            <div class="p-4 rounded-2xl bg-velvet border-2 border-gold/45 space-y-3">
+            <div class="p-3 rounded-2xl bg-velvet border-2 border-gold/45 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-champagne">၂။ Chapter ထဲထည့်မည့် ပုံများ ရွေးချယ်ရန် (ပုံ ၁၀၀ အထိ)</span>
-                <span id="static-files-count-label" class="px-2.5 py-0.5 rounded-full bg-gold/20 text-gold text-[11px] font-extrabold">0 ပုံ</span>
+                <span class="text-xs font-extrabold text-champagne">🖼️ Chapter ထဲထည့်မည့် ပုံများ ရွေးချယ်ရန်</span>
+                <span id="static-files-count-label" class="px-2 py-0.5 rounded-full bg-gold/20 text-gold text-[10px] font-extrabold">0 ပုံ</span>
               </div>
-              <input id="static-chapter-files" type="file" accept="image/*" multiple onchange="prepStaticChapterFiles(event)" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-amber-400 file:text-obsidian cursor-pointer" />
-              <div id="staged-panels-thumbs" class="flex gap-2 overflow-x-auto pb-1"></div>
+              <input id="static-chapter-files" type="file" accept="image/*" multiple onchange="prepStaticChapterFiles(event)" class="w-full text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-amber-400 file:text-obsidian cursor-pointer" />
+              <div id="staged-panels-thumbs" class="flex gap-1.5 overflow-x-auto pb-1"></div>
               <div class="flex items-center justify-between">
-                <span id="static-upload-progress" class="text-xs font-bold text-emerald-300"></span>
+                <span id="static-upload-progress" class="text-[11px] font-bold text-emerald-300"></span>
                 <button type="button" onclick="clearStagedChapterFiles()" class="text-[11px] text-rose-300 hover:underline">Clear All</button>
               </div>
             </div>
 
-            <button id="static-chapter-submit-btn" type="submit" class="w-full py-3.5 rounded-2xl gold-gradient text-obsidian font-extrabold text-xs sm:text-sm tracking-wide shadow-xl hover:opacity-95 transition">🚀 Cloud သို့ တင်ပြီး Publish လုပ်မည်</button>
+            <button id="static-chapter-submit-btn" type="submit" class="w-full py-2.5 rounded-2xl gold-gradient text-obsidian font-extrabold text-xs sm:text-sm tracking-wide shadow-xl hover:opacity-95 transition">🚀 Cloud သို့ တင်ပြီး Publish လုပ်မည်</button>
           </form>
         </div>
 
-        <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <!-- PUBLISHED SERIES CATALOG -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-display full-title text-base font-bold text-champagne">Published Series Catalog (<span id="published-series-count">0</span>)</h3>
-            <span class="text-[10px] text-slate-400">Chapter ခလုတ်ကို နှိပ်၍ Premium Lock / Free စိတ်ကြိုက် ပြောင်းနိုင်သည်</span>
+            <div class="flex items-center gap-2">
+              <span class="text-base">📖</span>
+              <h3 class="font-display full-title text-sm sm:text-base font-bold text-champagne">Published Series Catalog (<span id="published-series-count">0</span>)</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-1">
+              <button type="button" data-cat-filter="all" onclick="setCatalogCategoryFilter('all')" class="cat-filter-btn px-2 py-1 rounded-lg text-[10px] font-extrabold gold-gradient text-obsidian">All</button>
+              <button type="button" data-cat-filter="Manhwa" onclick="setCatalogCategoryFilter('Manhwa')" class="cat-filter-btn px-2 py-1 rounded-lg text-[10px] font-bold bg-velvet border border-white/10 text-slate-300">Manhwa</button>
+              <button type="button" data-cat-filter="Manga" onclick="setCatalogCategoryFilter('Manga')" class="cat-filter-btn px-2 py-1 rounded-lg text-[10px] font-bold bg-velvet border border-white/10 text-slate-300">Manga</button>
+              <button type="button" data-cat-filter="Manhua" onclick="setCatalogCategoryFilter('Manhua')" class="cat-filter-btn px-2 py-1 rounded-lg text-[10px] font-bold bg-velvet border border-white/10 text-slate-300">Manhua</button>
+            </div>
           </div>
-          <div id="admin-series-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+            <input id="catalog-search-input" type="text" oninput="onCatalogSearchInput()" placeholder="ဇာတ်လမ်းနာမည် / Author / Genre ရှာရန်..." class="flex-1 px-3 py-1.5 rounded-xl bg-velvet border border-gold/30 text-xs text-white focus:outline-none focus:border-gold" />
+            <span id="catalog-pagination-summary" class="text-[10px] font-mono text-champagne shrink-0">0 Series</span>
+          </div>
+
+          <div id="admin-series-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[46dvh] overflow-y-auto pr-0.5"></div>
+          <div id="catalog-pagination-controls" class="pt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10"></div>
         </div>
       </section>
 
-      <section id="tab-settings" class="hidden space-y-6">
-        <div class="glass-card rounded-2xl p-5">
-          <h2 class="font-display full-title text-lg font-bold text-white">Login / Sign-Up Background၊ Reader Layout၊ Billboard၊ QR & ဈေးနှုန်း</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Login / Sign-Up နောက်ခံပုံ + Opacity + Blur/Clarity၊ Category Layout၊ QR Code နှင့် Package ဈေးနှုန်းများကို Admin က စိတ်ကြိုက် ပြောင်းလဲနိုင်ပါသည်။</p>
+      <!-- SETTINGS WITH SUB-SECTIONS -->
+      <section id="tab-settings" class="hidden space-y-3">
+        <div class="glass-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1">
+            <button type="button" data-subcfg="layout" onclick="switchSettingsSubTab('layout')" class="settings-sub-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold gold-gradient text-obsidian">🎨 BG & Layout</button>
+            <button type="button" data-subcfg="payments" onclick="switchSettingsSubTab('payments')" class="settings-sub-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-300">💳 KPay & Wave QR</button>
+            <button type="button" data-subcfg="packages" onclick="switchSettingsSubTab('packages')" class="settings-sub-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-300">💎 1M/3M/6M</button>
+            <button type="button" data-subcfg="cloud" onclick="switchSettingsSubTab('cloud')" class="settings-sub-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-300">☁️ Billboard & Cloud</button>
+          </div>
+          <button onclick="saveAllRemoteSettings()" class="px-3.5 py-1.5 rounded-xl gold-gradient text-obsidian font-extrabold text-xs shadow-lg hover:opacity-95 transition">💾 Save All</button>
         </div>
 
-        <!-- Login / Sign-Up Custom Full-Bleed Background + Opacity + Blur/Clarity -->
-        <div class="glass-card rounded-3xl p-5 space-y-4 border border-gold/45">
-          <div>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gold/15 text-champagne border border-gold/35">USER AUTH SCREEN BACKGROUND</span>
-            <h3 class="font-display full-title text-base font-bold text-white mt-1">Login / Sign-Up နောက်ခံပုံ (Full Screen Fit · Opacity & Blur/Clarity)</h3>
-            <p class="text-[11px] text-slate-400">User App ၏ Login / Sign-Up မျက်နှာပြင်နောက်ခံတွင် ပုံအပြည့်ပေါ်စေရန် ပုံတင်ပြီး Opacity (ပွင့်လင်းမှု) နှင့် Blur/Clarity (ဝါးတာ / ကြည်တာ) ကို ချိန်ညှိနိုင်ပါသည်။</p>
-          </div>
-          <div class="grid sm:grid-cols-3 gap-4 items-center">
-            <div class="flex items-center gap-3 p-3 rounded-2xl bg-velvet border border-gold/30">
-              <div id="cfg-auth-bg-preview" class="w-16 h-24 rounded-xl bg-velvetElevated border border-gold/30 overflow-hidden flex items-center justify-center text-[10px] text-slate-400 shrink-0">No BG</div>
-              <div class="space-y-1.5 flex-1 min-w-0">
-                <label class="block text-[10px] font-bold text-champagne">Background Photo</label>
-                <input id="cfg-auth-bg-file" type="file" accept="image/*" onchange="handleAuthBgImageUpload(event)" class="w-full text-[10px] text-slate-300 file:mr-1 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-gold file:text-obsidian cursor-pointer" />
-                <button type="button" onclick="clearAuthBgImage()" class="text-[10px] text-rose-300 hover:underline">Remove BG</button>
+        <!-- Sub-section 1: Auth BG & Reader Layout -->
+        <div id="settings-sub-layout" class="settings-sub-panel space-y-3">
+          <div class="glass-card rounded-3xl p-4 space-y-3 border border-gold/45">
+            <h3 class="font-display full-title text-sm font-bold text-white">🖼️ Login / Sign-Up နောက်ခံပုံ (Opacity & Blur)</h3>
+            <div class="grid sm:grid-cols-3 gap-2.5 items-center">
+              <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-velvet border border-gold/30">
+                <div id="cfg-auth-bg-preview" class="w-11 h-16 rounded-lg bg-velvetElevated border border-gold/30 overflow-hidden flex items-center justify-center text-[9px] text-slate-400 shrink-0">No BG</div>
+                <div class="space-y-1 flex-1 min-w-0">
+                  <input id="cfg-auth-bg-file" type="file" accept="image/*" onchange="handleAuthBgImageUpload(event)" class="w-full text-[10px] text-slate-300 file:mr-1 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-gold file:text-obsidian cursor-pointer" />
+                  <button type="button" onclick="clearAuthBgImage()" class="text-[10px] text-rose-300 hover:underline">Remove BG</button>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-2xl bg-velvet border border-white/10 space-y-1">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-champagne">Opacity</span>
+                  <span id="cfg-auth-bg-opacity-val" class="font-mono font-extrabold text-gold">100%</span>
+                </div>
+                <input id="cfg-auth-bg-opacity" type="range" min="10" max="100" value="100" oninput="syncAuthBgSliderLabels()" class="w-full accent-[#d4af37] cursor-pointer" />
+              </div>
+
+              <div class="p-2.5 rounded-2xl bg-velvet border border-white/10 space-y-1">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-sky-300">Blur / Clarity</span>
+                  <span id="cfg-auth-bg-blur-val" class="font-mono font-extrabold text-sky-300">0px (ကြည်)</span>
+                </div>
+                <input id="cfg-auth-bg-blur" type="range" min="0" max="24" value="0" oninput="syncAuthBgSliderLabels()" class="w-full accent-[#d4af37] cursor-pointer" />
               </div>
             </div>
-
-            <div class="p-3.5 rounded-2xl bg-velvet border border-white/10 space-y-2">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-champagne">Opacity (ပွင့်လင်းမှု)</span>
-                <span id="cfg-auth-bg-opacity-val" class="font-mono font-extrabold text-gold">100%</span>
-              </div>
-              <input id="cfg-auth-bg-opacity" type="range" min="10" max="100" value="100" oninput="syncAuthBgSliderLabels()" class="w-full accent-[#d4af37] cursor-pointer" />
-              <div class="text-[10px] text-slate-400">10% (ဖျော့) – 100% (အပြည့်)</div>
-            </div>
-
-            <div class="p-3.5 rounded-2xl bg-velvet border border-white/10 space-y-2">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-sky-300">Blur / Clarity (ဝါး / ကြည်)</span>
-                <span id="cfg-auth-bg-blur-val" class="font-mono font-extrabold text-sky-300">0px (ကြည်)</span>
-              </div>
-              <input id="cfg-auth-bg-blur" type="range" min="0" max="24" value="0" oninput="syncAuthBgSliderLabels()" class="w-full accent-[#d4af37] cursor-pointer" />
-              <div class="text-[10px] text-slate-400">0px = အကြည်ဆုံး · 24px = ဝါးစေရန်</div>
-            </div>
           </div>
-        </div>
 
-        <div class="glass-card rounded-3xl p-5 space-y-4 border border-gold/40">
-          <div>
-            <h3 class="font-display full-title text-base font-bold text-champagne">Manga / Manhwa / Manhua အမျိုးအစားအလိုက် စာဖတ် Layout & Background</h3>
-            <p class="text-[11px] text-slate-400">Seamless (0px Gap) ထားပါက ပုံများ ဖြတ်ညှပ်ကပ်မရှိဘဲ တစ်ဆက်တည်း ဆင်းသွားပါမည်</p>
-          </div>
-          <div class="grid sm:grid-cols-3 gap-4">
-            <div class="p-4 rounded-2xl bg-velvet border border-sky-500/30 space-y-2.5">
-              <div class="text-xs font-extrabold text-sky-300">📘 MANHWA (Korean Webtoon)</div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Default Reader Background</label>
-                <select id="cfg-layout-manhwa-bg" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white">
-                  <option value="white">White (#FFFFFF - တစ်ဆက်တည်း အဖြူ)</option>
+          <div class="glass-card rounded-3xl p-4 space-y-2.5 border border-gold/40">
+            <h3 class="font-display full-title text-sm font-bold text-champagne">📐 Manga / Manhwa / Manhua Layout</h3>
+            <div class="grid sm:grid-cols-3 gap-2.5">
+              <div class="p-3 rounded-2xl bg-velvet border border-sky-500/30 space-y-1.5">
+                <div class="text-xs font-extrabold text-sky-300">📘 MANHWA</div>
+                <select id="cfg-layout-manhwa-bg" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white">
+                  <option value="white">White (#FFFFFF)</option>
                   <option value="soft">Soft Paper (#F5F3EE)</option>
                   <option value="dark">Obsidian Dark (#060608)</option>
                 </select>
-              </div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Panel Gap / Spacing</label>
-                <select id="cfg-layout-manhwa-gap" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-champagne font-bold">
-                  <option value="seamless">Seamless (0px Gap · တစ်ဆက်တည်း)</option>
+                <select id="cfg-layout-manhwa-gap" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-champagne font-bold">
+                  <option value="seamless">Seamless (0px Gap)</option>
                   <option value="spaced">Spaced (အကွက်ခြား)</option>
                 </select>
               </div>
-            </div>
-            <div class="p-4 rounded-2xl bg-velvet border border-amber-500/30 space-y-2.5">
-              <div class="text-xs font-extrabold text-amber-300">📕 MANGA (Japanese Comics)</div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Default Reader Background</label>
-                <select id="cfg-layout-manga-bg" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white">
+              <div class="p-3 rounded-2xl bg-velvet border border-amber-500/30 space-y-1.5">
+                <div class="text-xs font-extrabold text-amber-300">📕 MANGA</div>
+                <select id="cfg-layout-manga-bg" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white">
                   <option value="dark">Obsidian Dark (#060608)</option>
-                  <option value="white">White (#FFFFFF - တစ်ဆက်တည်း အဖြူ)</option>
+                  <option value="white">White (#FFFFFF)</option>
                   <option value="soft">Soft Paper (#F5F3EE)</option>
                 </select>
-              </div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Panel Gap / Spacing</label>
-                <select id="cfg-layout-manga-gap" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-champagne font-bold">
+                <select id="cfg-layout-manga-gap" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-champagne font-bold">
                   <option value="spaced">Spaced (အကွက်ခြား)</option>
-                  <option value="seamless">Seamless (0px Gap · တစ်ဆက်တည်း)</option>
+                  <option value="seamless">Seamless (0px Gap)</option>
                 </select>
               </div>
-            </div>
-            <div class="p-4 rounded-2xl bg-velvet border border-emerald-500/30 space-y-2.5">
-              <div class="text-xs font-extrabold text-emerald-300">📗 MANHUA (Chinese Webtoon)</div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Default Reader Background</label>
-                <select id="cfg-layout-manhua-bg" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white">
-                  <option value="white">White (#FFFFFF - တစ်ဆက်တည်း အဖြူ)</option>
+              <div class="p-3 rounded-2xl bg-velvet border border-emerald-500/30 space-y-1.5">
+                <div class="text-xs font-extrabold text-emerald-300">📗 MANHUA</div>
+                <select id="cfg-layout-manhua-bg" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white">
+                  <option value="white">White (#FFFFFF)</option>
                   <option value="soft">Soft Paper (#F5F3EE)</option>
                   <option value="dark">Obsidian Dark (#060608)</option>
                 </select>
-              </div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-1">Panel Gap / Spacing</label>
-                <select id="cfg-layout-manhua-gap" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-champagne font-bold">
-                  <option value="seamless">Seamless (0px Gap · တစ်ဆက်တည်း)</option>
+                <select id="cfg-layout-manhua-gap" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-champagne font-bold">
+                  <option value="seamless">Seamless (0px Gap)</option>
                   <option value="spaced">Spaced (အကွက်ခြား)</option>
                 </select>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="glass-card rounded-3xl p-5 space-y-3 border border-emerald-500/30">
-          <h3 class="font-display full-title text-base font-bold text-emerald-300">Refresh Timing Setting (ငွေလွှဲစစ်ဆေး ၁ မိနစ် အော်တို Refresh)</h3>
-          <div class="grid sm:grid-cols-2 gap-4 items-center">
+          <div class="glass-card rounded-3xl p-3.5 border border-emerald-500/30 grid sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] text-slate-300 mb-1">ငွေလွှဲစစ်ဆေး Auto-Refresh စက္ကန့် (Default = 60 sec / 1 min)</label>
-              <input id="cfg-payments-refresh-sec" type="number" min="15" max="600" value="60" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-emerald-400/40 text-xs text-emerald-300 font-mono font-extrabold" />
+              <label class="block text-[10px] text-slate-300 mb-1">⏱️ Payments Auto-Refresh (sec)</label>
+              <input id="cfg-payments-refresh-sec" type="number" min="15" max="600" value="60" class="w-full px-3 py-1.5 rounded-xl bg-velvet border border-emerald-400/40 text-xs text-emerald-300 font-mono font-extrabold" />
             </div>
-            <div class="text-xs text-slate-300 space-y-1">
-              <div class="font-bold text-white">Scope: <span class="text-emerald-300">ငွေလွှဲစစ်ဆေး (Payments) တစ်ခုတည်း</span></div>
-              <p class="text-[11px] text-slate-400">ကျန် Tab များတွင် Auto-Refresh မလုပ်ဘဲ ထိပ်ဆုံး ↻ Refresh All ခလုတ်ဖြင့်သာ ပြန်ဆွဲပါမည်။</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-5">
-          <div class="glass-card rounded-3xl p-5 space-y-4 border border-sky-500/30">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-300 font-extrabold text-sm flex items-center justify-center">K</div>
-                <div>
-                  <h3 class="font-display full-title text-base font-bold text-sky-300">KBZPay Settings</h3>
-                  <p class="text-[11px] text-slate-400">Limit ထိလျှင် ပိတ်ထား/ပြောင်းလဲနိုင်သည်</p>
-                </div>
-              </div>
-              <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-emerald-300">
-                <input id="cfg-kpay-enabled" type="checkbox" checked class="w-4 h-4 accent-[#d4af37]" />
-                <span>Active</span>
-              </label>
-            </div>
-            <div class="space-y-3">
-              <div><label class="block text-[11px] text-slate-300 mb-1">လက်ခံမည့် အကောင့်အမည် (Account Name)</label><input id="cfg-kpay-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white focus:outline-none focus:border-gold" /></div>
-              <div><label class="block text-[11px] text-slate-300 mb-1">KBZPay ဖုန်းနံပါတ် (Phone Number)</label><input id="cfg-kpay-phone" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white font-mono focus:outline-none focus:border-gold" /></div>
-              <div><label class="block text-[11px] text-slate-300 mb-1">ငွေလွှဲမှတ်ချက် (Transfer Note)</label><input id="cfg-kpay-note" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white focus:outline-none focus:border-gold" /></div>
-              <div>
-                <label class="block text-[11px] text-slate-300 mb-1">KBZPay QR Code ပုံ အသစ်တင်ရန် / ပြောင်းရန်</label>
-                <div class="flex items-center gap-3">
-                  <div id="cfg-kpay-qr-preview" class="w-20 h-20 rounded-xl bg-velvet border border-gold/30 flex items-center justify-center overflow-hidden shrink-0 text-[10px] text-slate-400">Default QR</div>
-                  <div class="space-y-1.5 flex-1">
-                    <input id="cfg-kpay-qr-file" type="file" accept="image/*" onchange="handleAdminQrUpload(event, 'KBZPay')" class="text-[11px] text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-gold file:text-obsidian cursor-pointer" />
-                    <button type="button" onclick="clearAdminQr('KBZPay')" class="text-[10px] text-rose-300 hover:underline block">Reset to Default QR</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-3xl p-5 space-y-4 border border-amber-500/30">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 font-extrabold text-sm flex items-center justify-center">W</div>
-                <div>
-                  <h3 class="font-display full-title text-base font-bold text-amber-300">Wave Money Settings</h3>
-                  <p class="text-[11px] text-slate-400">Limit ထိလျှင် ပိတ်ထား/ပြောင်းလဲနိုင်သည်</p>
-                </div>
-              </div>
-              <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-emerald-300">
-                <input id="cfg-wave-enabled" type="checkbox" checked class="w-4 h-4 accent-[#d4af37]" />
-                <span>Active</span>
-              </label>
-            </div>
-            <div class="space-y-3">
-              <div><label class="block text-[11px] text-slate-300 mb-1">လက်ခံမည့် အကောင့်အမည် (Account Name)</label><input id="cfg-wave-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white focus:outline-none focus:border-gold" /></div>
-              <div><label class="block text-[11px] text-slate-300 mb-1">Wave Money ဖုန်းနံပါတ် (Phone Number)</label><input id="cfg-wave-phone" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white font-mono focus:outline-none focus:border-gold" /></div>
-              <div><label class="block text-[11px] text-slate-300 mb-1">ငွေလွှဲမှတ်ချက် (Transfer Note)</label><input id="cfg-wave-note" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white focus:outline-none focus:border-gold" /></div>
-              <div>
-                <label class="block text-[11px] text-slate-300 mb-1">Wave Money QR Code ပုံ အသစ်တင်ရန် / ပြောင်းရန်</label>
-                <div class="flex items-center gap-3">
-                  <div id="cfg-wave-qr-preview" class="w-20 h-20 rounded-xl bg-velvet border border-gold/30 flex items-center justify-center overflow-hidden shrink-0 text-[10px] text-slate-400">Default QR</div>
-                  <div class="space-y-1.5 flex-1">
-                    <input id="cfg-wave-qr-file" type="file" accept="image/*" onchange="handleAdminQrUpload(event, 'WaveMoney')" class="text-[11px] text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-gold file:text-obsidian cursor-pointer" />
-                    <button type="button" onclick="clearAdminQr('WaveMoney')" class="text-[10px] text-rose-300 hover:underline block">Reset to Default QR</button>
-                  </div>
-                </div>
-              </div>
+            <div>
+              <label class="block text-[10px] text-slate-300 mb-1">📱 Max Signups / Device</label>
+              <input id="cfg-max-accounts-device" type="number" min="1" max="10" value="2" class="w-full px-3 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-champagne font-bold" />
             </div>
           </div>
         </div>
 
-        <div class="glass-card rounded-3xl p-5 space-y-4">
-          <h3 class="font-display full-title text-base font-bold text-champagne">Premium Package ဈေးနှုန်းများ ပြင်ဆင်ရန် (1M / 3M / 6M)</h3>
-          <div class="grid sm:grid-cols-3 gap-4">
-            <div class="p-4 rounded-2xl bg-velvet border border-white/10 space-y-2.5">
-              <div class="text-xs font-extrabold text-gold">1 MONTH (1M)</div>
-              <div><label class="block text-[10px] text-slate-400 mb-1">Price (MMK)</label><input id="cfg-price-1m" type="number" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white font-bold" /></div>
-              <div><label class="block text-[10px] text-slate-400 mb-1">Days</label><input id="cfg-days-1m" type="number" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" /></div>
-              <div><label class="block text-[10px] text-slate-400 mb-1">Subtitle / Note</label><input id="cfg-sub-1m" type="text" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" /></div>
-            </div>
-            <div class="p-4 rounded-2xl bg-velvet border border-gold/30 space-y-2.5">
-              <div class="text-xs font-extrabold text-gold">3 MONTHS (3M)</div>
-              <div><label class="block text-[10px] text-slate-400 mb-1">Price (MMK)</label><input id="cfg-price-3m" type="number" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white font-bold" /></div>
-              <div><label class="block text-[10px] text-slate-400 mb-1">Days</label><input id="cfg-days-3m" type="number" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" /></div>
-              <div><label class="block text-[10px] text-slate-400 mb-1">Subtitle / Promo</label><input id="cfg-sub-3m" type="text" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" /></div>
-            </div>
-            <div class="p-4 rounded-2xl bg-velvet border border-white/10 space-y-2.5">
-              <div class="text-xs font-extrabold text-gold">6 MONTHS (6M)</div>
-              <div><label class="block text-[10px] text-slate-400 mb-1">Price (MMK)</label><input id="cfg-price-6m" type="number" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white font-bold" /></div>
-              <div><label class="block text-[10px] text-slate-400 mb-1">Days</label><input id="cfg-days-6m" type="number" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" /></div>
-              <div><label class="block text-[10px] text-slate-400 mb-1">Subtitle / Promo</label><input id="cfg-sub-6m" type="text" class="w-full px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" /></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-5">
-          <div class="glass-card rounded-3xl p-5 space-y-3.5 border border-gold/35">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="font-display full-title text-base font-bold text-champagne">Home Billboard (၅ ပုံအထိ)</h3>
-                <p class="text-[11px] text-slate-400">Members နှင့် Premium သုံးစွဲသူများ Home ထိပ်တွင် မြင်ရမည်</p>
+        <!-- Sub-section 2: KPay & Wave QR -->
+        <div id="settings-sub-payments" class="settings-sub-panel hidden space-y-3">
+          <div class="grid md:grid-cols-2 gap-3">
+            <div class="glass-card rounded-3xl p-4 space-y-2.5 border border-sky-500/30">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-xl bg-sky-500/20 text-sky-300 font-extrabold text-xs flex items-center justify-center">K</span>
+                  <h3 class="font-display full-title text-sm font-bold text-sky-300">KBZPay</h3>
+                </div>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold text-emerald-300">
+                  <input id="cfg-kpay-enabled" type="checkbox" checked class="w-4 h-4 accent-[#d4af37]" />
+                  <span>Active</span>
+                </label>
               </div>
-              <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-emerald-300">
-                <input id="cfg-highlights-enabled" type="checkbox" checked class="w-4 h-4 accent-[#d4af37]" />
-                <span>Show</span>
-              </label>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span id="highlights-count-label" class="text-champagne font-bold">0 / 5 ပုံ</span>
+              <div class="grid sm:grid-cols-3 gap-2">
+                <input id="cfg-kpay-name" type="text" placeholder="Account Name" class="px-2.5 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-white" />
+                <input id="cfg-kpay-phone" type="text" placeholder="Phone" class="px-2.5 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-white font-mono" />
+                <input id="cfg-kpay-note" type="text" placeholder="Note" class="px-2.5 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-white" />
+              </div>
               <div class="flex items-center gap-3">
-                <span id="highlights-saved-state" class="text-[10px] text-emerald-300 font-semibold"></span>
-                <button type="button" onclick="clearAllHighlightImages()" class="text-[11px] text-rose-300 hover:underline">Clear All</button>
+                <div id="cfg-kpay-qr-preview" class="w-14 h-14 rounded-xl bg-velvet border border-gold/30 flex items-center justify-center overflow-hidden shrink-0 text-[9px] text-slate-400">QR</div>
+                <div class="space-y-1 flex-1">
+                  <input id="cfg-kpay-qr-file" type="file" accept="image/*" onchange="handleAdminQrUpload(event, 'KBZPay')" class="text-[10px] text-slate-300 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-gold file:text-obsidian cursor-pointer" />
+                  <button type="button" onclick="clearAdminQr('KBZPay')" class="text-[10px] text-rose-300 hover:underline block">Reset QR</button>
+                </div>
               </div>
             </div>
-            <input id="cfg-highlights-files" type="file" accept="image/*" multiple onchange="handleHighlightImagesSelect(event)" class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-gold file:text-obsidian cursor-pointer" />
-            <div id="highlights-preview-grid" class="grid grid-cols-5 gap-2"></div>
-            <button id="confirm-highlights-btn" type="button" onclick="confirmAndSaveHighlights()" class="w-full py-2.5 rounded-xl gold-gradient text-obsidian font-extrabold text-xs tracking-wide shadow-lg hover:opacity-95 transition">✔ Confirm & Save Billboard (၅ ပုံအထိ)</button>
-            <div>
-              <label class="block text-[11px] text-slate-300 mb-1">Admin Telegram Link (User App မှ နှိပ်လျှင် တန်းရောက်မည့် Link)</label>
-              <input id="cfg-admin-chat-link" type="url" placeholder="https://t.me/your_admin_username" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
-            </div>
-          </div>
 
-          <div class="glass-card rounded-3xl p-5 space-y-3 border border-sky-500/25">
-            <div class="flex items-center justify-between">
-              <h3 class="font-display full-title text-base font-bold text-sky-300">Cloud Storage Switcher (Cloudinary / Custom)</h3>
-              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">SAFE PRESERVE URLs</span>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">ကြိုက်တဲ့ Cloud ကို ပြောင်းချိတ်နိုင်ပြီး ရှိပြီးသား `https://...` ပုံ/URL များ လုံးဝမပျက်စေဘဲ ဆက်လက်အသုံးပြုစေပါမည်။</p>
-            <div class="grid grid-cols-2 gap-2">
-              <input id="cfg-cloudinary-cloud" type="text" value="ab6fllmp" placeholder="Cloudinary Cloud Name" class="px-3 py-2 rounded-xl bg-velvet border border-white/15 text-xs text-champagne font-mono" />
-              <input id="cfg-cloudinary-preset" type="text" value="aurelia_unsigned" placeholder="Upload Preset" class="px-3 py-2 rounded-xl bg-velvet border border-white/15 text-xs text-champagne font-mono" />
-            </div>
-            <div>
-              <label class="block text-[10px] text-slate-400 mb-1">Custom Cloud Endpoint URL (Optional — ကိုယ်ပိုင် API ချိတ်ရန်)</label>
-              <input id="cfg-custom-cloud-url" type="url" placeholder="https://your-storage-endpoint.example/upload" class="w-full px-3 py-2 rounded-xl bg-velvet border border-white/15 text-xs text-sky-300 font-mono" />
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-3xl p-5 space-y-3 border border-emerald-500/25">
-          <h3 class="font-display full-title text-base font-bold text-emerald-300">Device & Account Security Rules (Admin Controlled)</h3>
-          <div class="grid sm:grid-cols-2 gap-4 items-center">
-            <div>
-              <label class="block text-[11px] text-slate-300 mb-1">Device တစ်ခုလျှင် အကောင့်သစ် ဖွင့်ခွင့်အရေအတွက် (Max Signups / Device)</label>
-              <input id="cfg-max-accounts-device" type="number" min="1" max="10" value="2" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-champagne font-bold focus:outline-none focus:border-gold" />
-            </div>
-            <div class="text-xs text-slate-300 space-y-1">
-              <div class="font-bold text-white">1-Device Login Lock: <span class="text-emerald-300">ON (Strict Active)</span></div>
-              <p class="text-[11px] text-slate-400">User တစ်ဦးလျှင် ဖုန်း ၁ လုံးသာ ဝင်ခွင့်ရှိပြီး ပထမဖုန်းမှ Logout လုပ်မှသာ နောက်ဖုန်းဝင်နိုင်ပါမည်။</p>
+            <div class="glass-card rounded-3xl p-4 space-y-2.5 border border-amber-500/30">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-xl bg-amber-500/20 text-amber-300 font-extrabold text-xs flex items-center justify-center">W</span>
+                  <h3 class="font-display full-title text-sm font-bold text-amber-300">Wave Money</h3>
+                </div>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold text-emerald-300">
+                  <input id="cfg-wave-enabled" type="checkbox" checked class="w-4 h-4 accent-[#d4af37]" />
+                  <span>Active</span>
+                </label>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-2">
+                <input id="cfg-wave-name" type="text" placeholder="Account Name" class="px-2.5 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-white" />
+                <input id="cfg-wave-phone" type="text" placeholder="Phone" class="px-2.5 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-white font-mono" />
+                <input id="cfg-wave-note" type="text" placeholder="Note" class="px-2.5 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-white" />
+              </div>
+              <div class="flex items-center gap-3">
+                <div id="cfg-wave-qr-preview" class="w-14 h-14 rounded-xl bg-velvet border border-gold/30 flex items-center justify-center overflow-hidden shrink-0 text-[9px] text-slate-400">QR</div>
+                <div class="space-y-1 flex-1">
+                  <input id="cfg-wave-qr-file" type="file" accept="image/*" onchange="handleAdminQrUpload(event, 'WaveMoney')" class="text-[10px] text-slate-300 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-gold file:text-obsidian cursor-pointer" />
+                  <button type="button" onclick="clearAdminQr('WaveMoney')" class="text-[10px] text-rose-300 hover:underline block">Reset QR</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <button onclick="saveAllRemoteSettings()" class="w-full py-4 rounded-2xl gold-gradient text-obsidian font-extrabold text-sm tracking-wide shadow-2xl hover:opacity-95 active:scale-[0.99] transition">💾 Save & Sync All Settings to User App</button>
+        <!-- Sub-section 3: 1M / 3M / 6M Prices -->
+        <div id="settings-sub-packages" class="settings-sub-panel hidden space-y-3">
+          <div class="glass-card rounded-3xl p-4 space-y-2.5">
+            <h3 class="font-display full-title text-sm font-bold text-champagne">💎 Premium Packages (1M / 3M / 6M)</h3>
+            <div class="grid sm:grid-cols-3 gap-2.5">
+              <div class="p-3 rounded-2xl bg-velvet border border-white/10 space-y-1.5">
+                <div class="text-xs font-extrabold text-gold">1 MONTH (1M)</div>
+                <input id="cfg-price-1m" type="number" placeholder="Price (MMK)" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white font-bold" />
+                <input id="cfg-days-1m" type="number" placeholder="Days" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" />
+                <input id="cfg-sub-1m" type="text" placeholder="Subtitle" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" />
+              </div>
+              <div class="p-3 rounded-2xl bg-velvet border border-gold/30 space-y-1.5">
+                <div class="text-xs font-extrabold text-gold">3 MONTHS (3M)</div>
+                <input id="cfg-price-3m" type="number" placeholder="Price (MMK)" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white font-bold" />
+                <input id="cfg-days-3m" type="number" placeholder="Days" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" />
+                <input id="cfg-sub-3m" type="text" placeholder="Subtitle" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" />
+              </div>
+              <div class="p-3 rounded-2xl bg-velvet border border-white/10 space-y-1.5">
+                <div class="text-xs font-extrabold text-gold">6 MONTHS (6M)</div>
+                <input id="cfg-price-6m" type="number" placeholder="Price (MMK)" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white font-bold" />
+                <input id="cfg-days-6m" type="number" placeholder="Days" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" />
+                <input id="cfg-sub-6m" type="text" placeholder="Subtitle" class="w-full px-2.5 py-1.5 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-section 4: Billboard & Cloud -->
+        <div id="settings-sub-cloud" class="settings-sub-panel hidden space-y-3">
+          <div class="grid md:grid-cols-2 gap-3">
+            <div class="glass-card rounded-3xl p-4 space-y-2.5 border border-gold/35">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display full-title text-sm font-bold text-champagne">🖼️ Billboard (၅ ပုံအထိ)</h3>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold text-emerald-300">
+                  <input id="cfg-highlights-enabled" type="checkbox" checked class="w-4 h-4 accent-[#d4af37]" />
+                  <span>Show</span>
+                </label>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span id="highlights-count-label" class="text-champagne font-bold">0 / 5 ပုံ</span>
+                <div class="flex items-center gap-2">
+                  <span id="highlights-saved-state" class="text-[10px] text-emerald-300 font-semibold"></span>
+                  <button type="button" onclick="clearAllHighlightImages()" class="text-[10px] text-rose-300 hover:underline">Clear</button>
+                </div>
+              </div>
+              <input id="cfg-highlights-files" type="file" accept="image/*" multiple onchange="handleHighlightImagesSelect(event)" class="w-full text-xs text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-xl file:border-0 file:text-[10px] file:font-extrabold file:bg-gold file:text-obsidian cursor-pointer" />
+              <div id="highlights-preview-grid" class="grid grid-cols-5 gap-1.5"></div>
+              <button id="confirm-highlights-btn" type="button" onclick="confirmAndSaveHighlights()" class="w-full py-2 rounded-xl gold-gradient text-obsidian font-extrabold text-xs shadow-lg hover:opacity-95 transition">✔ Confirm Billboard</button>
+              <input id="cfg-admin-chat-link" type="url" placeholder="https://t.me/your_admin_username" class="w-full px-3 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
+            </div>
+
+            <div class="glass-card rounded-3xl p-4 space-y-2.5 border border-sky-500/25">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display full-title text-sm font-bold text-sky-300">☁️ Cloud Storage</h3>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[9px] font-bold">PRESERVE URLs</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="cfg-cloudinary-cloud" type="text" value="ab6fllmp" placeholder="Cloudinary Cloud" class="px-2.5 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-champagne font-mono" />
+                <input id="cfg-cloudinary-preset" type="text" value="aurelia_unsigned" placeholder="Upload Preset" class="px-2.5 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-champagne font-mono" />
+              </div>
+              <input id="cfg-custom-cloud-url" type="url" placeholder="Custom Cloud Endpoint URL (Optional)" class="w-full px-2.5 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-sky-300 font-mono" />
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section id="tab-errors" class="hidden space-y-5">
-        <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-rose-500/35">
-          <div>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/40">ALARM → ADMIN APPROVE → AI FIX</span>
-            <h2 class="font-display full-title text-lg font-bold text-white mt-1.5">Error Alarm & Approval-Gated AI Diagnostic</h2>
-            <p class="text-xs text-slate-400 mt-0.5">User App သို့မဟုတ် Admin Studio တွင် Error တက်လာပါက Refresh မလုပ်လည်း Alarm ချက်ချင်းပြပြီး Admin က <strong class="text-champagne">Approve</strong> လုပ်ပေးပြီးမှသာ AI က အဖြေရှာ ဖြေရှင်းပေးပါမည်။</p>
-          </div>
+      <section id="tab-errors" class="hidden space-y-3">
+        <div class="glass-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 border border-rose-500/35">
           <div class="flex items-center gap-2">
-            <button type="button" onclick="simulateTestErrorAlarm()" class="px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold hover:bg-rose-500/25">🧪 Test Alarm</button>
-            <button type="button" onclick="clearResolvedErrors()" class="px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-slate-300 text-xs font-bold">🗑 Clear Fixed</button>
+            <span class="text-base">🚨</span>
+            <h2 class="font-display full-title text-sm sm:text-base font-bold text-white">Error Alarm & AI Fix</h2>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="simulateTestErrorAlarm()" class="px-2.5 py-1 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold hover:bg-rose-500/25">🧪 Test</button>
+            <button type="button" onclick="clearResolvedErrors()" class="px-2.5 py-1 rounded-xl bg-velvetElevated border border-white/15 text-slate-300 text-xs font-bold">🗑 Clear</button>
           </div>
         </div>
-        <div id="error-incidents-container" class="space-y-4"></div>
+        <div id="error-incidents-container" class="space-y-2.5 max-h-[54dvh] overflow-y-auto pr-0.5"></div>
       </section>
 
-      <section id="tab-appupdate" class="hidden space-y-5">
-        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4 border border-gold/40">
-          <div>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-gold/15 text-champagne border border-gold/35">USER APP VERSION & 7-DAY MANDATORY LOCK</span>
-            <h2 class="font-display full-title text-lg font-bold text-white mt-1.5">User App Update Version အသစ် လှမ်းပေးရန်</h2>
-            <p class="text-xs text-slate-400 mt-0.5">Update လှမ်းပို့လိုက်သည်နှင့် User App အဟောင်းများတွင် Notification ပြသပေးမည်ဖြစ်ပြီး **၇ ရက်အတွင်း Update မတင်ပါက** Update တင်ပြီးမှသာ ပြန်သုံးနိုင်အောင် Lock ခတ်သွားပါမည်။</p>
-          </div>
-          <form onsubmit="publishUserAppUpdate(event)" class="space-y-3.5">
-            <div class="grid sm:grid-cols-3 gap-3.5">
-              <div><label class="block text-[11px] font-semibold text-champagne mb-1">Version Code (Number, e.g. 382)</label><input id="upd-version-code" type="number" min="1" value="382" required class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-gold/35 text-xs text-gold font-mono font-extrabold" /></div>
-              <div><label class="block text-[11px] font-semibold text-white mb-1">Version Name (e.g. v3.8.2)</label><input id="upd-version-name" type="text" value="v3.8.2" required class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white font-mono font-bold" /></div>
-              <div><label class="block text-[11px] font-semibold text-amber-300 mb-1">Grace Period (Days)</label><input id="upd-grace-days" type="number" min="1" max="30" value="7" required class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-amber-400/40 text-xs text-amber-300 font-mono font-extrabold" /></div>
+      <!-- APP UPDATE WITH ICON CARDS -->
+      <section id="tab-appupdate" class="hidden space-y-3">
+        <form onsubmit="publishUserAppUpdate(event)" class="space-y-3">
+          <div class="grid md:grid-cols-2 gap-3">
+            <!-- Icon Card 1: Version & Link -->
+            <div class="glass-card rounded-3xl p-4 space-y-2.5 border border-gold/40">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-2xl gold-gradient text-obsidian text-base flex items-center justify-center font-extrabold shrink-0">📲</div>
+                <div>
+                  <h2 class="font-display full-title text-sm font-bold text-white">Version & APK Link</h2>
+                  <p class="text-[10px] text-slate-400">7-Day Grace Lock Timer</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-champagne mb-1">🔢 Code</label>
+                  <input id="upd-version-code" type="number" min="1" value="383" required class="w-full px-2.5 py-1.5 rounded-xl bg-velvet border border-gold/35 text-xs text-gold font-mono font-extrabold" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-white mb-1">🏷️ Name</label>
+                  <input id="upd-version-name" type="text" value="v3.8.3" required class="w-full px-2.5 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-white font-mono font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-amber-300 mb-1">⏳ Days</label>
+                  <input id="upd-grace-days" type="number" min="1" max="30" value="7" required class="w-full px-2.5 py-1.5 rounded-xl bg-velvet border border-amber-400/40 text-xs text-amber-300 font-mono font-extrabold" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-300 mb-1">🔗 Download / Install URL</label>
+                <input id="upd-download-url" type="url" placeholder="https://github.com/nadilin706-web/aurelia-manga-web/releases/download/v3.8.3/Aurelia-Manga.apk" class="w-full px-3 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-sky-300 font-mono" />
+              </div>
             </div>
-            <div><label class="block text-[11px] font-semibold text-slate-300 mb-1">Update Download / Install Link (URL)</label><input id="upd-download-url" type="url" placeholder="https://example.com/aurelia-latest.apk (သို့မဟုတ် Update Page Link)" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-sky-300 font-mono" /></div>
-            <div><label class="block text-[11px] font-semibold text-slate-300 mb-1">Update Release Notes / အသိပေးစာ</label><textarea id="upd-release-notes" rows="3" placeholder="အသစ်ထည့်သွင်းထားသော Feature များနှင့် ပြင်ဆင်ချက်များ..." class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-white/15 text-xs text-white"></textarea></div>
-            <button type="submit" class="w-full py-3.5 rounded-2xl gold-gradient text-obsidian font-extrabold text-xs sm:text-sm shadow-xl hover:opacity-95 transition">🚀 Push Update Notification & 7-Day Lock Timer to User App</button>
-          </form>
-          <div id="active-app-update-status-box" class="p-4 rounded-2xl bg-velvet border border-gold/25 text-xs space-y-1.5"></div>
+
+            <!-- Icon Card 2: Release Notes & Push -->
+            <div class="glass-card rounded-3xl p-4 space-y-2.5 border border-gold/30 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-2xl bg-velvetElevated border border-gold/35 text-champagne text-base flex items-center justify-center shrink-0">📝</div>
+                  <div>
+                    <h3 class="font-display full-title text-sm font-bold text-champagne">Release Notes & Push</h3>
+                    <p class="text-[10px] text-slate-400">User App သို့ တန်းပို့ရန်</p>
+                  </div>
+                </div>
+                <textarea id="upd-release-notes" rows="2" placeholder="အသစ်ထည့်သွင်းထားသော Feature များနှင့် ပြင်ဆင်ချက်များ..." class="w-full px-3 py-1.5 rounded-xl bg-velvet border border-white/15 text-xs text-white"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-2xl gold-gradient text-obsidian font-extrabold text-xs shadow-xl hover:opacity-95 transition">🚀 Push Update & Lock Timer</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Icon Card 3: Active Status -->
+        <div class="glass-card rounded-3xl p-3.5 border border-gold/25 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-sm flex items-center justify-center shrink-0">📡</div>
+          <div id="active-app-update-status-box" class="text-xs space-y-1 flex-1 min-w-0"></div>
         </div>
       </section>
 
-      <section id="tab-storage" class="hidden space-y-5">
-        <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="font-display full-title text-lg font-bold text-white">Live Cloud Storage Usage & Remaining Capacity</h2>
-            <p class="text-xs text-slate-400 mt-0.5">Firebase Firestore (1.00 GiB Free Limit) နှင့် Cloud CDN (25 GB Free Limit) တို့တွင် သုံးစွဲပြီးပမာဏနှင့် ကျန်ရှိပမာဏကို Live ပြသပေးပါသည်။</p>
+      <section id="tab-storage" class="hidden space-y-3">
+        <div class="glass-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-base">☁️</span>
+            <h2 class="font-display full-title text-sm sm:text-base font-bold text-white">Live Cloud Storage</h2>
           </div>
-          <button onclick="recalculateStorageTelemetry(true)" class="px-4 py-2 rounded-xl gold-gradient text-obsidian font-extrabold text-xs shrink-0">↻ Refresh Live Storage</button>
+          <button onclick="recalculateStorageTelemetry(true)" class="px-3 py-1.5 rounded-xl gold-gradient text-obsidian font-extrabold text-xs shrink-0">↻ Refresh</button>
         </div>
-        <div id="storage-breakdown-container" class="space-y-4"></div>
+        <div id="storage-breakdown-container" class="space-y-3"></div>
       </section>
 
-      <section id="tab-logs" class="hidden space-y-5">
-        <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="font-display full-title text-lg font-bold text-white">Cloud Audit & History Log</h2>
-            <p class="text-xs text-slate-400 mt-0.5">၇ ရက်ကျော်သွားသော Audit မှတ်တမ်းများကို အလိုအလျောက် ရှင်းလင်းပေးပြီး ၇ ရက်အတွင်း မှတ်တမ်းများကိုသာ ပြသပါသည်။</p>
+      <section id="tab-logs" class="hidden space-y-3">
+        <div class="glass-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-base">📋</span>
+            <h2 class="font-display full-title text-sm sm:text-base font-bold text-white">Audit မှတ်တမ်း (7d)</h2>
           </div>
-          <select id="audit-filter-select" onchange="renderAuditLogsTab()" class="px-3.5 py-2 rounded-xl bg-velvet border border-gold/30 text-xs text-champagne focus:outline-none">
+          <select id="audit-filter-select" onchange="renderAuditLogsTab()" class="px-3 py-1.5 rounded-xl bg-velvet border border-gold/30 text-xs text-champagne focus:outline-none">
             <option value="all">All Cloud Logs</option>
             <option value="PAYMENT">Payments & Approvals</option>
             <option value="PACKAGE">Day Adjustments & Revokes</option>
@@ -765,7 +758,7 @@
             <option value="SECURITY">Password Resets</option>
           </select>
         </div>
-        <div id="audit-logs-container" class="space-y-2.5"></div>
+        <div id="audit-logs-container" class="space-y-2 max-h-[54dvh] overflow-y-auto pr-0.5"></div>
       </section>
     </main>
   </div>
@@ -781,11 +774,11 @@
   </div>
 
   <div id="user-manage-modal" class="fixed inset-0 z-[9100] bg-black/85 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="glass-card gold-glow rounded-3xl max-w-lg w-full p-6 space-y-4 my-auto relative max-h-[92dvh] overflow-y-auto">
+    <div class="glass-card gold-glow rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-3.5 my-auto relative max-h-[92dvh] overflow-y-auto">
       <button onclick="closeUserManageModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-velvetElevated text-slate-400 hover:text-white flex items-center justify-center text-xs">✕</button>
       <div id="manage-user-header"></div>
-      <div class="p-4 rounded-2xl bg-velvet border border-gold/25 space-y-2.5">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-gold">၁။ Package သက်တမ်း ရက်တိုးပေးရန် (Add / Extend Days)</h4>
+      <div class="p-3.5 rounded-2xl bg-velvet border border-gold/25 space-y-2">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-gold">၁။ Package သက်တမ်း ရက်တိုးပေးရန်</h4>
         <div class="grid grid-cols-4 gap-2">
           <button type="button" onclick="adjustUserDays(7)" class="py-2 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 text-xs font-extrabold hover:bg-emerald-500/25">+7 Days</button>
           <button type="button" onclick="adjustUserDays(30)" class="py-2 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 text-xs font-extrabold hover:bg-emerald-500/25">+30 Days</button>
@@ -793,12 +786,12 @@
           <button type="button" onclick="adjustUserDays(180)" class="py-2 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 text-xs font-extrabold hover:bg-emerald-500/25">+180 Days</button>
         </div>
         <div class="flex gap-2 pt-1">
-          <input id="custom-add-days-input" type="number" min="1" placeholder="စိတ်ကြိုက် ရက်အရေအတွက် (ဥပမာ - 15)" class="flex-1 px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" />
+          <input id="custom-add-days-input" type="number" min="1" placeholder="စိတ်ကြိုက် ရက် (ဥပမာ - 15)" class="flex-1 px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white" />
           <button type="button" onclick="applyCustomDays(1)" class="px-4 py-2 rounded-xl gold-gradient text-obsidian font-extrabold text-xs">+ Add</button>
         </div>
       </div>
-      <div class="p-4 rounded-2xl bg-velvet border border-amber-500/25 space-y-2.5">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">၂။ Package သက်တမ်း ရက်လျှော့ချရန် (Reduce Days)</h4>
+      <div class="p-3.5 rounded-2xl bg-velvet border border-amber-500/25 space-y-2">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">၂။ Package သက်တမ်း ရက်လျှော့ချရန်</h4>
         <div class="grid grid-cols-3 gap-2">
           <button type="button" onclick="adjustUserDays(-1)" class="py-2 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/35 text-xs font-extrabold hover:bg-amber-500/25">-1 Day</button>
           <button type="button" onclick="adjustUserDays(-7)" class="py-2 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/35 text-xs font-extrabold hover:bg-amber-500/25">-7 Days</button>
@@ -809,45 +802,45 @@
           <button type="button" onclick="applyCustomDays(-1)" class="px-4 py-2 rounded-xl bg-amber-500/25 text-amber-200 border border-amber-500/40 font-extrabold text-xs">- Reduce</button>
         </div>
       </div>
-      <div class="p-4 rounded-2xl bg-velvet border border-sky-500/30 space-y-3">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-sky-300">၃။ Tier, Feature & 1-Device Controls (Admin Override)</h4>
+      <div class="p-3.5 rounded-2xl bg-velvet border border-sky-500/30 space-y-2.5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-sky-300">၃။ Tier, Feature & 1-Device Controls</h4>
         <div class="flex items-center justify-between text-xs py-1 border-b border-white/5">
-          <div><div class="font-bold text-gold">♛ Special Tier (Admin Only)</div><div class="text-[10px] text-slate-400">ဖွင့်ပေးလိုက်ပါက User Pass တွင် SPECIAL TIER ဖြစ်သွားမည်</div></div>
+          <div><div class="font-bold text-gold">♛ Special Tier (Admin Only)</div><div class="text-[10px] text-slate-400">SPECIAL TIER ဖြစ်သွားမည်</div></div>
           <input id="manage-user-special-toggle" type="checkbox" onchange="toggleUserFeatureOverride('isSpecialMember', this.checked)" class="w-4 h-4 accent-[#d4af37] cursor-pointer" />
         </div>
         <div class="flex items-center justify-between text-xs py-1 border-b border-white/5">
-          <div><div class="font-bold text-amber-300">Bypass 1-Device Lock</div><div class="text-[10px] text-slate-400">ဖွင့်ပေးထားပါက ဤ User အတွက် 1-Device ကန့်သတ်ချက် ဖြေလျှော့ပေးမည်</div></div>
+          <div><div class="font-bold text-amber-300">Bypass 1-Device Lock</div><div class="text-[10px] text-slate-400">1-Device ကန့်သတ်ချက် ဖြေလျှော့မည်</div></div>
           <input id="manage-user-bypass-device-toggle" type="checkbox" onchange="toggleUserFeatureOverride('bypassDeviceLock', this.checked)" class="w-4 h-4 accent-[#d4af37] cursor-pointer" />
         </div>
         <div class="flex items-center justify-between text-xs py-1 border-b border-white/5">
-          <div><div class="font-bold text-white">Force Ad-Free Mode</div><div class="text-[10px] text-slate-400">Members ဖြစ်နေရင်တောင် ကြော်ငြာ ပိတ်ပေးထားမည်</div></div>
+          <div><div class="font-bold text-white">Force Ad-Free Mode</div><div class="text-[10px] text-slate-400">ကြော်ငြာ ပိတ်ပေးထားမည်</div></div>
           <input id="manage-user-adfree-toggle" type="checkbox" onchange="toggleUserFeatureOverride('forceAdFree', this.checked)" class="w-4 h-4 accent-[#d4af37] cursor-pointer" />
         </div>
         <div class="flex items-center justify-between text-xs py-1 border-b border-white/5">
-          <div><div class="font-bold text-white">New Chapter Alerts</div><div class="text-[10px] text-slate-400">အခန်းသစ် တင်တိုင်း Notification ပေးပို့ခွင့်</div></div>
+          <div><div class="font-bold text-white">New Chapter Alerts</div><div class="text-[10px] text-slate-400">အခန်းသစ် Notification ပို့ခွင့်</div></div>
           <input id="manage-user-alerts-toggle" type="checkbox" onchange="toggleUserFeatureOverride('chapterAlerts', this.checked)" class="w-4 h-4 accent-[#d4af37] cursor-pointer" />
         </div>
         <div class="space-y-2 pt-1">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div><div class="text-xs font-bold text-white">1-Device Session Lock</div><div id="manage-user-device-label" class="text-[10px] text-champagne font-mono">Device: -</div></div>
-            <button type="button" onclick="forceResetUserDeviceSession()" class="px-3 py-1.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/40 font-bold text-[11px] hover:bg-sky-500/30">🔓 Unlock & Force Logout Device</button>
+            <button type="button" onclick="forceResetUserDeviceSession()" class="px-3 py-1.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/40 font-bold text-[11px] hover:bg-sky-500/30">🔓 Unlock & Force Logout</button>
           </div>
-          <button type="button" onclick="resetDeviceSignupQuotaForUser()" class="w-full py-2 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 font-bold text-[11px] hover:bg-emerald-500/25">📱 Reset Device Signup Limit (ဤဖုန်း၏ အကောင့် ၂ ခု ကန့်သတ်ချက် ပြန်ဖြေပေးရန်)</button>
+          <button type="button" onclick="resetDeviceSignupQuotaForUser()" class="w-full py-2 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 font-bold text-[11px] hover:bg-emerald-500/25">📱 Reset Device Signup Limit</button>
         </div>
       </div>
       <div class="grid sm:grid-cols-2 gap-3">
-        <div class="p-3.5 rounded-2xl bg-velvetElevated border border-white/10 space-y-2">
+        <div class="p-3 rounded-2xl bg-velvetElevated border border-white/10 space-y-2">
           <div class="text-xs font-bold text-white">၄။ Account Status</div>
           <p id="manage-user-status-desc" class="text-[10px] text-slate-400">Active</p>
           <button id="manage-user-suspend-btn" type="button" onclick="toggleUserSuspendStatus()" class="w-full py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 font-extrabold text-xs">Suspend Account</button>
         </div>
-        <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/35 space-y-2">
+        <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/35 space-y-2">
           <div class="text-xs font-bold text-rose-300">၅။ Revoke Package</div>
           <p class="text-[10px] text-slate-300">Premium ဖျက်ပြီး Members ပြန်ချမည်</p>
           <button type="button" onclick="revokeUserPackage()" class="w-full py-2 rounded-xl bg-rose-600 text-white font-extrabold text-xs hover:bg-rose-500 transition">Revoke to Members</button>
         </div>
       </div>
-      <div class="p-4 rounded-2xl bg-velvet border border-white/10 space-y-2.5">
+      <div class="p-3.5 rounded-2xl bg-velvet border border-white/10 space-y-2">
         <h4 class="text-xs font-bold uppercase tracking-wider text-champagne">၆။ Password အသစ်ပြန်သတ်မှတ်ပေးရန်</h4>
         <div class="flex gap-2">
           <input id="admin-reset-user-pass" type="text" minlength="8" placeholder="Password အသစ် (အနည်းဆုံး 8 လုံး)" class="flex-1 px-3 py-2 rounded-xl bg-velvetElevated border border-white/15 text-xs text-white font-mono" />
@@ -858,7 +851,7 @@
   </div>
 
   <div id="edit-series-modal" class="fixed inset-0 z-[9150] bg-black/85 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="glass-card gold-glow rounded-3xl max-w-md w-full p-6 space-y-3.5 relative my-auto max-h-[92dvh] overflow-y-auto">
+    <div class="glass-card gold-glow rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-3 relative my-auto max-h-[92dvh] overflow-y-auto">
       <button onclick="closeEditSeriesModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-velvetElevated text-slate-400 hover:text-white flex items-center justify-center text-xs">✕</button>
       <h3 class="font-display full-title text-lg font-bold text-champagne">Edit Series, Genres & Chapter Locks</h3>
       <input id="edit-series-id" type="hidden" />
@@ -872,8 +865,8 @@
         </div>
         <div><label class="block text-[11px] text-slate-300 mb-1">Series Title</label><input id="edit-series-title" type="text" class="w-full px-3.5 py-2 rounded-xl bg-velvet border border-white/15 text-xs text-white" /></div>
         <div class="grid grid-cols-2 gap-2.5">
-          <div><label class="block text-[11px] text-slate-300 mb-1">Type (Manga/Manhwa/Manhua)</label><select id="edit-series-category" class="w-full px-3 py-2 rounded-xl bg-velvet border border-white/15 text-xs text-champagne font-bold"><option value="Manhwa">Manhwa</option><option value="Manga">Manga</option><option value="Manhua">Manhua</option></select></div>
-          <div><label class="block text-[11px] text-champagne mb-1">Members Free Chapters Limit</label><input id="edit-series-free-limit" type="number" min="0" class="w-full px-3 py-2 rounded-xl bg-velvet border border-gold/40 text-xs text-gold font-extrabold" /></div>
+          <div><label class="block text-[11px] text-slate-300 mb-1">Type</label><select id="edit-series-category" class="w-full px-3 py-2 rounded-xl bg-velvet border border-white/15 text-xs text-champagne font-bold"><option value="Manhwa">Manhwa</option><option value="Manga">Manga</option><option value="Manhua">Manhua</option></select></div>
+          <div><label class="block text-[11px] text-champagne mb-1">Free Chapters Limit</label><input id="edit-series-free-limit" type="number" min="0" class="w-full px-3 py-2 rounded-xl bg-velvet border border-gold/40 text-xs text-gold font-extrabold" /></div>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div><label class="block text-[11px] text-slate-300 mb-1">Author / Studio</label><input id="edit-series-author" type="text" class="w-full px-3 py-2 rounded-xl bg-velvet border border-white/15 text-xs text-white" /></div>
@@ -893,14 +886,14 @@
           </select>
         </div>
         <div class="space-y-1.5">
-          <label class="block text-[11px] text-slate-300">Genres / Tags (Tap pills or type comma-separated)</label>
-          <div id="edit-genre-quick-pills" class="flex flex-wrap gap-1"></div>
+          <label class="block text-[11px] text-slate-300">Genres / Tags</label>
+          <div id="edit-genre-quick-pills" class="flex flex-wrap gap-1 max-h-14 overflow-y-auto"></div>
           <input id="edit-series-genres" type="text" class="w-full px-3.5 py-2 rounded-xl bg-velvet border border-white/15 text-xs text-white" />
         </div>
         <div><label class="block text-[11px] text-slate-300 mb-1">Synopsis / Description</label><textarea id="edit-series-desc" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-velvet border border-white/15 text-xs text-white"></textarea></div>
         <div class="p-3 rounded-2xl bg-velvet border border-gold/25 space-y-2">
-          <div class="text-[11px] font-bold text-champagne">တစ်ခန်းချင်းစီ Lock ထိန်းချုပ်ရန် (Tap to toggle 🔒 Premium / ✦ Free)</div>
-          <div id="edit-series-chapters-lock-list" class="flex flex-wrap gap-1.5"></div>
+          <div class="text-[11px] font-bold text-champagne">တစ်ခန်းချင်းစီ Lock ထိန်းချုပ်ရန်</div>
+          <div id="edit-series-chapters-lock-list" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
         </div>
         <button onclick="saveEditedSeries()" class="w-full py-3 rounded-xl gold-gradient text-obsidian font-extrabold text-xs">💾 Save Changes</button>
       </div>
@@ -926,6 +919,7 @@
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
     const LIVE_READER_STALE_MS = 7 * 60 * 1000;
     const USERS_PER_PAGE = 10;
+    const CATALOG_PER_PAGE = 6;
 
     const app = initializeApp(FIREBASE_WEB_CONFIG);
     const auth = getAuth(app);
@@ -939,8 +933,13 @@
     ];
 
     let state = {
+      activeTab: 'payments',
+      activeSettingsSubTab: 'layout',
       users: {},
       usersPage: 1,
+      catalogPage: 1,
+      catalogCategoryFilter: 'all',
+      expandedSeriesChapters: new Set(),
       payments: [],
       knownPendingPaymentIds: new Set(),
       paymentsInitialLoadDone: false,
@@ -985,6 +984,73 @@
         KBZPay: { enabled: true, label: 'KBZPay', accountName: 'U TIN OO', phone: '09967743898', note: 'payment', qrImage: '' },
         WaveMoney: { enabled: true, label: 'Wave Money', accountName: 'Soe Min Thu', phone: '09989164452', note: 'payment', qrImage: '' }
       }
+    };
+
+    // STEP-BY-STEP BACK NAVIGATION
+    let __handlingPopState = false;
+    function pushNavHistoryState() {
+      try {
+        window.history.pushState({ aureliaAdmin: true, t: Date.now() }, '');
+      } catch {}
+    }
+
+    window.handleAndroidBackPress = function() {
+      const dayConfirm = document.getElementById('day-confirm-modal');
+      if (dayConfirm && !dayConfirm.classList.contains('hidden')) {
+        document.getElementById('day-confirm-cancel-btn')?.click();
+        return true;
+      }
+      const zoomModal = document.getElementById('slip-zoom-modal');
+      if (zoomModal && !zoomModal.classList.contains('hidden')) {
+        window.closeSlipZoomModal();
+        return true;
+      }
+      const editSeriesModal = document.getElementById('edit-series-modal');
+      if (editSeriesModal && !editSeriesModal.classList.contains('hidden')) {
+        window.closeEditSeriesModal();
+        return true;
+      }
+      const userManageModal = document.getElementById('user-manage-modal');
+      if (userManageModal && !userManageModal.classList.contains('hidden')) {
+        window.closeUserManageModal();
+        return true;
+      }
+      if (state.activeTab === 'settings' && state.activeSettingsSubTab !== 'layout') {
+        window.switchSettingsSubTab('layout', false);
+        return true;
+      }
+      if (state.activeTab !== 'payments') {
+        window.switchAdminTab('payments', false);
+        return true;
+      }
+      return false;
+    };
+
+    window.addEventListener('popstate', () => {
+      if (__handlingPopState) return;
+      __handlingPopState = true;
+      try {
+        const handled = window.handleAndroidBackPress();
+        if (handled) {
+          pushNavHistoryState();
+        }
+      } finally {
+        setTimeout(() => { __handlingPopState = false; }, 120);
+      }
+    });
+
+    window.switchSettingsSubTab = function(subKey, recordHistory = true) {
+      state.activeSettingsSubTab = subKey;
+      ['layout', 'payments', 'packages', 'cloud'].forEach(k => {
+        document.getElementById('settings-sub-' + k)?.classList.toggle('hidden', k !== subKey);
+      });
+      document.querySelectorAll('.settings-sub-btn').forEach(btn => {
+        const active = btn.getAttribute('data-subcfg') === subKey;
+        btn.className = active
+          ? 'settings-sub-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold gold-gradient text-obsidian'
+          : 'settings-sub-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-300';
+      });
+      if (recordHistory) pushNavHistoryState();
     };
 
     let adminPresenceTimer = null;
@@ -1126,7 +1192,6 @@
       return expired.length;
     }
 
-    // 1-on-1 Support Chat Management + 7-Day Auto-Delete
     window.cleanupExpiredChatThreads = async function(manualTrigger = false) {
       const now = Date.now();
       let cleanedCount = 0;
@@ -1240,8 +1305,8 @@
       if (countEl) countEl.textContent = threads.length;
 
       if (threads.length === 0) {
-        listEl.innerHTML = `<div class="text-xs text-slate-400 p-4 text-center">No user conversations yet.</div>`;
-        msgsBox.innerHTML = `<div class="text-center text-xs text-slate-400 py-12">Select a user conversation on the left.</div>`;
+        listEl.innerHTML = `<div class="text-xs text-slate-400 p-4 text-center">No user chats yet.</div>`;
+        msgsBox.innerHTML = `<div class="text-center text-xs text-slate-400 py-10">Select a user conversation on the left.</div>`;
         return;
       }
 
@@ -1252,7 +1317,7 @@
       listEl.innerHTML = threads.map(th => {
         const active = th.threadId === state.selectedChatThreadId;
         return `
-          <button type="button" onclick="selectAdminChatThread('${th.threadId}')" class="w-full text-left p-3 rounded-xl border transition ${
+          <button type="button" onclick="selectAdminChatThread('${th.threadId}')" class="w-full text-left p-2.5 rounded-xl border transition ${
             active ? 'bg-gold/15 border-gold text-white' : 'bg-velvet border-white/10 text-slate-200 hover:border-gold/40'
           }">
             <div class="flex items-center justify-between gap-1">
@@ -1276,8 +1341,8 @@
       if (aiPill) {
         aiPill.textContent = adminReplied ? 'Admin Active · AI Stopped' : 'AI Auto-Reply Active';
         aiPill.className = adminReplied
-          ? 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
-          : 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40';
+          ? 'px-2.5 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+          : 'px-2.5 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40';
       }
 
       if (msgs.length === 0) {
@@ -1288,12 +1353,12 @@
       msgsBox.innerHTML = msgs.map(m => {
         const isAdmin = m.sender === 'admin';
         const isAi = m.sender === 'ai';
-        const imgHtml = m.imageUrl ? `<img src="${m.imageUrl}" onclick="window.open(this.src, '_blank')" class="max-w-[220px] rounded-xl border border-white/15 mb-1.5 cursor-pointer" alt="Photo"/>` : '';
+        const imgHtml = m.imageUrl ? `<img src="${m.imageUrl}" onclick="window.open(this.src, '_blank')" class="max-w-[200px] rounded-xl border border-white/15 mb-1 cursor-pointer" alt="Photo"/>` : '';
         const txtHtml = m.text ? `<div class="whitespace-pre-wrap break-words">${String(m.text).replace(/</g, '&lt;')}</div>` : '';
         if (isAdmin) {
           return `
             <div class="flex justify-end">
-              <div class="max-w-[78%] rounded-2xl rounded-br-sm px-3.5 py-2.5 gold-gradient text-obsidian text-xs font-semibold shadow">
+              <div class="max-w-[78%] rounded-2xl rounded-br-sm px-3 py-2 gold-gradient text-obsidian text-xs font-semibold shadow">
                 <div class="text-[9px] font-extrabold opacity-75 mb-0.5">You (Admin) · ${m.timeLabel || ''}</div>
                 ${imgHtml}
                 ${txtHtml}
@@ -1303,7 +1368,7 @@
         }
         return `
           <div class="flex justify-start">
-            <div class="max-w-[80%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 ${isAi ? 'bg-velvetElevated border border-gold/25 text-champagne' : 'bg-velvet border border-white/15 text-white'} text-xs shadow">
+            <div class="max-w-[80%] rounded-2xl rounded-bl-sm px-3 py-2 ${isAi ? 'bg-velvetElevated border border-gold/25 text-champagne' : 'bg-velvet border border-white/15 text-white'} text-xs shadow">
               <div class="text-[9px] font-extrabold ${isAi ? 'text-gold' : 'text-sky-300'} mb-0.5">${isAi ? '✦ AI Auto-Reply' : '👤 User'} · ${m.timeLabel || ''}</div>
               ${imgHtml}
               ${txtHtml}
@@ -1355,9 +1420,9 @@
       const sec = Math.max(15, Number(state.config?.paymentsAutoRefreshSec) || 60);
       state.paymentsAutoRefreshIntervalMs = sec * 1000;
       const badge = document.getElementById('payments-auto-timer-badge');
-      if (badge) badge.textContent = `⏱ ${sec}s Auto-Refresh Active (Payments Only)`;
+      if (badge) badge.textContent = `⏱ ${sec}s Auto`;
       const kpiSub = document.getElementById('kpi-payments-autorefresh-label');
-      if (kpiSub) kpiSub.textContent = `Auto-Refresh: ${sec}s (Payments only)`;
+      if (kpiSub) kpiSub.textContent = `Auto-Refresh: ${sec}s`;
       paymentsOneMinuteTimer = setInterval(() => {
         refreshPaymentsSectionNow(false);
       }, state.paymentsAutoRefreshIntervalMs);
@@ -1467,33 +1532,33 @@
       const container = document.getElementById('error-incidents-container');
       if (!container) return;
       if (state.errorIncidents.length === 0) {
-        container.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-xs text-slate-400">လက်ရှိ Error Alarm မှတ်တမ်း မရှိပါ။</div>`;
+        container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-400">လက်ရှိ Error Alarm မှတ်တမ်း မရှိပါ။</div>`;
         return;
       }
       container.innerHTML = state.errorIncidents.map(err => {
         const isAlarming = err.alarmActive && !err.adminApprovedForAi;
         return `
-          <div class="glass-card rounded-3xl p-5 space-y-3 ${isAlarming ? 'alarm-active-ring border-2 border-rose-500 bg-rose-950/20' : 'border border-white/10'}">
+          <div class="glass-card rounded-3xl p-4 space-y-2.5 ${isAlarming ? 'alarm-active-ring border-2 border-rose-500 bg-rose-950/20' : 'border border-white/10'}">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold ${
+                <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold ${
                   isAlarming ? 'bg-rose-600 text-white animate-pulse' : (err.fixed ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40')
-                }">${isAlarming ? '🚨 ALARM RINGING — ADMIN APPROVE NEEDED' : (err.fixed ? '✔ AI FIXED' : '⏳ AI SOLVING')}</span>
+                }">${isAlarming ? '🚨 ALARM' : (err.fixed ? '✔ FIXED' : '⏳ SOLVING')}</span>
                 <span class="text-xs font-extrabold text-champagne">${err.source}</span>
               </div>
               <span class="text-[10px] font-mono text-slate-400">${err.id} · ${err.createdAt}</span>
             </div>
-            <div class="p-3 rounded-xl bg-velvet border border-white/10 text-xs text-rose-200 font-mono break-words">${err.message}</div>
+            <div class="p-2.5 rounded-xl bg-velvet border border-white/10 text-xs text-rose-200 font-mono break-words">${err.message}</div>
             ${err.aiDiagnosis ? `
-              <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 text-xs space-y-1.5">
+              <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 text-xs space-y-1">
                 <div class="font-extrabold text-emerald-300">🤖 AI Diagnosis & Solution</div>
                 <div class="text-slate-200"><strong class="text-champagne">Diagnosis:</strong> ${err.aiDiagnosis}</div>
                 <div class="text-emerald-200"><strong class="text-emerald-300">Resolution:</strong> ${err.aiResolution}</div>
               </div>
             ` : ''}
             ${!err.adminApprovedForAi ? `
-              <div class="flex items-center justify-end pt-1">
-                <button type="button" onclick="approveAiFixForError('${err.id}')" class="px-5 py-2.5 rounded-xl gold-gradient text-obsidian font-extrabold text-xs shadow-lg hover:opacity-95 transition">✔ Approve & Let AI Find Solution</button>
+              <div class="flex items-center justify-end">
+                <button type="button" onclick="approveAiFixForError('${err.id}')" class="px-4 py-2 rounded-xl gold-gradient text-obsidian font-extrabold text-xs shadow-lg hover:opacity-95 transition">✔ Approve & Let AI Fix</button>
               </div>
             ` : ''}
           </div>
@@ -1503,8 +1568,8 @@
 
     window.publishUserAppUpdate = async function(e) {
       e.preventDefault();
-      const versionCode = Number(document.getElementById('upd-version-code').value) || 382;
-      const versionName = (document.getElementById('upd-version-name').value || 'v3.8.2').trim();
+      const versionCode = Number(document.getElementById('upd-version-code').value) || 383;
+      const versionName = (document.getElementById('upd-version-name').value || 'v3.8.3').trim();
       const graceDays = Math.max(1, Number(document.getElementById('upd-grace-days').value) || 7);
       const downloadUrl = (document.getElementById('upd-download-url').value || '').trim();
       const releaseNotes = (document.getElementById('upd-release-notes').value || 'New features and improvements available.').trim();
@@ -1529,7 +1594,8 @@
       const deadlineStr = new Date(Number(info.enforcedAtMs) || Date.now()).toLocaleString();
       box.innerHTML = `
         <div class="font-extrabold text-champagne">Active Push: ${info.versionName} (Code ${info.versionCode})</div>
-        <div class="text-slate-300">Grace Period: <span class="text-amber-300 font-bold">${info.graceDays || 7} Days</span> · Lock Deadline: <span class="text-rose-300 font-mono">${deadlineStr}</span></div>
+        <div class="text-slate-300">Grace: <span class="text-amber-300 font-bold">${info.graceDays || 7} Days</span> · Lock: <span class="text-rose-300 font-mono">${deadlineStr}</span></div>
+        <div class="text-slate-400 break-all">${info.downloadUrl || ''}</div>
         <div class="text-slate-400">${info.releaseNotes || ''}</div>
       `;
     }
@@ -1542,11 +1608,11 @@
     function renderGenreLibraryUI() {
       const lib = getGenreLibrary();
       const countEl = document.getElementById('genre-library-count');
-      if (countEl) countEl.textContent = `${lib.length} Genres`;
+      if (countEl) countEl.textContent = `${lib.length}`;
       const libBox = document.getElementById('admin-genre-library-pills');
       if (libBox) {
         libBox.innerHTML = lib.map(g => `
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-velvet border border-gold/30 text-[11px] font-semibold text-champagne">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-velvet border border-gold/30 text-[10px] font-semibold text-champagne">
             <span>${g}</span>
             <button type="button" onclick="removeCustomGenreFromLibrary('${g.replace(/'/g, "\\'")}')" class="text-rose-400 hover:text-rose-200 font-bold">✕</button>
           </span>
@@ -1555,13 +1621,13 @@
       const pubQuick = document.getElementById('pub-genre-quick-pills');
       if (pubQuick) {
         pubQuick.innerHTML = lib.map(g => `
-          <button type="button" onclick="appendGenreToInput('pub-series-genres', '${g.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-full bg-velvetElevated hover:bg-gold/20 border border-white/10 text-[10px] font-semibold text-slate-200 transition">+ ${g}</button>
+          <button type="button" onclick="appendGenreToInput('pub-series-genres', '${g.replace(/'/g, "\\'")}')" class="px-1.5 py-0.5 rounded-full bg-velvetElevated hover:bg-gold/20 border border-white/10 text-[9px] font-semibold text-slate-200 transition">+ ${g}</button>
         `).join('');
       }
       const editQuick = document.getElementById('edit-genre-quick-pills');
       if (editQuick) {
         editQuick.innerHTML = lib.map(g => `
-          <button type="button" onclick="appendGenreToInput('edit-series-genres', '${g.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-full bg-velvetElevated hover:bg-gold/20 border border-white/10 text-[10px] font-semibold text-slate-200 transition">+ ${g}</button>
+          <button type="button" onclick="appendGenreToInput('edit-series-genres', '${g.replace(/'/g, "\\'")}')" class="px-1.5 py-0.5 rounded-full bg-velvetElevated hover:bg-gold/20 border border-white/10 text-[9px] font-semibold text-slate-200 transition">+ ${g}</button>
         `).join('');
       }
     }
@@ -1712,7 +1778,9 @@
         startCloudListeners();
         startPaymentsOneMinuteAutoRefresh();
         renderGenreLibraryUI();
-        switchAdminTab('payments');
+        switchSettingsSubTab(state.activeSettingsSubTab || 'layout', false);
+        switchAdminTab('payments', false);
+        pushNavHistoryState();
       } else {
         document.getElementById('admin-shell').classList.add('hidden');
         document.getElementById('admin-auth-screen').classList.remove('hidden');
@@ -1956,22 +2024,31 @@
       return diffMs <= 0 ? 0 : Math.ceil(diffMs / 86400000);
     }
 
-    window.switchAdminTab = function(tabName) {
+    window.switchAdminTab = function(tabName, recordHistory = true) {
+      state.activeTab = tabName;
       ['payments', 'users', 'supportchat', 'settings', 'content', 'errors', 'appupdate', 'storage', 'logs'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+        document.getElementById('tab-' + t)?.classList.toggle('hidden', t !== tabName);
       });
       document.querySelectorAll('.admin-sq-tile').forEach(btn => {
         const active = btn.getAttribute('data-tab') === tabName;
         btn.classList.toggle('sq-tile-active', active);
       });
-      if (tabName === 'settings') loadSettingsIntoForm();
+      if (tabName === 'settings') {
+        switchSettingsSubTab(state.activeSettingsSubTab || 'layout', false);
+        loadSettingsIntoForm();
+      }
       if (tabName === 'supportchat') renderSupportChatTab();
-      if (tabName === 'content') renderGenreLibraryUI();
+      if (tabName === 'content') {
+        renderGenreLibraryUI();
+        renderStagedPanelThumbs();
+        renderPublishedSeriesList();
+      }
       if (tabName === 'errors') renderErrorsTab();
       if (tabName === 'appupdate') renderAppUpdateStatusBox();
       if (tabName === 'storage') recalculateStorageTelemetry();
       if (tabName === 'logs') purgeExpiredAuditLogs(false);
       refreshAdminDashboard();
+      if (recordHistory) pushNavHistoryState();
     };
 
     window.renderPaymentsTab = function() {
@@ -1979,45 +2056,43 @@
       const filtered = state.payments.filter(p => filter === 'all' || p.status === filter);
       const container = document.getElementById('payments-list-container');
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-xs text-slate-400">ရွေးချယ်ထားသော အမျိုးအစားအတွက် ငွေလွှဲမှတ်တမ်း မရှိသေးပါ။</div>`;
+        container.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-6 text-center text-xs text-slate-400">ရွေးချယ်ထားသော အမျိုးအစားအတွက် ငွေလွှဲမှတ်တမ်း မရှိသေးပါ။</div>`;
         return;
       }
       container.innerHTML = filtered.map(p => {
         const isPending = p.status === 'pending';
         const isApproved = p.status === 'approved' || p.status === 'completed';
         const slipSrc = p.slipUrl || p.slipDataUrl || '';
-        let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-extrabold">⏳ စောင့်ဆိုင်း (Pending)</span>`;
-        if (isApproved) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-extrabold">✔ ပြီးပါပြီ (Approved)</span>`;
-        else if (p.status === 'rejected' || p.status === 'revoked') statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-extrabold">✕ Rejected</span>`;
+        let statusBadge = `<span class="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[9px] font-extrabold">⏳ Pending</span>`;
+        if (isApproved) statusBadge = `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[9px] font-extrabold">✔ Approved</span>`;
+        else if (p.status === 'rejected' || p.status === 'revoked') statusBadge = `<span class="px-2 py-0.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[9px] font-extrabold">✕ Rejected</span>`;
         return `
-          <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4 ${isPending ? 'border-2 border-amber-400/50' : ''}">
-            <div class="flex gap-4">
-              <div onclick="openSlipZoomModal('${p.id}')" class="w-24 sm:w-28 h-36 rounded-2xl overflow-hidden bg-velvet border border-gold/40 shrink-0 cursor-zoom-in relative group">
-                ${slipSrc ? `<img src="${slipSrc}" class="w-full h-full object-cover group-hover:scale-105 transition" alt="Slip"/>` : `<div class="w-full h-full flex items-center justify-center text-[10px] text-slate-400">No Image</div>`}
-                <span class="absolute bottom-1.5 inset-x-1.5 py-0.5 rounded bg-black/80 text-center text-[9px] text-champagne font-bold">🔍 Zoom Slip</span>
+          <div class="glass-card rounded-3xl p-3.5 flex flex-col justify-between gap-2.5 ${isPending ? 'border-2 border-amber-400/50' : ''}">
+            <div class="flex gap-3">
+              <div onclick="openSlipZoomModal('${p.id}')" class="w-20 h-28 rounded-2xl overflow-hidden bg-velvet border border-gold/40 shrink-0 cursor-zoom-in relative group">
+                ${slipSrc ? `<img src="${slipSrc}" class="w-full h-full object-cover group-hover:scale-105 transition" alt="Slip"/>` : `<div class="w-full h-full flex items-center justify-center text-[9px] text-slate-400">No Img</div>`}
+                <span class="absolute bottom-1 inset-x-1 py-0.5 rounded bg-black/80 text-center text-[8px] text-champagne font-bold">🔍 Zoom</span>
               </div>
-              <div class="flex-1 min-w-0 space-y-1.5">
-                <div class="flex flex-wrap items-center justify-between gap-1">${statusBadge}<span class="font-mono text-[10px] text-slate-400">${p.id}</span></div>
+              <div class="flex-1 min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-1">${statusBadge}<span class="font-mono text-[9px] text-slate-400">${p.id}</span></div>
                 <div>
-                  <h4 class="full-title text-sm font-extrabold text-white break-words">${p.userName}</h4>
-                  <p class="text-xs text-champagne font-mono break-all">${p.userDisplay || p.userIdentifier}</p>
+                  <h4 class="full-title text-xs sm:text-sm font-extrabold text-white break-words">${p.userName}</h4>
+                  <p class="text-[10px] text-champagne font-mono break-all">${p.userDisplay || p.userIdentifier}</p>
                 </div>
-                <div class="p-2.5 rounded-xl bg-velvet border border-white/5 text-[11px] space-y-0.5">
-                  <div class="flex justify-between"><span class="text-slate-400">Package:</span><span class="text-gold font-extrabold">${p.planCode} (${p.days} Days)</span></div>
+                <div class="p-2 rounded-xl bg-velvet border border-white/5 text-[10px] space-y-0.5">
+                  <div class="flex justify-between"><span class="text-slate-400">Plan:</span><span class="text-gold font-extrabold">${p.planCode} (${p.days}d)</span></div>
                   <div class="flex justify-between"><span class="text-slate-400">Amount:</span><span class="text-white font-extrabold">${Number(p.amount).toLocaleString()} MMK</span></div>
-                  <div class="flex justify-between"><span class="text-slate-400">Method:</span><span class="text-sky-300 font-bold">${p.method}</span></div>
-                  <div class="flex justify-between"><span class="text-slate-400">Txn ID:</span><span class="text-amber-300 font-mono font-extrabold">${p.txnId || 'N/A'}</span></div>
+                  <div class="flex justify-between"><span class="text-slate-400">Via / Txn:</span><span class="text-amber-300 font-mono font-bold">${p.method} · ${p.txnId || 'N/A'}</span></div>
                   <div class="flex justify-between"><span class="text-slate-400">Note:</span><span class="text-emerald-300 font-mono font-bold">"${p.note || 'payment'}"</span></div>
                 </div>
-                <div class="text-[10px] text-slate-400">Submitted: ${p.createdAt}</div>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
+            <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-white/10">
               ${isPending ? `
-                <button onclick="approvePaymentSlip('${p.id}')" class="flex-1 py-2.5 rounded-xl gold-gradient text-obsidian font-extrabold text-xs shadow-lg hover:opacity-95 active:scale-95 transition">✔ Approve & Activate (${p.days} Days)</button>
-                <button onclick="rejectPaymentSlip('${p.id}')" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/35 font-bold text-xs hover:bg-rose-500/25">✕ Reject</button>
+                <button onclick="approvePaymentSlip('${p.id}')" class="flex-1 py-2 rounded-xl gold-gradient text-obsidian font-extrabold text-xs shadow-lg hover:opacity-95 active:scale-95 transition">✔ Approve (${p.days}d)</button>
+                <button onclick="rejectPaymentSlip('${p.id}')" class="px-3 py-2 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/35 font-bold text-xs hover:bg-rose-500/25">✕ Reject</button>
               ` : `
-                <button onclick="openUserManageModal('${p.userIdentifier}')" class="flex-1 py-2 rounded-xl bg-velvetElevated border border-gold/35 text-champagne font-bold text-xs hover:bg-gold/15">👤 Manage User & Device Lock</button>
+                <button onclick="openUserManageModal('${p.userIdentifier}')" class="flex-1 py-1.5 rounded-xl bg-velvetElevated border border-gold/35 text-champagne font-bold text-xs hover:bg-gold/15">👤 Manage User</button>
               `}
             </div>
           </div>
@@ -2034,6 +2109,7 @@
       const modal = document.getElementById('slip-zoom-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      pushNavHistoryState();
     };
 
     window.closeSlipZoomModal = function() {
@@ -2090,14 +2166,14 @@
         recBox.innerHTML = `
           <div class="text-xs font-extrabold text-amber-300">💬 Support & Password Recovery Requests (${reqs.length})</div>
           ${reqs.map(r => `
-            <div class="p-3 rounded-xl bg-velvet space-y-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-velvet space-y-1.5 text-xs">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div><span class="font-bold text-white">${r.info}</span> <span class="text-[10px] text-slate-400">(${r.createdAt})</span></div>
-                <button onclick="dismissRecoveryRequest('${r.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Mark Resolved</button>
+                <button onclick="dismissRecoveryRequest('${r.id}')" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Resolved</button>
               </div>
               <div class="flex gap-2">
-                <input id="reply-input-${r.id}" type="text" placeholder="Admin Reply စာရေးပါ..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-velvetElevated border border-white/10 text-[11px] text-white" />
-                <button onclick="replyToSupportRequest('${r.id}')" class="px-3 py-1.5 rounded-lg gold-gradient text-obsidian font-bold text-[11px]">Reply</button>
+                <input id="reply-input-${r.id}" type="text" placeholder="Admin Reply..." class="flex-1 px-2.5 py-1 rounded-lg bg-velvetElevated border border-white/10 text-[11px] text-white" />
+                <button onclick="replyToSupportRequest('${r.id}')" class="px-3 py-1 rounded-lg gold-gradient text-obsidian font-bold text-[11px]">Reply</button>
               </div>
             </div>
           `).join('')}
@@ -2108,7 +2184,7 @@
       const pagControls = document.getElementById('users-pagination-controls');
       const pagSummary = document.getElementById('users-pagination-summary');
       if (allFiltered.length === 0) {
-        container.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-xs text-slate-400">အသုံးပြုသူ အကောင့် မတွေ့ရှိသေးပါ။</div>`;
+        container.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-6 text-center text-xs text-slate-400">အသုံးပြုသူ အကောင့် မတွေ့ရှိသေးပါ။</div>`;
         if (pagControls) pagControls.classList.add('hidden');
         if (pagSummary) pagSummary.textContent = '0 Accounts';
         return;
@@ -2117,7 +2193,7 @@
       if (state.usersPage > totalPages) state.usersPage = totalPages;
       const startIdx = (state.usersPage - 1) * USERS_PER_PAGE;
       const pageUsers = allFiltered.slice(startIdx, startIdx + USERS_PER_PAGE);
-      if (pagSummary) { pagSummary.textContent = `Showing ${startIdx + 1}–${startIdx + pageUsers.length} of ${allFiltered.length} (Page ${state.usersPage}/${totalPages})`; }
+      if (pagSummary) { pagSummary.textContent = `${startIdx + 1}–${startIdx + pageUsers.length} / ${allFiltered.length} (P${state.usersPage}/${totalPages})`; }
 
       container.innerHTML = pageUsers.map(u => {
         const daysLeft = getRemainingPremiumDays(u);
@@ -2125,21 +2201,21 @@
         const isSpecial = u.isSpecialMember === true;
         const isSuspended = u.suspended === true;
         let badgeHTML = isSpecial
-          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg gold-gradient text-obsidian font-extrabold text-xs">♛ SPECIAL</span>`
-          : (isPrem ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg gold-gradient text-obsidian font-extrabold text-xs">👑 ${daysLeft}day</span>` : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold text-xs">✦ Members</span>`);
-        if (isSuspended) { badgeHTML = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/25 text-rose-300 border border-rose-500/40 font-extrabold text-xs">⛔ SUSPENDED</span>`; }
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg gold-gradient text-obsidian font-extrabold text-[11px]">♛ SPECIAL</span>`
+          : (isPrem ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg gold-gradient text-obsidian font-extrabold text-[11px]">👑 ${daysLeft}day</span>` : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold text-[11px]">✦ Members</span>`);
+        if (isSuspended) { badgeHTML = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-rose-500/25 text-rose-300 border border-rose-500/40 font-extrabold text-[11px]">⛔ SUSPENDED</span>`; }
         const lockInfo = u.activeDeviceId ? `🔒 ${u.activeDeviceId}` : '🔓 Free';
         return `
-          <div onclick="openUserManageModal('${u.identifier}')" class="glass-card rounded-2xl p-4 cursor-pointer hover:border-gold/60 transition flex items-center justify-between gap-3 ${isSuspended ? 'border-rose-500/40 opacity-85' : ''}">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-xl ${(isPrem || isSpecial) ? 'gold-gradient text-obsidian' : 'bg-velvetElevated text-champagne border border-white/10'} font-display font-extrabold text-base flex items-center justify-center shrink-0">${(u.fullName || 'U').charAt(0).toUpperCase()}</div>
+          <div onclick="openUserManageModal('${u.identifier}')" class="glass-card rounded-2xl p-3 cursor-pointer hover:border-gold/60 transition flex items-center justify-between gap-2.5 ${isSuspended ? 'border-rose-500/40 opacity-85' : ''}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl ${(isPrem || isSpecial) ? 'gold-gradient text-obsidian' : 'bg-velvetElevated text-champagne border border-white/10'} font-display font-extrabold text-sm flex items-center justify-center shrink-0">${(u.fullName || 'U').charAt(0).toUpperCase()}</div>
               <div class="min-w-0">
-                <h4 class="full-title text-sm font-bold text-white break-words">${u.fullName}</h4>
-                <p class="text-xs text-champagne font-mono break-all">${u.displayIdentifier || u.identifier}</p>
-                <p class="text-[10px] text-slate-400 mt-0.5">${lockInfo} · Total: ${Number(u.totalPremiumDays) || 0}d</p>
+                <h4 class="full-title text-xs sm:text-sm font-bold text-white break-words">${u.fullName}</h4>
+                <p class="text-[10px] text-champagne font-mono break-all">${u.displayIdentifier || u.identifier}</p>
+                <p class="text-[9px] text-slate-400">${lockInfo} · Total: ${Number(u.totalPremiumDays) || 0}d</p>
               </div>
             </div>
-            <div class="flex flex-col items-end gap-1.5 shrink-0">${badgeHTML}<span class="text-[10px] text-gold font-semibold">Manage →</span></div>
+            <div class="flex flex-col items-end gap-1 shrink-0">${badgeHTML}<span class="text-[9px] text-gold font-semibold">Manage →</span></div>
           </div>
         `;
       }).join('');
@@ -2150,14 +2226,14 @@
         const startPage = Math.max(1, state.usersPage - 2);
         const endPage = Math.min(totalPages, startPage + 4);
         for (let p = startPage; p <= endPage; p++) {
-          pageButtons.push(`<button type="button" onclick="goToUsersPage(${p})" class="w-8 h-8 rounded-xl text-xs font-extrabold transition ${p === state.usersPage ? 'gold-gradient text-obsidian shadow' : 'bg-velvetElevated border border-white/10 text-slate-300 hover:border-gold/40'}">${p}</button>`);
+          pageButtons.push(`<button type="button" onclick="goToUsersPage(${p})" class="w-7 h-7 rounded-xl text-xs font-extrabold transition ${p === state.usersPage ? 'gold-gradient text-obsidian shadow' : 'bg-velvetElevated border border-white/10 text-slate-300 hover:border-gold/40'}">${p}</button>`);
         }
         pagControls.innerHTML = `
-          <div class="text-xs text-slate-400">Page <span class="font-extrabold text-champagne">${state.usersPage}</span> of <span class="font-extrabold text-white">${totalPages}</span> (${allFiltered.length} Accounts)</div>
+          <div class="text-[11px] text-slate-400">Page <span class="font-extrabold text-champagne">${state.usersPage}</span> / <span class="font-extrabold text-white">${totalPages}</span></div>
           <div class="flex items-center gap-1.5">
-            <button type="button" onclick="goToUsersPage(${state.usersPage - 1})" ${state.usersPage <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-velvetElevated border border-gold/30 text-xs font-bold text-champagne disabled:opacity-40">◀ Prev</button>
+            <button type="button" onclick="goToUsersPage(${state.usersPage - 1})" ${state.usersPage <= 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-xl bg-velvetElevated border border-gold/30 text-xs font-bold text-champagne disabled:opacity-40">◀ Prev</button>
             ${pageButtons.join('')}
-            <button type="button" onclick="goToUsersPage(${state.usersPage + 1})" ${state.usersPage >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl gold-gradient text-obsidian text-xs font-extrabold disabled:opacity-40">Next ▶</button>
+            <button type="button" onclick="goToUsersPage(${state.usersPage + 1})" ${state.usersPage >= totalPages ? 'disabled' : ''} class="px-2.5 py-1 rounded-xl gold-gradient text-obsidian text-xs font-extrabold disabled:opacity-40">Next ▶</button>
           </div>
         `;
       }
@@ -2182,6 +2258,7 @@
       const modal = document.getElementById('user-manage-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      pushNavHistoryState();
     };
 
     window.closeUserManageModal = function() {
@@ -2201,10 +2278,10 @@
       const isSuspended = u.suspended === true;
       document.getElementById('manage-user-header').innerHTML = `
         <div class="flex items-center gap-3 pr-8">
-          <div class="w-12 h-12 rounded-2xl gold-gradient text-obsidian font-display font-extrabold text-xl flex items-center justify-center shrink-0">${u.fullName.charAt(0).toUpperCase()}</div>
+          <div class="w-11 h-11 rounded-2xl gold-gradient text-obsidian font-display font-extrabold text-lg flex items-center justify-center shrink-0">${u.fullName.charAt(0).toUpperCase()}</div>
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <h3 class="font-display full-title text-lg font-bold text-white">${u.fullName}</h3>
+              <h3 class="font-display full-title text-base font-bold text-white">${u.fullName}</h3>
               <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${(isPrem || isSpecial) ? 'gold-gradient text-obsidian' : 'bg-emerald-500/20 text-emerald-300'}">${isSpecial ? '♛ SPECIAL' : (isPrem ? '👑 ' + daysLeft + 'day' : '✦ Members')}</span>
             </div>
             <p class="text-xs text-champagne font-mono">${u.displayIdentifier || u.identifier} · Total: ${Number(u.totalPremiumDays) || 0} Days</p>
@@ -2216,7 +2293,7 @@
       document.getElementById('manage-user-adfree-toggle').checked = u.forceAdFree === true;
       document.getElementById('manage-user-alerts-toggle').checked = u.chapterAlerts !== false;
       document.getElementById('manage-user-device-label').textContent = `Locked Device: ${u.activeDeviceId || 'Unlocked'} · Last: ${u.lastDeviceId || '-'}`;
-      document.getElementById('manage-user-status-desc').textContent = isSuspended ? '⛔ Suspended (ဝင်ရောက်ခွင့် ပိတ်ထားသည်)' : '✔ Active (ပုံမှန် အသုံးပြုခွင့်ရှိသည်)';
+      document.getElementById('manage-user-status-desc').textContent = isSuspended ? '⛔ Suspended' : '✔ Active';
       const suspBtn = document.getElementById('manage-user-suspend-btn');
       suspBtn.textContent = isSuspended ? '✔ Activate Account' : '⛔ Suspend Account';
       suspBtn.className = isSuspended
@@ -2253,7 +2330,7 @@
       if (!targetDev || targetDev === 'RESET_BY_ADMIN') { showToast('ဤ User အတွက် Device ID မတွေ့ပါ', 'error'); return; }
       await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'device_registry', targetDev), { deviceId: targetDev, createdAccounts: [], resetByAdminAt: new Date().toLocaleString() });
       await appendCloudAuditLog('ACCOUNT', `Reset Device Signup Limit (${targetDev})`, `User: ${u.fullName}`);
-      showToast(`Device (${targetDev}) အတွက် အကောင့်သစ် ၂ ခု ဖွင့်ခွင့် ပြန်လည်သတ်မှတ်ပြီးပါပြီ ✔`, 'success');
+      showToast(`Device (${targetDev}) အတွက် အကောင့်သစ် ကန့်သတ်ချက် ပြန်လည်သတ်မှတ်ပြီးပါပြီ ✔`, 'success');
     };
 
     window.toggleUserSuspendStatus = async function() {
@@ -2386,7 +2463,7 @@
       const up = await uploadToConfiguredCloudOrFallback(file, 'aurelia_auth_bg');
       tempAuthBgImage = up.url;
       syncAuthBgSliderLabels();
-      showToast('Login / Sign-Up နောက်ခံပုံ ရွေးချယ်ပြီးပါပြီ — Save Settings နှိပ်ပါ ✔', 'success');
+      showToast('Login / Sign-Up နောက်ခံပုံ ရွေးချယ်ပြီးပါပြီ — Save All နှိပ်ပါ ✔', 'success');
     };
 
     window.clearAuthBgImage = function() {
@@ -2428,24 +2505,24 @@
       }
       renderHighlightPreviewGrid();
       const stateLbl = document.getElementById('highlights-saved-state');
-      if (stateLbl) stateLbl.textContent = 'Unsaved — Tap Confirm & Save';
-      showToast(`ပုံ ${tempHighlightImages.length} ခု ရွေးပြီးပါပြီ။ Confirm & Save နှိပ်ပါ ✔`, 'info');
+      if (stateLbl) stateLbl.textContent = 'Unsaved';
+      showToast(`ပုံ ${tempHighlightImages.length} ခု ရွေးပြီးပါပြီ။ Confirm နှိပ်ပါ ✔`, 'info');
     };
 
     window.confirmAndSaveHighlights = async function() {
       const btn = document.getElementById('confirm-highlights-btn');
       btn.disabled = true;
       const prevTxt = btn.textContent;
-      btn.textContent = '⏳ Confirming & Syncing...';
+      btn.textContent = '⏳ Confirming...';
       try {
         const cleanImages = tempHighlightImages.slice(0, 5).filter(Boolean);
         const enabled = document.getElementById('cfg-highlights-enabled').checked;
         await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'system_config', 'main'), { highlightsEnabled: enabled, highlightImages: cleanImages, updatedAt: Date.now() }, { merge: true });
         state.config = { ...(state.config || DEFAULT_REMOTE_CONFIG), highlightsEnabled: enabled, highlightImages: cleanImages };
         const stateLbl = document.getElementById('highlights-saved-state');
-        if (stateLbl) stateLbl.textContent = `✔ Confirmed (${cleanImages.length} imgs)`;
+        if (stateLbl) stateLbl.textContent = `✔ (${cleanImages.length})`;
         await appendCloudAuditLog('CONFIG', `Confirmed ${cleanImages.length} Billboard Images`, `Enabled: ${enabled}`);
-        showToast(`Billboard ပုံ ${cleanImages.length} ပုံ Confirm လုပ်ပြီး Sync ဖြစ်သွားပါပြီ ✔`, 'success');
+        showToast(`Billboard ပုံ ${cleanImages.length} ပုံ Confirm ပြီးပါပြီ ✔`, 'success');
       } catch (err) {
         showToast('Confirm Error: ' + (err.message || err), 'error');
       } finally {
@@ -2478,13 +2555,13 @@
       document.getElementById('cfg-kpay-phone').value = kpay.phone || '09967743898';
       document.getElementById('cfg-kpay-note').value = kpay.note || 'payment';
       tempQrImages.KBZPay = kpay.qrImage || '';
-      document.getElementById('cfg-kpay-qr-preview').innerHTML = kpay.qrImage ? `<img src="${kpay.qrImage}" class="w-full h-full object-contain bg-white"/>` : 'Default QR';
+      document.getElementById('cfg-kpay-qr-preview').innerHTML = kpay.qrImage ? `<img src="${kpay.qrImage}" class="w-full h-full object-contain bg-white"/>` : 'QR';
       document.getElementById('cfg-wave-enabled').checked = wave.enabled !== false;
       document.getElementById('cfg-wave-name').value = wave.accountName || 'Soe Min Thu';
       document.getElementById('cfg-wave-phone').value = wave.phone || '09989164452';
       document.getElementById('cfg-wave-note').value = wave.note || 'payment';
       tempQrImages.WaveMoney = wave.qrImage || '';
-      document.getElementById('cfg-wave-qr-preview').innerHTML = wave.qrImage ? `<img src="${wave.qrImage}" class="w-full h-full object-contain bg-white"/>` : 'Default QR';
+      document.getElementById('cfg-wave-qr-preview').innerHTML = wave.qrImage ? `<img src="${wave.qrImage}" class="w-full h-full object-contain bg-white"/>` : 'QR';
       ['1m', '3m', '6m'].forEach(k => {
         const key = k.toUpperCase();
         document.getElementById(`cfg-price-${k}`).value = cfg.packages[key].price;
@@ -2495,7 +2572,7 @@
       tempHighlightImages = Array.isArray(cfg.highlightImages) ? cfg.highlightImages.slice(0, 5) : [];
       renderHighlightPreviewGrid();
       const stateLbl = document.getElementById('highlights-saved-state');
-      if (stateLbl) stateLbl.textContent = `✔ Synced (${tempHighlightImages.length} imgs)`;
+      if (stateLbl) stateLbl.textContent = `✔ (${tempHighlightImages.length})`;
       document.getElementById('cfg-admin-chat-link').value = cfg.adminChatLink || '';
       document.getElementById('cfg-cloudinary-cloud').value = cfg.cloudinary?.cloudName || 'ab6fllmp';
       document.getElementById('cfg-cloudinary-preset').value = cfg.cloudinary?.uploadPreset || 'aurelia_unsigned';
@@ -2520,7 +2597,7 @@
     window.clearAdminQr = function(provider) {
       tempQrImages[provider] = '';
       const previewId = provider === 'KBZPay' ? 'cfg-kpay-qr-preview' : 'cfg-wave-qr-preview';
-      document.getElementById(previewId).textContent = 'Default QR';
+      document.getElementById(previewId).textContent = 'QR';
     };
 
     window.saveAllRemoteSettings = async function() {
@@ -2567,7 +2644,7 @@
       state.config = { ...(state.config || DEFAULT_REMOTE_CONFIG), ...updatedConfig };
       startPaymentsOneMinuteAutoRefresh();
       const stateLbl = document.getElementById('highlights-saved-state');
-      if (stateLbl) stateLbl.textContent = `✔ Synced (${cleanHighlights.length} imgs)`;
+      if (stateLbl) stateLbl.textContent = `✔ (${cleanHighlights.length})`;
       await appendCloudAuditLog('CONFIG', `Switched/Synced Cloud (${customUploadUrl ? 'Custom URL' : updatedConfig.cloudinary.cloudName})`, `Auth BG & Settings Synced; Existing https URLs preserved`);
       showToast('Cloud & Settings Sync ပို့ပြီးပါပြီ (ပုံဟောင်းများ မပျက်ပါ) ✔', 'success');
     };
@@ -2584,8 +2661,8 @@
       const isNew = mode === 'new';
       document.getElementById('unified-new-series-box').classList.toggle('hidden', !isNew);
       document.getElementById('unified-existing-series-box').classList.toggle('hidden', isNew);
-      document.getElementById('tab-mode-new').className = isNew ? 'px-3 py-1.5 rounded-lg text-xs font-bold gold-gradient text-obsidian' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300';
-      document.getElementById('tab-mode-existing').className = !isNew ? 'px-3 py-1.5 rounded-lg text-xs font-bold gold-gradient text-obsidian' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300';
+      document.getElementById('tab-mode-new').className = isNew ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold gold-gradient text-obsidian' : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300';
+      document.getElementById('tab-mode-existing').className = !isNew ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold gold-gradient text-obsidian' : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300';
       if (!isNew) populateStaticSeriesDropdown();
     };
 
@@ -2623,22 +2700,27 @@
       const chapters = series ? (series.chaptersMeta || series.chapters || []) : [];
       const chSel = document.getElementById('static-existing-ch-select');
       if (chSel) {
-        const opts = chapters.map(c => `<option value="append:${c.num}">Ch. ${c.num} (${c.totalPanels || 0} ပုံ — ထပ်ပေါင်းရန်)</option>`);
+        const opts = chapters.map(c => `<option value="append:${c.num}">Ch. ${c.num} (${c.totalPanels || 0} ပုံ — ထပ်ပေါင်း)</option>`);
         const nextNum = chapters.length + 1;
-        opts.push(`<option value="new:${nextNum}">+ Ch. ${nextNum} (Chapter အသစ်ထပ်တိုးရန်)</option>`);
+        opts.push(`<option value="new:${nextNum}">+ Ch. ${nextNum} (အသစ်ထပ်တိုး)</option>`);
         chSel.innerHTML = opts.join('');
       }
     };
 
     function renderStagedPanelThumbs() {
       const strip = document.getElementById('staged-panels-thumbs');
+      const countLbl = document.getElementById('static-files-count-label');
+      const progLbl = document.getElementById('static-upload-progress');
+      if (countLbl) countLbl.textContent = `${stagedChapterFiles.length} ပုံ`;
+      if (progLbl && stagedChapterFiles.length > 0 && !progLbl.textContent) {
+        progLbl.textContent = `✔ ${stagedChapterFiles.length} ပုံ ရွေးထားပါပြီ (Draft Saved)`;
+      }
       if (!strip) return;
-      document.getElementById('static-files-count-label').textContent = `${stagedChapterFiles.length} ပုံ`;
       strip.innerHTML = stagedChapterThumbs.map((src, idx) => `
-        <div class="relative w-14 h-20 rounded-lg overflow-hidden border border-gold/40 bg-velvetElevated shrink-0">
+        <div class="relative w-12 h-16 rounded-lg overflow-hidden border border-gold/40 bg-velvetElevated shrink-0">
           <img src="${src}" class="w-full h-full object-cover" alt="Panel ${idx + 1}" />
           <span class="absolute bottom-0.5 left-0.5 px-1 rounded bg-black/80 text-[8px] font-bold text-champagne">#${idx + 1}</span>
-          <button type="button" onclick="removeStagedPanel(${idx})" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center">✕</button>
+          <button type="button" onclick="removeStagedPanel(${idx})" class="absolute top-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-rose-600 text-white text-[8px] font-bold flex items-center justify-center">✕</button>
         </div>
       `).join('');
     }
@@ -2655,7 +2737,6 @@
       if (files.length === 0) return;
       files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
       for (const f of files) {
-        if (stagedChapterFiles.length >= 100) break;
         stagedChapterFiles.push(f);
         const thumb = await compressImageFile(f, 220, 0.65);
         stagedChapterThumbs.push(thumb);
@@ -2667,8 +2748,10 @@
     window.clearStagedChapterFiles = function() {
       stagedChapterFiles = [];
       stagedChapterThumbs = [];
-      document.getElementById('static-chapter-files').value = '';
-      document.getElementById('static-upload-progress').textContent = '';
+      const fileInp = document.getElementById('static-chapter-files');
+      if (fileInp) fileInp.value = '';
+      const progLbl = document.getElementById('static-upload-progress');
+      if (progLbl) progLbl.textContent = '';
       renderStagedPanelThumbs();
     };
 
@@ -2736,7 +2819,7 @@
           await appendCloudAuditLog('CONFIG', `Published ${seriesTitle} (${category})`, `Genres: ${genres.join(', ')} · Free Ch.1-${freeChaptersLimit}`);
           e.target.reset();
           stagedPosterUrl = '';
-          document.getElementById('pub-poster-preview').innerHTML = 'No Cover';
+          document.getElementById('pub-poster-preview').innerHTML = 'Cover';
           clearStagedChapterFiles();
           showToast(`"${seriesTitle}" (${category}) တင်ပြီးပါပြီ ✔`, 'success');
         } else {
@@ -2793,7 +2876,7 @@
       if (!nextLocked) unlockedSet.add(Number(chapterNum)); else unlockedSet.delete(Number(chapterNum));
       const nextMeta = (s.chaptersMeta || s.chapters || []).map(c => Number(c.num) === Number(chapterNum) ? { ...c, isLocked: nextLocked } : c);
       await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'catalog', seriesId), { lockedChapters: Array.from(lockedSet), unlockedChapters: Array.from(unlockedSet), chaptersMeta: nextMeta }, { merge: true });
-      showToast(`Ch. ${chapterNum}: ${nextLocked ? '🔒 Premium Lock ခတ်လိုက်ပါပြီ' : '✦ Members Free ဖွင့်ပေးလိုက်ပါပြီ'}`, 'info');
+      showToast(`Ch. ${chapterNum}: ${nextLocked ? '🔒 Premium Lock' : '✦ Members Free'}`, 'info');
     };
 
     window.deleteChapterFromSeries = async function(seriesId, chapterNum) {
@@ -2824,51 +2907,134 @@
       return num > freeLimit;
     }
 
+    window.setCatalogCategoryFilter = function(cat) {
+      state.catalogCategoryFilter = cat || 'all';
+      state.catalogPage = 1;
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-cat-filter') === state.catalogCategoryFilter;
+        btn.className = active
+          ? 'cat-filter-btn px-2 py-1 rounded-lg text-[10px] font-extrabold gold-gradient text-obsidian'
+          : 'cat-filter-btn px-2 py-1 rounded-lg text-[10px] font-bold bg-velvet border border-white/10 text-slate-300';
+      });
+      renderPublishedSeriesList();
+    };
+
+    window.onCatalogSearchInput = function() {
+      state.catalogPage = 1;
+      renderPublishedSeriesList();
+    };
+
+    window.goToCatalogPage = function(pageNum) {
+      state.catalogPage = Math.max(1, Number(pageNum) || 1);
+      renderPublishedSeriesList();
+    };
+
+    window.toggleExpandSeriesChapters = function(seriesId) {
+      if (state.expandedSeriesChapters.has(seriesId)) {
+        state.expandedSeriesChapters.delete(seriesId);
+      } else {
+        state.expandedSeriesChapters.add(seriesId);
+      }
+      renderPublishedSeriesList();
+    };
+
     function renderPublishedSeriesList() {
       const countEl = document.getElementById('published-series-count');
       const list = document.getElementById('admin-series-list');
+      const pagControls = document.getElementById('catalog-pagination-controls');
+      const pagSummary = document.getElementById('catalog-pagination-summary');
       if (!list) return;
-      const visibleList = state.catalog.filter(s => !state.deletedSeriesIds.has(s.id));
-      if (countEl) countEl.textContent = visibleList.length;
-      list.innerHTML = visibleList.map(s => {
+
+      const q = (document.getElementById('catalog-search-input')?.value || '').trim().toLowerCase();
+      const catFilter = state.catalogCategoryFilter || 'all';
+
+      const filtered = state.catalog.filter(s => {
+        if (state.deletedSeriesIds.has(s.id)) return false;
+        if (catFilter !== 'all' && (s.category || 'Manhwa') !== catFilter) return false;
+        if (!q) return true;
+        const gStr = Array.isArray(s.genres) ? s.genres.join(' ').toLowerCase() : '';
+        return (s.title || '').toLowerCase().includes(q) || (s.author || '').toLowerCase().includes(q) || gStr.includes(q);
+      });
+
+      if (countEl) countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-6 text-center text-xs text-slate-400">ဇာတ်လမ်း မတွေ့ရှိပါ။</div>`;
+        if (pagControls) pagControls.classList.add('hidden');
+        if (pagSummary) pagSummary.textContent = '0 Series';
+        return;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / CATALOG_PER_PAGE));
+      if (state.catalogPage > totalPages) state.catalogPage = totalPages;
+      const startIdx = (state.catalogPage - 1) * CATALOG_PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + CATALOG_PER_PAGE);
+
+      if (pagSummary) {
+        pagSummary.textContent = `${startIdx + 1}–${startIdx + pageItems.length} / ${filtered.length} (P${state.catalogPage}/${totalPages})`;
+      }
+
+      list.innerHTML = pageItems.map(s => {
         const chs = s.chaptersMeta || s.chapters || [];
         const freeLim = Number.isFinite(Number(s.freeChaptersLimit)) ? Number(s.freeChaptersLimit) : 3;
-        const genreTags = Array.isArray(s.genres) ? s.genres.slice(0, 4).join(', ') : '';
+        const genreTags = Array.isArray(s.genres) ? s.genres.slice(0, 3).join(', ') : '';
+        const isExpanded = state.expandedSeriesChapters.has(s.id);
+        const visibleChs = isExpanded ? chs : chs.slice(0, 6);
+        const hasMoreChs = chs.length > 6;
+
         return `
-          <div class="p-3.5 rounded-2xl bg-velvet border border-white/10 space-y-2.5 min-w-0">
-            <div class="flex items-start gap-3 min-w-0">
-              <div class="w-11 h-14 rounded-lg overflow-hidden bg-velvetElevated border border-gold/25 shrink-0">${s.coverImage ? `<img src="${s.coverImage}" class="w-full h-full object-cover"/>` : `<div class="w-full h-full flex items-center justify-center text-[9px] text-gold">AURELIA</div>`}</div>
+          <div class="p-3 rounded-2xl bg-velvet border border-white/10 space-y-2 min-w-0">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <div class="w-10 h-14 rounded-lg overflow-hidden bg-velvetElevated border border-gold/25 shrink-0">${s.coverImage ? `<img src="${s.coverImage}" class="w-full h-full object-cover"/>` : `<div class="w-full h-full flex items-center justify-center text-[8px] text-gold">AURELIA</div>`}</div>
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-1">
-                  <span class="px-2 py-0.5 rounded text-[9px] font-extrabold uppercase gold-gradient text-obsidian">${s.category || 'Manhwa'}</span>
-                  <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300">Free ≤ Ch.${freeLim}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase gold-gradient text-obsidian">${s.category || 'Manhwa'}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300">Free ≤ Ch.${freeLim}</span>
                   ${s.is18Plus ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-rose-500/25 text-rose-300">18+</span>` : ''}
                   <h4 class="full-title text-xs font-bold text-white break-words">${s.title}</h4>
                 </div>
-                <p class="text-[10px] text-champagne/80 mt-0.5 truncate">${genreTags}</p>
-                <p class="text-[10px] text-slate-400 mt-0.5 break-words">${chs.length} Ch · 👁 ${Number(s.viewsCount || 0).toLocaleString()} · ${s.status || 'Ongoing'}</p>
+                <p class="text-[10px] text-champagne/80 truncate">${genreTags}</p>
+                <p class="text-[10px] text-slate-400">${chs.length} Ch · 👁 ${Number(s.viewsCount || 0).toLocaleString()} · ${s.status || 'Ongoing'}</p>
               </div>
             </div>
-            <div class="flex items-center gap-2 pt-2 border-t border-white/10">
-              <button type="button" onclick="openEditSeriesModal('${s.id}')" class="flex-1 py-1.5 rounded-lg bg-velvetElevated border border-gold/30 text-champagne text-[11px] font-bold hover:bg-gold/10">✏ Edit & Genres</button>
+            <div class="flex items-center gap-1.5 pt-1.5 border-t border-white/10">
+              <button type="button" onclick="openEditSeriesModal('${s.id}')" class="flex-1 py-1.5 rounded-lg bg-velvetElevated border border-gold/30 text-champagne text-[11px] font-bold hover:bg-gold/10">✏ Edit</button>
               <button type="button" onclick="deleteSeriesFromCloud('${s.id}')" class="flex-1 py-1.5 rounded-lg bg-rose-600/25 text-rose-200 border border-rose-500/50 text-[11px] font-extrabold hover:bg-rose-600/40">🗑 Delete</button>
             </div>
             ${chs.length > 0 ? `
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                ${chs.map(c => {
-                  const locked = isChapterLockedAdminCheck(s, c.num);
-                  return `
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] ${locked ? 'bg-amber-500/15 border-amber-400/40 text-amber-200' : 'bg-velvetElevated border-white/10 text-champagne'}">
-                      <button type="button" onclick="toggleSingleChapterLockAdmin('${s.id}', ${c.num})" title="Tap to toggle Lock">${locked ? '🔒' : '✦'} Ch.${c.num} (${c.totalPanels || 0}ပုံ)</button>
-                      <button type="button" onclick="deleteChapterFromSeries('${s.id}', ${c.num})" class="text-rose-400 hover:text-rose-200 font-bold ml-0.5" title="Delete Chapter">✕</button>
-                    </span>
-                  `;
-                }).join('')}
+              <div class="space-y-1 pt-1">
+                <div class="flex flex-wrap gap-1">
+                  ${visibleChs.map(c => {
+                    const locked = isChapterLockedAdminCheck(s, c.num);
+                    return `
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[9px] ${locked ? 'bg-amber-500/15 border-amber-400/40 text-amber-200' : 'bg-velvetElevated border-white/10 text-champagne'}">
+                        <button type="button" onclick="toggleSingleChapterLockAdmin('${s.id}', ${c.num})" title="Tap to toggle Lock">${locked ? '🔒' : '✦'} Ch.${c.num}</button>
+                        <button type="button" onclick="deleteChapterFromSeries('${s.id}', ${c.num})" class="text-rose-400 hover:text-rose-200 font-bold" title="Delete Chapter">✕</button>
+                      </span>
+                    `;
+                  }).join('')}
+                </div>
+                ${hasMoreChs ? `
+                  <button type="button" onclick="toggleExpandSeriesChapters('${s.id}')" class="text-[10px] font-bold text-gold hover:underline">
+                    ${isExpanded ? '▲ Less' : `▼ All ${chs.length} Ch`}
+                  </button>
+                ` : ''}
               </div>
             ` : ''}
           </div>
         `;
       }).join('');
+
+      if (pagControls) {
+        pagControls.classList.remove('hidden');
+        pagControls.innerHTML = `
+          <div class="text-[11px] text-slate-400">Page <span class="font-extrabold text-champagne">${state.catalogPage}</span> / <span class="font-extrabold text-white">${totalPages}</span></div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="goToCatalogPage(${state.catalogPage - 1})" ${state.catalogPage <= 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-xl bg-velvetElevated border border-gold/30 text-xs font-bold text-champagne disabled:opacity-40">◀ Prev</button>
+            <button type="button" onclick="goToCatalogPage(${state.catalogPage + 1})" ${state.catalogPage >= totalPages ? 'disabled' : ''} class="px-2.5 py-1 rounded-xl gold-gradient text-obsidian text-xs font-extrabold disabled:opacity-40">Next ▶</button>
+          </div>
+        `;
+      }
     }
 
     function renderEditModalChaptersLockList(series) {
@@ -2912,6 +3078,7 @@
       const modal = document.getElementById('edit-series-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      pushNavHistoryState();
     };
 
     window.closeEditSeriesModal = function() {
@@ -3016,18 +3183,18 @@
       const box = document.getElementById('storage-breakdown-container');
       if (box) {
         box.innerHTML = `
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div class="glass-card rounded-3xl p-5 border border-sky-500/35 space-y-2.5">
-              <div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase text-sky-300">${cloudLabel}</span><span class="text-[11px] font-mono text-slate-400">Free Limit: 25 GB</span></div>
-              <div class="flex items-baseline justify-between"><span class="text-2xl font-extrabold text-white">${formatBytesSmart(cloudinaryEstUsedBytes)} <span class="text-xs font-normal text-slate-400">သုံးပြီး</span></span><span class="text-sm font-extrabold text-emerald-300">${formatBytesSmart(cloudinaryRemBytes)} ဆံ့သေးသည်</span></div>
-              <div class="w-full h-2.5 rounded-full bg-velvet overflow-hidden border border-white/10"><div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400" style="width:${cloudinaryPct.toFixed(2)}%"></div></div>
-              <p class="text-[11px] text-slate-400">Media ခန့်မှန်းခြေ ${mediaCountEst} ခု (${totalPanelsCount} panels · Preserved URLs: ${existingUrlSet.size})</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="glass-card rounded-3xl p-4 border border-sky-500/35 space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase text-sky-300">${cloudLabel}</span><span class="text-[10px] font-mono text-slate-400">Limit: 25 GB</span></div>
+              <div class="flex items-baseline justify-between"><span class="text-xl font-extrabold text-white">${formatBytesSmart(cloudinaryEstUsedBytes)} <span class="text-[10px] font-normal text-slate-400">သုံးပြီး</span></span><span class="text-xs font-extrabold text-emerald-300">${formatBytesSmart(cloudinaryRemBytes)} ကျန်ရှိ</span></div>
+              <div class="w-full h-2 rounded-full bg-velvet overflow-hidden border border-white/10"><div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400" style="width:${cloudinaryPct.toFixed(2)}%"></div></div>
+              <p class="text-[10px] text-slate-400">Media ~${mediaCountEst} (${totalPanelsCount} panels · Preserved: ${existingUrlSet.size})</p>
             </div>
-            <div class="glass-card rounded-3xl p-5 border border-gold/35 space-y-2.5">
-              <div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase text-gold">Firebase Firestore (Live DB)</span><span class="text-[11px] font-mono text-slate-400">Free Limit: 1.00 GiB</span></div>
-              <div class="flex items-baseline justify-between"><span class="text-2xl font-extrabold text-white">${formatBytesSmart(firestoreUsedBytes)} <span class="text-xs font-normal text-slate-400">သုံးပြီး</span></span><span class="text-sm font-extrabold text-emerald-300">${formatBytesSmart(firestoreRemBytes)} ဆံ့သေးသည်</span></div>
-              <div class="w-full h-2.5 rounded-full bg-velvet overflow-hidden border border-white/10"><div class="h-full gold-gradient" style="width:${firestorePct.toFixed(2)}%"></div></div>
-              <p class="text-[11px] text-slate-400">Live sync: storage_usage/live · Cloud ပြောင်းလဲလည်း ပုံဟောင်းများ မပျက်ပါ</p>
+            <div class="glass-card rounded-3xl p-4 border border-gold/35 space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase text-gold">Firebase Firestore</span><span class="text-[10px] font-mono text-slate-400">Limit: 1.00 GiB</span></div>
+              <div class="flex items-baseline justify-between"><span class="text-xl font-extrabold text-white">${formatBytesSmart(firestoreUsedBytes)} <span class="text-[10px] font-normal text-slate-400">သုံးပြီး</span></span><span class="text-xs font-extrabold text-emerald-300">${formatBytesSmart(firestoreRemBytes)} ကျန်ရှိ</span></div>
+              <div class="w-full h-2 rounded-full bg-velvet overflow-hidden border border-white/10"><div class="h-full gold-gradient" style="width:${firestorePct.toFixed(2)}%"></div></div>
+              <p class="text-[10px] text-slate-400">Live sync: storage_usage/live</p>
             </div>
           </div>
         `;
@@ -3061,7 +3228,7 @@
       const filtered = freshLogs.filter(l => filter === 'all' || l.category === filter);
       const container = document.getElementById('audit-logs-container');
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-xs text-slate-400">၇ ရက်အတွင်း Cloud Audit Log မှတ်တမ်း မရှိသေးပါ။</div>`;
+        container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-400">၇ ရက်အတွင်း Cloud Audit Log မှတ်တမ်း မရှိသေးပါ။</div>`;
         return;
       }
       const colors = {
@@ -3072,8 +3239,8 @@
         SECURITY: 'bg-rose-500/20 text-rose-300 border-rose-500/35'
       };
       container.innerHTML = filtered.map(l => `
-        <div class="glass-card rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <div class="space-y-1">
+        <div class="glass-card rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div class="space-y-0.5">
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded border text-[9px] font-extrabold uppercase ${colors[l.category] || colors.CONFIG}">${l.category}</span>
               <span class="font-bold text-white">${l.title}</span>
