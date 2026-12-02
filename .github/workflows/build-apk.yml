@@ -1,4 +1,4 @@
-Name: Build Aurelia Android APK
+name: Build Aurelia Android APK
 
 on:
   workflow_dispatch:
